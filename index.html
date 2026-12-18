@@ -55,6 +55,7 @@
     .c-sankar { background:#e0e7ff; color:#3730a3; }
     .c-mabit { background:#fef3c7; color:#92400e; }
     .c-ok { background:#dcfce7; color:#166534; }
+    .c-off { background:#ccfbf1; color:#115e59; }
     .c-rev { background:#fee2e2; color:#991b1b; }
 
     .admin-grid { display:grid; grid-template-columns:1.08fr 0.96fr 0.96fr; gap:14px; align-items:start; }
@@ -66,6 +67,7 @@
     .item.selected { border-color:var(--blue); background:#eff6ff; }
     .badge { padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
     .b-ok { background:#dcfce7; color:#166534; }
+    .b-off { background:#ccfbf1; color:#115e59; }
     .b-rev { background:#fef3c7; color:#92400e; }
     .b-wait { background:#e0e7ff; color:#3730a3; }
     .b-no { background:#fee2e2; color:#991b1b; }
@@ -81,6 +83,7 @@
     .img-stage { width:100%; height:360px; overflow:auto; border-radius:10px; border:1px solid var(--line); background:#0f172a; display:flex; align-items:center; justify-content:center; padding:8px; }
     .preview-img { max-width:100%; max-height:100%; object-fit:contain; transition:transform .15s ease; }
     .thumb-local { width:100%; max-height:180px; object-fit:contain; border-radius:10px; border:1px solid var(--line); background:#f8fafc; margin-top:6px; }
+    .offline-box { background:#f0fdfa; border:1px solid #99f6e4; color:#115e59; padding:14px; border-radius:10px; font-size:13px; line-height:1.5; }
 
     .modal { position:fixed; inset:0; background:rgba(15,23,42,.82); z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; }
     .modal-card { background:#fff; border-radius:14px; padding:18px; width:100%; max-width:380px; }
@@ -167,6 +170,7 @@
           <div class="legend">
             <span class="chip c-none">○ Belum</span>
             <span class="chip c-sankar">⏳ Review</span>
+            <span class="chip c-off">● Offline</span>
             <span class="chip c-ok">✓ Disetujui</span>
             <span class="chip c-rev">! Revisi</span>
           </div>
@@ -176,7 +180,7 @@
 
         <div>
           <div id="userFormCard" class="card" style="margin-bottom:14px;">
-            <h3 style="margin:0 0 10px;">Setor Foto Resume</h3>
+            <h3 style="margin:0 0 10px;">Setor / Konfirmasi Kajian</h3>
             <div style="display:flex;flex-direction:column;gap:10px;">
               <div>
                 <label style="font-size:12px;color:var(--muted);">Tanggal Kajian</label>
@@ -195,7 +199,16 @@
                   <div id="btnPickMR" class="pill" data-kat="Ma'rifatullah" onclick="pickKat(this.dataset.kat)">Ma'rifatullah (MR)</div>
                 </div>
               </div>
+
               <div>
+                <label style="font-size:12px;color:var(--muted);">Status Kehadiran</label>
+                <div class="quick-pills">
+                  <div id="btnModeOnline" class="pill active" onclick="setSubmitMode('ONLINE')">Upload Foto (Online)</div>
+                  <div id="btnModeOffline" class="pill" onclick="setSubmitMode('OFFLINE')">Hadir Offline (Tanpa Foto)</div>
+                </div>
+              </div>
+
+              <div id="photoInputGroup">
                 <label style="font-size:12px;color:var(--muted);">Foto Catatan (JPG, PNG, WEBP)</label>
                 <input id="fPhoto" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onchange="onPhotoSelected()">
                 <div id="fPhotoPreviewWrap" class="hidden">
@@ -203,13 +216,22 @@
                   <div id="fPhotoInfo" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
                 </div>
               </div>
+
+              <div id="offlineInputGroup" class="hidden">
+                <div class="offline-box" style="padding:10px;margin-bottom:8px;">
+                  Anda hadir langsung (offline), sehingga <b>tidak perlu mengunggah foto resume</b>.
+                </div>
+                <label style="font-size:12px;color:var(--muted);">Keterangan Singkat (Opsional)</label>
+                <input id="fOfflineNote" placeholder="Contoh: Hadir langsung di lokasi kajian">
+              </div>
+
               <button id="btnSubmitResume" class="btn btn-pri" onclick="submitResume()">Kirim Foto Resume</button>
               <div id="fMsg" style="font-size:13px;"></div>
             </div>
           </div>
 
           <div class="card">
-            <h3 style="margin:0 0 10px;">Riwayat Setoran Bulan Ini</h3>
+            <h3 style="margin:0 0 10px;">Riwayat Bulan Ini</h3>
             <div id="myHistory" class="scroll-list"></div>
           </div>
         </div>
@@ -253,25 +275,34 @@
 
         <div class="card">
           <h3 style="margin:0 0 8px;">Pratinjau &amp; Verifikasi</h3>
-          <div id="previewEmpty" style="color:var(--muted);font-size:13px;">Klik salah satu nama di daftar <b>Sudah Mengumpulkan</b> untuk melihat foto catatan.</div>
+          <div id="previewEmpty" style="color:var(--muted);font-size:13px;">Klik salah satu nama di daftar <b>Sudah Mengumpulkan</b> untuk melihat foto catatan atau status hadir offline.</div>
           <div id="previewPanel" class="hidden">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
               <div id="previewMeta" style="font-size:13px;"></div>
               <span id="previewStatusBadge" class="badge"></span>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-              <button class="btn btn-ghost btn-sm" onclick="zoomImg(-0.2)">Zoom -</button>
-              <button class="btn btn-ghost btn-sm" onclick="zoomImg(0.2)">Zoom +</button>
-              <button class="btn btn-ghost btn-sm" onclick="rotateImg()">Putar 90°</button>
-              <button class="btn btn-ghost btn-sm" onclick="resetImgTransform()">Reset</button>
-              <button class="btn btn-ghost btn-sm" onclick="openLightboxCurrent()">Layar Penuh</button>
+
+            <div id="previewPhotoBox">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                <button class="btn btn-ghost btn-sm" onclick="zoomImg(-0.2)">Zoom -</button>
+                <button class="btn btn-ghost btn-sm" onclick="zoomImg(0.2)">Zoom +</button>
+                <button class="btn btn-ghost btn-sm" onclick="rotateImg()">Putar 90°</button>
+                <button class="btn btn-ghost btn-sm" onclick="resetImgTransform()">Reset</button>
+                <button class="btn btn-ghost btn-sm" onclick="openLightboxCurrent()">Layar Penuh</button>
+              </div>
+              <div class="img-stage">
+                <img id="previewImg" class="preview-img" alt="Foto Resume" onerror="fallbackDriveImg(this)">
+              </div>
             </div>
-            <div class="img-stage">
-              <img id="previewImg" class="preview-img" alt="Foto Resume" onerror="fallbackDriveImg(this)">
+
+            <div id="previewOfflineBox" class="offline-box hidden">
+              <b>Peserta Hadir Offline</b><br>
+              <span id="previewOfflineNote"></span>
             </div>
+
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-              <button id="btnApprove" class="btn btn-ok" onclick="verify('Disetujui')">Setujui Resume</button>
-              <button id="btnRevise" class="btn btn-rev" onclick="verify('Revisi')">Minta Revisi</button>
+              <button id="btnApprove" class="btn btn-ok" onclick="verify('Disetujui')">Setujui</button>
+              <button id="btnRevise" class="btn btn-rev" onclick="verify('Revisi')">Minta Foto / Revisi</button>
               <a id="downloadLink" class="btn btn-ghost" target="_blank" rel="noopener" style="text-decoration:none;">Unduh Foto</a>
             </div>
             <textarea id="adminNote" rows="2" placeholder="Catatan feedback untuk peserta (opsional)..." style="margin-top:8px;"></textarea>
@@ -306,7 +337,7 @@
   </div>
 
 <script>
-const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxuebLWrAU8FxQVTwW86s8aEHiturD12hUj5X2zrKo14EkL6lVlzUhIDKeKdCo1iw0d/exec';
+const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxuebLWrAU8FxQVTwW86s8aEHiturD12hUj5X2zrKo14EkL6IVlzUhIDKeKdCo1iw0d/exec';
 const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const SESSION_KEY = 'rt_gh_session_v1';
 
@@ -317,6 +348,7 @@ let selectedDate = null;
 let listTab = 'DONE';
 let kamisFilter = 'ALL';
 let selectedSub = null;
+let submitMode = 'ONLINE';
 let imgZoom = 1;
 let imgRot = 0;
 
@@ -405,7 +437,6 @@ function handleUnauthorized(msg) {
     try {
       const parsed = JSON.parse(saved);
       if (parsed && parsed.token && parsed.user) {
-        // Tampilkan kerangka app sambil validasi 1x di background
         enterApp(parsed.token, parsed.user, null);
         setSyncing(true);
         callApi('validateSession', {
@@ -476,6 +507,7 @@ function enterApp(token, userObj, initialData) {
   document.getElementById('mabitBox').classList.add('hidden');
   document.getElementById('usersBox').classList.add('hidden');
 
+  setSubmitMode('ONLINE');
   syncKamisQuickPick();
   if (initialData) applyAppData(initialData);
 }
@@ -506,6 +538,17 @@ function onPeriodChange() {
 
 function toggleBox(id) {
   document.getElementById(id).classList.toggle('hidden');
+}
+
+function setSubmitMode(mode) {
+  submitMode = mode;
+  const isOff = mode === 'OFFLINE';
+  document.getElementById('btnModeOnline').classList.toggle('active', !isOff);
+  document.getElementById('btnModeOffline').classList.toggle('active', isOff);
+  document.getElementById('photoInputGroup').classList.toggle('hidden', isOff);
+  document.getElementById('offlineInputGroup').classList.toggle('hidden', !isOff);
+  document.getElementById('btnSubmitResume').textContent = isOff ? 'Konfirmasi Hadir Offline' : 'Kirim Foto Resume';
+  document.getElementById('fMsg').textContent = '';
 }
 
 function openPassModal() {
@@ -676,14 +719,17 @@ function recomputeCounts() {
   if (!appData || !user) return;
   const counts = { 'Al-Hikam': 0, "Ma'rifatullah": 0, 'Tausiyah Sankar': 0, 'Mabit': 0 };
   const approved = { 'Al-Hikam': 0, "Ma'rifatullah": 0, 'Tausiyah Sankar': 0, 'Mabit': 0 };
+  const offline = { 'Al-Hikam': 0, "Ma'rifatullah": 0, 'Tausiyah Sankar': 0, 'Mabit': 0 };
   appData.submissions.forEach(s => {
     if (counts[s.kategori] !== undefined) {
       counts[s.kategori]++;
       if (s.status === 'Disetujui') approved[s.kategori]++;
+      if (s.status === 'Hadir Offline') offline[s.kategori]++;
     }
   });
   appData.counts = counts;
   appData.approvedCounts = approved;
+  appData.offlineCounts = offline;
   appData.mySubmissions = appData.submissions.filter(s => s.username.toLowerCase() === user.username.toLowerCase());
 }
 
@@ -705,7 +751,7 @@ function renderCurrentView() {
   }
 
   document.getElementById('usersCountInfo').textContent = `Peserta aktif: ${appData.activeUsers.length} orang`;
-  renderKPI(appData.counts, appData.approvedCounts);
+  renderKPI(appData.counts, appData.approvedCounts, appData.offlineCounts || {});
 
   if (user.role === 'admin') {
     renderAllUsersList(appData.allUsers);
@@ -717,19 +763,18 @@ function renderCurrentView() {
   }
 }
 
-function renderKPI(c, approved) {
-  const isAdmin = user.role === 'admin';
+function renderKPI(c, approved, offline) {
   const list = [
-    ['Al-Hikam', c['Al-Hikam'] || 0, approved['Al-Hikam'] || 0],
-    ["Ma'rifatullah", c["Ma'rifatullah"] || 0, approved["Ma'rifatullah"] || 0],
-    ['Tausiyah Sankar', c['Tausiyah Sankar'] || 0, approved['Tausiyah Sankar'] || 0],
-    ['Mabit', c['Mabit'] || 0, approved['Mabit'] || 0]
+    ['Al-Hikam', c['Al-Hikam'] || 0, approved['Al-Hikam'] || 0, offline['Al-Hikam'] || 0],
+    ["Ma'rifatullah", c["Ma'rifatullah"] || 0, approved["Ma'rifatullah"] || 0, offline["Ma'rifatullah"] || 0],
+    ['Tausiyah Sankar', c['Tausiyah Sankar'] || 0, approved['Tausiyah Sankar'] || 0, offline['Tausiyah Sankar'] || 0],
+    ['Mabit', c['Mabit'] || 0, approved['Mabit'] || 0, offline['Mabit'] || 0]
   ];
-  document.getElementById('kpiGrid').innerHTML = list.map(([k, total, ok]) => `
+  document.getElementById('kpiGrid').innerHTML = list.map(([k, total, ok, off]) => `
     <div class="card kpi">
       <span style="font-size:12px;color:var(--muted);">${escapeHtml(k)}</span>
       <b>${total}</b>
-      <small>${isAdmin ? `Disetujui: ${ok}` : `Disetujui: ${ok} setoran`}</small>
+      <small>Disetujui: ${ok} • Offline: ${off}</small>
     </div>
   `).join('');
 }
@@ -738,6 +783,7 @@ function getUserChipMeta(subs, kat, label) {
   const sub = subs.find(s => s.kategori === kat);
   if (!sub) return { cls: 'c-none', icon: '○', text: label };
   if (sub.status === 'Disetujui') return { cls: 'c-ok', icon: '✓', text: label };
+  if (sub.status === 'Hadir Offline') return { cls: 'c-off', icon: '●', text: label };
   if (sub.status === 'Revisi') return { cls: 'c-rev', icon: '!', text: label };
   return { cls: 'c-sankar', icon: '⏳', text: label };
 }
@@ -875,6 +921,13 @@ function getMissingForSelected() {
   return { dow, cats, daySubs, neededCats, missing };
 }
 
+function getStatusBadgeClass(status) {
+  if (status === 'Disetujui') return 'b-ok';
+  if (status === 'Hadir Offline') return 'b-off';
+  if (status === 'Revisi') return 'b-rev';
+  return 'b-wait';
+}
+
 function renderAdminDetail() {
   if (!selectedDate || !appData) return;
   const { dow, cats, daySubs, neededCats, missing } = getMissingForSelected();
@@ -907,7 +960,7 @@ function renderAdminDetail() {
     }
 
     box.innerHTML = viewSubs.map(s => {
-      const bClass = s.status === 'Disetujui' ? 'b-ok' : (s.status === 'Revisi' ? 'b-rev' : 'b-wait');
+      const bClass = getStatusBadgeClass(s.status);
       const sel = selectedSub && selectedSub.id === s.id ? 'selected' : '';
       return `<div class="item ${sel}" onclick="selectSubmissionById('${escapeHtml(s.id)}')">
         <div>
@@ -936,9 +989,46 @@ function renderAdminDetail() {
           <b>${escapeHtml(m.nama)}</b> <span style="color:var(--muted);font-size:12px;">@${escapeHtml(m.username)}</span><br>
           <span style="font-size:12px;color:var(--muted);">Belum: ${escapeHtml(m.cat)}</span>
         </div>
-        <span class="badge b-no">Belum Setor</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="btn btn-ghost btn-sm" data-user="${escapeHtml(m.username)}" data-cat="${escapeHtml(m.cat)}" onclick="adminMarkOffline(this.dataset.user, this.dataset.cat, this)">Tandai Offline</button>
+          <span class="badge b-no">Belum</span>
+        </div>
       </div>
     `).join('');
+  }
+}
+
+async function adminMarkOffline(targetUsername, kategori, btn) {
+  if (!selectedDate) return;
+  btn.disabled = true;
+  btn.textContent = '...';
+  try {
+    const res = await callApi('markOffline', {
+      token: authToken,
+      payload: {
+        targetUsername,
+        kategori,
+        tanggal: selectedDate,
+        catatan: 'Ditandai hadir offline oleh Admin'
+      }
+    });
+    if (!res.ok) {
+      alert(res.message);
+      btn.disabled = false;
+      btn.textContent = 'Tandai Offline';
+      return;
+    }
+    if (res.item && appData) {
+      const idx = appData.submissions.findIndex(x => x.id === res.item.id);
+      if (idx >= 0) appData.submissions[idx] = res.item;
+      else appData.submissions.unshift(res.item);
+      recomputeCounts();
+      renderCurrentView();
+    }
+  } catch (err) {
+    alert(err.message);
+    btn.disabled = false;
+    btn.textContent = 'Tandai Offline';
   }
 }
 
@@ -953,7 +1043,7 @@ function copyMissingForWa() {
     grouped[m.cat].push(m.nama);
   });
 
-  let text = `*Pengingat Resume Tausiyah (${selectedDate})*\nPeserta yang belum mengumpulkan:\n`;
+  let text = `*Pengingat Resume Tausiyah (${selectedDate})*\nPeserta yang belum setor / konfirmasi hadir offline:\n`;
   Object.keys(grouped).forEach(cat => {
     text += `\n*${cat}:*\n` + grouped[cat].map((n, i) => `${i + 1}. ${n}`).join('\n') + '\n';
   });
@@ -975,12 +1065,21 @@ function selectSubmissionById(id) {
   document.getElementById('previewPanel').classList.remove('hidden');
   updatePreviewMeta(s);
 
-  const img = document.getElementById('previewImg');
-  img.dataset.fileId = s.foto_id;
-  img.dataset.retried = '0';
-  img.src = s.foto_url;
+  const hasPhoto = Boolean(s.foto_id);
+  document.getElementById('previewPhotoBox').classList.toggle('hidden', !hasPhoto);
+  document.getElementById('previewOfflineBox').classList.toggle('hidden', hasPhoto);
+  document.getElementById('downloadLink').classList.toggle('hidden', !hasPhoto);
 
-  document.getElementById('downloadLink').href = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(s.foto_id)}`;
+  if (hasPhoto) {
+    const img = document.getElementById('previewImg');
+    img.dataset.fileId = s.foto_id;
+    img.dataset.retried = '0';
+    img.src = s.foto_url;
+    document.getElementById('downloadLink').href = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(s.foto_id)}`;
+  } else {
+    document.getElementById('previewOfflineNote').textContent = s.catatan_admin || 'Peserta mengonfirmasi hadir langsung (tidak perlu foto resume).';
+  }
+
   document.getElementById('adminNote').value = s.catatan_admin || '';
   document.getElementById('verifyMsg').textContent = '';
   renderAdminDetail();
@@ -989,7 +1088,7 @@ function selectSubmissionById(id) {
 function updatePreviewMeta(s) {
   document.getElementById('previewMeta').innerHTML = `<b>${escapeHtml(s.nama)}</b> (@${escapeHtml(s.username)})<br><span style="color:var(--muted);font-size:12px;">${escapeHtml(s.kategori)} • ${escapeHtml(s.tanggal_kajian)}</span>`;
   const badge = document.getElementById('previewStatusBadge');
-  badge.className = 'badge ' + (s.status === 'Disetujui' ? 'b-ok' : (s.status === 'Revisi' ? 'b-rev' : 'b-wait'));
+  badge.className = 'badge ' + getStatusBadgeClass(s.status);
   badge.textContent = s.status;
 }
 
@@ -1010,14 +1109,14 @@ function resetImgTransform() {
 }
 
 function openLightboxCurrent() {
-  if (!selectedSub) return;
+  if (!selectedSub || !selectedSub.foto_id) return;
   openLightboxById(selectedSub.id);
 }
 
 function openLightboxById(id) {
   if (!appData) return;
   const s = appData.submissions.find(x => x.id === id);
-  if (!s) return;
+  if (!s || !s.foto_id) return;
   const img = document.getElementById('lightboxImg');
   img.dataset.fileId = s.foto_id;
   img.dataset.retried = '0';
@@ -1108,33 +1207,49 @@ function compressImage(file, maxWidth = 1200, quality = 0.78) {
 async function submitResume() {
   const tgl = document.getElementById('fDate').value;
   const kat = document.getElementById('fKat').value;
-  const file = document.getElementById('fPhoto').files[0];
   const msg = document.getElementById('fMsg');
   const btn = document.getElementById('btnSubmitResume');
 
   msg.style.color = 'var(--red)';
   if (!tgl) { msg.textContent = 'Pilih tanggal kajian dulu.'; return; }
-  if (!file) { msg.textContent = 'Pilih foto catatan terlebih dahulu.'; return; }
-  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-    msg.textContent = 'Hanya boleh foto (JPG, PNG, WEBP).'; return;
-  }
 
+  let res;
   btn.disabled = true;
-  btn.textContent = 'Mengirim...';
-  msg.style.color = 'var(--muted)';
-  msg.textContent = 'Mengompres & mengunggah foto...';
 
   try {
-    const compressed = await compressImage(file);
-    const res = await callApi('uploadResumePhoto', {
-      token: authToken,
-      payload: {
-        kategori: kat,
-        tanggal: tgl,
-        mimeType: compressed.mimeType,
-        base64Data: compressed.base64Data
+    if (submitMode === 'OFFLINE') {
+      btn.textContent = 'Menyimpan...';
+      msg.style.color = 'var(--muted)';
+      msg.textContent = 'Mengirim konfirmasi hadir offline...';
+      res = await callApi('markOffline', {
+        token: authToken,
+        payload: {
+          kategori: kat,
+          tanggal: tgl,
+          catatan: document.getElementById('fOfflineNote').value
+        }
+      });
+    } else {
+      const file = document.getElementById('fPhoto').files[0];
+      if (!file) { msg.textContent = 'Pilih foto catatan terlebih dahulu.'; return; }
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        msg.textContent = 'Hanya boleh foto (JPG, PNG, WEBP).'; return;
       }
-    });
+
+      btn.textContent = 'Mengirim...';
+      msg.style.color = 'var(--muted)';
+      msg.textContent = 'Mengompres & mengunggah foto...';
+      const compressed = await compressImage(file);
+      res = await callApi('uploadResumePhoto', {
+        token: authToken,
+        payload: {
+          kategori: kat,
+          tanggal: tgl,
+          mimeType: compressed.mimeType,
+          base64Data: compressed.base64Data
+        }
+      });
+    }
 
     if (!res.ok) {
       msg.style.color = 'var(--red)';
@@ -1143,11 +1258,16 @@ async function submitResume() {
     }
 
     msg.style.color = 'var(--green)';
-    msg.textContent = res.updated
-      ? 'Foto resume berhasil diperbarui untuk direview ulang!'
-      : 'Foto resume berhasil dikirim!';
-    document.getElementById('fPhoto').value = '';
-    document.getElementById('fPhotoPreviewWrap').classList.add('hidden');
+    if (submitMode === 'OFFLINE') {
+      msg.textContent = 'Kehadiran offline berhasil dicatat (tidak perlu kirim foto).';
+      document.getElementById('fOfflineNote').value = '';
+    } else {
+      msg.textContent = res.updated
+        ? 'Foto resume berhasil diperbarui untuk direview ulang!'
+        : 'Foto resume berhasil dikirim!';
+      document.getElementById('fPhoto').value = '';
+      document.getElementById('fPhotoPreviewWrap').classList.add('hidden');
+    }
 
     const y = Number(document.getElementById('yInput').value);
     const m = Number(document.getElementById('mSel').value);
@@ -1167,7 +1287,7 @@ async function submitResume() {
     msg.textContent = err.message;
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Kirim Foto Resume';
+    btn.textContent = submitMode === 'OFFLINE' ? 'Konfirmasi Hadir Offline' : 'Kirim Foto Resume';
   }
 }
 
@@ -1175,25 +1295,29 @@ function prepareReuploadById(id) {
   if (!appData) return;
   const s = appData.submissions.find(x => x.id === id);
   if (!s) return;
+  setSubmitMode('ONLINE');
   document.getElementById('fDate').value = s.tanggal_kajian;
   document.getElementById('fKat').value = s.kategori;
   syncKamisQuickPick();
   document.getElementById('fMsg').style.color = 'var(--amber)';
-  document.getElementById('fMsg').textContent = 'Silakan pilih foto baru lalu kirim ulang.';
+  document.getElementById('fMsg').textContent = 'Silakan pilih foto baru lalu kirim ulang (atau pilih Hadir Offline).';
   document.getElementById('userFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function renderUserHistory(list) {
   const box = document.getElementById('myHistory');
   if (!list.length) {
-    box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Belum ada setoran bulan ini.</p>`;
+    box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Belum ada catatan bulan ini.</p>`;
     return;
   }
   box.innerHTML = list.map(s => {
-    const bClass = s.status === 'Disetujui' ? 'b-ok' : (s.status === 'Revisi' ? 'b-rev' : 'b-wait');
+    const bClass = getStatusBadgeClass(s.status);
     const safeId = escapeHtml(s.id);
+    const viewBtn = s.foto_id
+      ? `<button class="btn btn-ghost btn-sm" onclick="openLightboxById('${safeId}')">Lihat Foto</button>`
+      : `<span style="font-size:11px;color:var(--muted);align-self:center;">Tanpa lampiran foto</span>`;
     const reuploadBtn = s.status === 'Revisi'
-      ? `<button class="btn btn-rev btn-sm" onclick="prepareReuploadById('${safeId}')">Upload Ulang</button>`
+      ? `<button class="btn btn-rev btn-sm" onclick="prepareReuploadById('${safeId}')">Perbaiki / Kirim Ulang</button>`
       : '';
     return `<div class="item" style="cursor:default;flex-direction:column;align-items:stretch;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -1204,7 +1328,7 @@ function renderUserHistory(list) {
         <span class="badge ${bClass}">${escapeHtml(s.status)}</span>
       </div>
       <div style="display:flex;gap:6px;margin-top:6px;">
-        <button class="btn btn-ghost btn-sm" onclick="openLightboxById('${safeId}')">Lihat Foto</button>
+        ${viewBtn}
         ${reuploadBtn}
       </div>
     </div>`;
@@ -1223,7 +1347,7 @@ function exportCsv() {
   appData.submissions.forEach(s => {
     lines.push([
       s.tanggal_kajian, s.kategori, s.username, s.nama,
-      s.timestamp, s.status, s.catatan_admin, s.foto_url
+      s.timestamp, s.status, s.catatan_admin, s.foto_url || '-'
     ].map(esc).join(','));
   });
 
