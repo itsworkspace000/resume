@@ -3,34 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resume Tausiyah</title>
+  <title>Resume Tausiyah &amp; Kehadiran</title>
   <style>
     :root {
       --bg:#f1f5f9; --card:#ffffff; --line:#e2e8f0; --ink:#0f172a; --muted:#64748b;
-      --pri:#0f766e; --blue:#2563eb; --green:#16a34a; --amber:#d97706; --red:#dc2626;
+      --pri:#0f766e; --pri-soft:#ccfbf1; --blue:#2563eb; --green:#16a34a; --amber:#d97706; --red:#dc2626;
     }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
     .hidden { display:none !important; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 1px 3px rgba(15,23,42,.04); }
-    .btn { border:0; border-radius:10px; padding:9px 14px; font-weight:600; cursor:pointer; font-size:13px; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:opacity .15s; }
+    .btn { border:0; border-radius:10px; padding:9px 14px; font-weight:600; cursor:pointer; font-size:13px; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:opacity .15s; text-decoration:none; }
     .btn:disabled { opacity:.55; cursor:not-allowed; }
     .btn-pri { background:var(--pri); color:#fff; }
     .btn-ok { background:var(--green); color:#fff; }
     .btn-rev { background:var(--amber); color:#fff; }
     .btn-danger { background:#fee2e2; color:#991b1b; }
     .btn-ghost { background:#e2e8f0; color:var(--ink); }
-    .btn-sm { padding:6px 10px; font-size:12px; border-radius:8px; }
-    input, select, textarea { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:10px; font-size:14px; font-family:inherit; background:#fff; }
+    .btn-sm { padding:5px 10px; font-size:12px; border-radius:8px; }
+    .btn-xs { padding:3px 8px; font-size:11px; border-radius:7px; }
+    input, select, textarea { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:10px; font-size:14px; font-family:inherit; background:#fff; color:var(--ink); }
     input:focus, select:focus, textarea:focus { outline:2px solid #99f6e4; border-color:var(--pri); }
 
-    .topbar { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; padding:12px 18px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+    .topbar { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; padding:12px 18px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30; }
+    .menubar { display:flex; gap:8px; overflow-x:auto; padding:10px 18px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:57px; z-index:25; }
+    .nav-tab { padding:8px 14px; border-radius:10px; border:1px solid var(--line); background:#f8fafc; color:var(--ink); font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .nav-tab:hover { border-color:var(--pri); }
+    .nav-tab.active { background:var(--pri); color:#fff; border-color:var(--pri); }
+    .nav-tab.ext { background:#fff; color:var(--blue); border-color:#bfdbfe; }
+    .nav-tab.ext:hover { background:#eff6ff; }
+
     .sync-pill { font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef3c7; color:#92400e; }
-    .wrap { max-width:1380px; margin:16px auto; padding:0 14px 32px; }
+    .wrap { max-width:1380px; margin:16px auto; padding:0 14px 36px; }
     .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
     @media (max-width:720px) { .kpi-grid { grid-template-columns:repeat(2,1fr); } }
     .kpi b { display:block; font-size:22px; margin-top:4px; }
     .kpi small { color:var(--muted); font-size:11px; }
+
+    .home-top-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    @media (max-width:860px) { .home-top-grid { grid-template-columns:1fr; } }
+    .att-home-grid { display:grid; grid-template-columns:1.15fr 0.85fr; gap:16px; align-items:start; }
+    @media (max-width:920px) { .att-home-grid { grid-template-columns:1fr; } }
 
     .legend { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; font-size:11px; }
     .cal-head, .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
@@ -39,7 +52,7 @@
     .day:hover { border-color:var(--blue); }
     .day.today { border-color:var(--pri); background:#f0fdfa; }
     .day.active { outline:2px solid var(--blue); background:#eff6ff; }
-        .day-num { font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:2px; }
+    .day-num { font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:2px; }
     .day-count { min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:#2563eb; color:#fff; font-size:10px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; line-height:1; }
     .day-count.full { background:#16a34a; }
     .chip-admin { display:flex !important; justify-content:space-between; align-items:center; gap:3px; }
@@ -49,9 +62,17 @@
       .wrap { padding:0 10px 28px; }
       .card { padding:12px; }
       .cal-head, .cal-grid { gap:3px; }
-      .day { min-height:64px; padding:3px; font-size:11px; }
+      .day { min-height:62px; padding:3px; font-size:11px; }
       .chip { font-size:9px; padding:1px 3px; }
+      .menubar { top:auto; position:static; padding:8px 12px; }
     }
+
+    /* Mini calendar (User Home Kehadiran) */
+    .mini-cal-wrap { border:1px solid var(--line); border-radius:12px; padding:12px; background:#f8fafc; }
+    .mini-day { min-height:46px; border:1px solid var(--line); border-radius:8px; padding:3px; background:#fff; cursor:pointer; font-size:11px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; transition:transform .12s, box-shadow .12s; }
+    .mini-day.in-cutoff { border-color:#cbd5e1; }
+    .mini-day.selected { outline:2.5px solid var(--blue); background:#eff6ff; transform:scale(1.04); box-shadow:0 0 0 4px rgba(37,99,235,.18); }
+    .mini-code { font-size:9px; font-weight:800; padding:1px 4px; border-radius:5px; width:100%; text-align:center; }
 
     .c-none { background:#f1f5f9; color:#475569; }
     .c-ah { background:#dbeafe; color:#1e40af; }
@@ -61,20 +82,25 @@
     .c-ok { background:#dcfce7; color:#166534; }
     .c-off { background:#ccfbf1; color:#115e59; }
     .c-rev { background:#fee2e2; color:#991b1b; }
+    .c-warn { background:#fef3c7; color:#92400e; }
+    .c-purple { background:#f3e8ff; color:#6b21a8; }
 
     .admin-grid { display:grid; grid-template-columns:1.08fr 0.96fr 0.96fr; gap:14px; align-items:start; }
     @media (max-width:1080px) { .admin-grid { grid-template-columns:1fr; } }
     .user-grid { display:grid; grid-template-columns:1.15fr 0.85fr; gap:14px; align-items:start; }
     @media (max-width:900px) { .user-grid { grid-template-columns:1fr; } }
+    .two-col { display:grid; grid-template-columns:1fr 1.1fr; gap:14px; align-items:start; }
+    @media (max-width:960px) { .two-col { grid-template-columns:1fr; } }
 
     .item { padding:10px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; }
     .item.selected { border-color:var(--blue); background:#eff6ff; }
-    .badge { padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
+    .badge { padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; display:inline-block; }
     .b-ok { background:#dcfce7; color:#166534; }
     .b-off { background:#ccfbf1; color:#115e59; }
     .b-rev { background:#fef3c7; color:#92400e; }
     .b-wait { background:#e0e7ff; color:#3730a3; }
     .b-no { background:#fee2e2; color:#991b1b; }
+    .b-purple { background:#f3e8ff; color:#6b21a8; }
 
     .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
     .tab { padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:12px; font-weight:600; color:var(--ink); }
@@ -84,17 +110,29 @@
     .pill { flex:1; text-align:center; padding:7px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px; font-weight:700; cursor:pointer; background:#f8fafc; }
     .pill.active { background:var(--pri); color:#fff; border-color:var(--pri); }
 
-    .img-stage { width:100%; height:360px; overflow:auto; border-radius:10px; border:1px solid var(--line); background:#0f172a; display:flex; align-items:center; justify-content:center; padding:8px; }
+    .img-stage { width:100%; height:340px; overflow:auto; border-radius:10px; border:1px solid var(--line); background:#0f172a; display:flex; align-items:center; justify-content:center; padding:8px; }
     .preview-img { max-width:100%; max-height:100%; object-fit:contain; transition:transform .15s ease; }
-    .thumb-local { width:100%; max-height:180px; object-fit:contain; border-radius:10px; border:1px solid var(--line); background:#f8fafc; margin-top:6px; }
-    .offline-box { background:#f0fdfa; border:1px solid #99f6e4; color:#115e59; padding:14px; border-radius:10px; font-size:13px; line-height:1.5; }
+    .thumb-local { width:100%; max-height:160px; object-fit:contain; border-radius:10px; border:1px solid var(--line); background:#f8fafc; margin-top:6px; }
+    .offline-box { background:#f0fdfa; border:1px solid #99f6e4; color:#115e59; padding:12px; border-radius:10px; font-size:13px; line-height:1.5; }
+    .note-box { background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; padding:12px; border-radius:10px; font-size:13px; line-height:1.5; }
+    .warn-banner { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:8px 10px; border-radius:8px; font-size:12px; font-weight:600; margin-top:6px; }
+    .banner-mabit { background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:12px; }
 
-    .modal { position:fixed; inset:0; background:rgba(15,23,42,.82); z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; }
+    .modal { position:fixed; inset:0; background:rgba(15,23,42,.82); z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; }
     .modal-card { background:#fff; border-radius:14px; padding:18px; width:100%; max-width:380px; }
     .modal img { max-width:95vw; max-height:82vh; object-fit:contain; border-radius:10px; background:#fff; }
-    .banner-mabit { background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:12px; }
-    .scroll-list { max-height:460px; overflow-y:auto; padding-right:2px; }
-    .user-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; margin-bottom:6px; font-size:13px; flex-wrap:wrap; }
+    .scroll-list { max-height:420px; overflow-y:auto; padding-right:2px; }
+    .user-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px; font-size:13px; flex-wrap:wrap; background:#fff; }
+
+    .stat-row { border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:8px; background:#fff; }
+    .stat-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px; }
+    .date-chip-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .date-link { display:inline-flex; align-items:center; gap:5px; padding:4px 8px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; font-size:11px; font-weight:600; cursor:pointer; color:var(--ink); }
+    .date-link:hover { border-color:var(--blue); background:#eff6ff; color:var(--blue); }
+
+    .att-row { border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:10px; background:#fff; }
+    .att-row-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .att-extra { margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; align-items:end; }
   </style>
 </head>
 <body>
@@ -102,7 +140,7 @@
   <!-- LOGIN -->
   <div id="loginView" class="card" style="max-width:390px;margin:70px auto;">
     <h2 style="margin:0 0 4px;">Resume Tausiyah</h2>
-    <p style="margin:0 0 16px;color:var(--muted);font-size:13px;">Masuk menggunakan username &amp; password Anda</p>
+    <p style="margin:0 0 16px;color:var(--muted);font-size:13px;">Portal Resume Kajian &amp; Rekap Kehadiran</p>
     <form id="loginForm" onsubmit="event.preventDefault(); doLogin();" style="display:flex;flex-direction:column;gap:10px;">
       <input id="uInput" placeholder="Username" autocomplete="username" required>
       <input id="pInput" type="password" placeholder="Password" autocomplete="current-password" required>
@@ -121,196 +159,421 @@
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <select id="mSel" style="width:auto;" onchange="onPeriodChange()"></select>
-        <input id="yInput" type="number" style="width:88px;" onchange="onPeriodChange()">
-        <button id="btnMabitModal" class="btn btn-ghost hidden" onclick="toggleBox('mabitBox')">Jadwal Mabit</button>
-        <button id="btnUsersModal" class="btn btn-ghost hidden" onclick="toggleBox('usersBox')">Peserta</button>
-        <button id="btnExportCsv" class="btn btn-ghost hidden" onclick="exportCsv()">Ekspor CSV</button>
-        <button class="btn btn-ghost" onclick="openPassModal()">Ubah Password</button>
-        <button class="btn btn-ghost" onclick="logout()">Keluar</button>
+        <input id="yInput" type="number" style="width:86px;" onchange="onPeriodChange()">
+        <button class="btn btn-ghost btn-sm" onclick="refreshData()">Muat Ulang</button>
+        <button class="btn btn-ghost btn-sm" onclick="openPassModal()">Ubah Password</button>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Keluar</button>
       </div>
     </div>
 
+    <!-- NAVIGATION MENU -->
+    <div id="userMenubar" class="menubar hidden">
+      <button class="nav-tab active" data-utab="HOME" onclick="setUserTab('HOME')">Home</button>
+      <button class="nav-tab" data-utab="RESUME" onclick="setUserTab('RESUME')">Input Resume</button>
+      <a class="nav-tab ext" href="https://sankar-dtr.my.id/v2/">Mutabaah Yaumiyah ↗</a>
+      <a class="nav-tab ext" href="https://smkidt.portalsdti.id/login">SMKI ↗</a>
+      <a class="nav-tab ext" href="https://checkpoint-tksd.netlify.app/">Presensi ↗</a>
+    </div>
+
+    <div id="adminMenubar" class="menubar hidden">
+      <button class="nav-tab active" data-atab="RESUME" onclick="setAdminTab('RESUME')">Kalender Resume</button>
+      <button class="nav-tab" data-atab="ATTENDANCE" onclick="setAdminTab('ATTENDANCE')">Input Rekap Kehadiran</button>
+      <button class="nav-tab" data-atab="NOTES" onclick="setAdminTab('NOTES')">Resume Kajian</button>
+      <button class="nav-tab" data-atab="CIVITAS" onclick="setAdminTab('CIVITAS')">Civitas</button>
+    </div>
+
     <div class="wrap">
-      <!-- ADMIN MABIT BOX -->
-      <div id="mabitBox" class="card hidden" style="margin-bottom:14px;">
-        <strong>Atur Jadwal Mabit Bulan Ini</strong>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;">
-          <input id="mabitDate" type="date" style="width:auto;">
-          <input id="mabitNote" placeholder="Catatan (misal: Mabit Awal Bulan)" style="flex:1;min-width:200px;">
-          <button class="btn btn-pri" onclick="saveMabit()">Simpan</button>
-          <button class="btn btn-danger" onclick="clearMabit()">Hapus Jadwal</button>
-        </div>
-        <div id="mabitMsg" style="font-size:12px;margin-top:6px;"></div>
-      </div>
+      <!-- ==================== USER PORTAL ==================== -->
+      <div id="userPortal" class="hidden">
 
-      <!-- ADMIN KELOLA PESERTA BOX -->
-      <div id="usersBox" class="card hidden" style="margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <strong>Kelola Akun Peserta &amp; Admin</strong>
-          <span id="usersCountInfo" style="font-size:12px;color:var(--muted);"></span>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px;">
-          <input id="nuUser" placeholder="Username (tanpa spasi)">
-          <input id="nuName" placeholder="Nama Lengkap">
-          <input id="nuPass" type="password" placeholder="Password (min 4 huruf)">
-          <select id="nuRole">
-            <option value="user">Peserta (User)</option>
-            <option value="admin">Admin</option>
-          </select>
-          <button class="btn btn-pri" onclick="addNewUser()">+ Tambah Akun</button>
-        </div>
-        <div id="nuMsg" style="font-size:12px;margin:6px 0 10px;"></div>
-        <div id="allUsersList" class="scroll-list" style="max-height:240px;"></div>
-      </div>
-
-      <!-- KPI -->
-      <div class="kpi-grid" id="kpiGrid"></div>
-
-      <!-- USER VIEW -->
-      <div id="userView" class="user-grid hidden">
-        <div class="card">
-          <h3 style="margin:0 0 8px;">Kalender Kajian</h3>
-          <div id="uMabitBanner" class="banner-mabit hidden"></div>
-          <div class="legend">
-            <span class="chip c-none">○ Belum</span>
-            <span class="chip c-sankar">⏳ Review</span>
-            <span class="chip c-off">● Offline</span>
-            <span class="chip c-ok">✓ Disetujui</span>
-            <span class="chip c-rev">! Revisi</span>
-          </div>
-          <div class="cal-head" id="uCalHead"></div>
-          <div class="cal-grid" id="uCalGrid"></div>
-        </div>
-
-        <div>
-          <div id="userFormCard" class="card" style="margin-bottom:14px;">
-            <h3 style="margin:0 0 10px;">Setor / Konfirmasi Kajian</h3>
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <div>
-                <label style="font-size:12px;color:var(--muted);">Tanggal Kajian</label>
-                <input id="fDate" type="date" onchange="syncKamisQuickPick()">
+        <!-- USER: HOME -->
+        <div id="userHomePage">
+          <div class="home-top-grid">
+            <!-- CARD 1: REKAP RESUME -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                <h3 style="margin:0;">Rekap Resume</h3>
+                <span id="homeResumePeriod" class="badge b-wait"></span>
               </div>
-              <div>
-                <label style="font-size:12px;color:var(--muted);">Kategori Kajian</label>
-                <select id="fKat" onchange="syncKamisQuickPick()">
-                  <option value="Al-Hikam">Al-Hikam (AH) — Kamis</option>
-                  <option value="Ma'rifatullah">Ma'rifatullah (MR) — Kamis</option>
-                  <option value="Tausiyah Sankar">Tausiyah Sankar — Jumat</option>
-                  <option value="Mabit">Mabit — Bulanan</option>
-                </select>
-                <div id="kamisQuickPick" class="quick-pills hidden">
-                  <div id="btnPickAH" class="pill active" data-kat="Al-Hikam" onclick="pickKat(this.dataset.kat)">Al-Hikam (AH)</div>
-                  <div id="btnPickMR" class="pill" data-kat="Ma'rifatullah" onclick="pickKat(this.dataset.kat)">Ma'rifatullah (MR)</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+                <div style="background:#dcfce7;padding:10px 12px;border-radius:10px;color:#166534;">
+                  <div style="font-size:12px;">Sudah Diinput</div>
+                  <b id="homeResumeDone" style="font-size:22px;">0</b>
+                </div>
+                <div style="background:#fee2e2;padding:10px 12px;border-radius:10px;color:#991b1b;">
+                  <div style="font-size:12px;">Belum Diinput</div>
+                  <b id="homeResumeMissing" style="font-size:22px;">0</b>
                 </div>
               </div>
-
-              <div>
-                <label style="font-size:12px;color:var(--muted);">Status Kehadiran</label>
-                <div class="quick-pills">
-                  <div id="btnModeOnline" class="pill active" onclick="setSubmitMode('ONLINE')">Upload Foto (Online)</div>
-                  <div id="btnModeOffline" class="pill" onclick="setSubmitMode('OFFLINE')">Hadir Offline (Tanpa Foto)</div>
-                </div>
-              </div>
-
-              <div id="photoInputGroup">
-                <label style="font-size:12px;color:var(--muted);">Foto Catatan (JPG, PNG, WEBP)</label>
-                <input id="fPhoto" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onchange="onPhotoSelected()">
-                <div id="fPhotoPreviewWrap" class="hidden">
-                  <img id="fPhotoPreview" class="thumb-local" alt="Preview pilihan">
-                  <div id="fPhotoInfo" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
-                </div>
-              </div>
-
-              <div id="offlineInputGroup" class="hidden">
-                <div class="offline-box" style="padding:10px;margin-bottom:8px;">
-                  Anda hadir langsung (offline), sehingga <b>tidak perlu mengunggah foto resume</b>.
-                </div>
-                <label style="font-size:12px;color:var(--muted);">Keterangan Singkat (Opsional)</label>
-                <input id="fOfflineNote" placeholder="Contoh: Hadir langsung di lokasi kajian">
-              </div>
-
-              <button id="btnSubmitResume" class="btn btn-pri" onclick="submitResume()">Kirim Foto Resume</button>
-              <div id="fMsg" style="font-size:13px;"></div>
+              <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">Daftar Kajian Belum Diinput (Klik untuk setor):</div>
+              <div id="homeMissingResumeList" class="scroll-list" style="max-height:220px;"></div>
             </div>
+
+            <!-- CARD 2: REKAP CUTI TAHUNAN -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                <h3 style="margin:0;">Rekap Cuti Tahunan</h3>
+                <span id="homeLeaveYearBadge" class="badge b-purple"></span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                <div style="background:#f3e8ff;padding:10px 12px;border-radius:10px;color:#6b21a8;">
+                  <div style="font-size:12px;">Sudah Digunakan</div>
+                  <b id="homeLeaveUsed" style="font-size:22px;">0 hari</b>
+                </div>
+                <div style="background:#f0fdfa;padding:10px 12px;border-radius:10px;color:#0f766e;">
+                  <div style="font-size:12px;">Sisa Cuti (Kuota 6)</div>
+                  <b id="homeLeaveRemain" style="font-size:22px;">6 hari</b>
+                </div>
+              </div>
+              <div id="homeLeaveWarn" class="warn-banner hidden"></div>
+              <div style="font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 6px;">Rincian Tanggal Cuti (Klik tanggal untuk lihat di kalender):</div>
+              <div id="homeLeaveList" class="scroll-list" style="max-height:200px;"></div>
+            </div>
+          </div>
+
+          <!-- CARD 3: REKAP KEHADIRAN & KALENDER KECIL -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <div>
+                <h3 style="margin:0;">Rekap Kehadiran (Periode Cut Off Berjalan)</h3>
+                <div id="homeCutoffText" style="font-size:12px;color:var(--muted);margin-top:2px;"></div>
+              </div>
+              <span class="badge b-wait">Klik tanggal untuk sorot kalender</span>
+            </div>
+
+            <div class="att-home-grid">
+              <div id="homeAttBreakdown"></div>
+
+              <div id="miniCalBox" class="mini-cal-wrap">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <button class="btn btn-ghost btn-xs" onclick="shiftMiniCal(-1)">◀</button>
+                  <strong id="miniCalTitle" style="font-size:13px;"></strong>
+                  <button class="btn btn-ghost btn-xs" onclick="shiftMiniCal(1)">▶</button>
+                </div>
+                <div class="cal-head" id="miniCalHead"></div>
+                <div class="cal-grid" id="miniCalGrid"></div>
+                <div id="miniCalLegend" class="legend" style="margin-top:8px;margin-bottom:6px;">
+                  <span class="chip c-ok">TW: Tepat Waktu</span>
+                  <span class="chip c-warn">TL: Terlambat</span>
+                  <span class="chip c-purple">CT/CK: Cuti</span>
+                  <span class="chip c-ah">I1/I3: Izin</span>
+                  <span class="chip c-rev">SK/TK: Sakit/Alfa</span>
+                  <span class="chip c-off">TP: Tugas</span>
+                </div>
+                <div id="miniCalDetail" class="note-box hidden" style="margin-top:8px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- USER: INPUT RESUME -->
+        <div id="userResumePage" class="hidden">
+          <div class="kpi-grid" id="userKpiGrid"></div>
+          <div class="user-grid">
+            <div>
+              <div class="card" style="margin-bottom:14px;">
+                <h3 style="margin:0 0 8px;">Kalender Kajian</h3>
+                <div id="uMabitBanner" class="banner-mabit hidden"></div>
+                <div class="legend">
+                  <span class="chip c-none">○ Belum</span>
+                  <span class="chip c-sankar">⏳ Review</span>
+                  <span class="chip c-off">● Offline</span>
+                  <span class="chip c-ok">✓ Disetujui</span>
+                  <span class="chip c-rev">! Revisi</span>
+                </div>
+                <div class="cal-head" id="uCalHead"></div>
+                <div class="cal-grid" id="uCalGrid"></div>
+              </div>
+
+              <!-- CATATAN PANDUAN RESUME DARI ADMIN -->
+              <div class="card">
+                <h3 style="margin:0 0 8px;">Catatan Kajian dari Admin</h3>
+                <div id="userAdminNotesBox" style="font-size:13px;color:var(--muted);">Pilih tanggal di kalender untuk melihat catatan panduan resume dari admin.</div>
+              </div>
+            </div>
+
+            <div>
+              <div id="userFormCard" class="card" style="margin-bottom:14px;">
+                <h3 style="margin:0 0 10px;">Setor / Konfirmasi Kajian</h3>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div>
+                    <label style="font-size:12px;color:var(--muted);">Tanggal Kajian</label>
+                    <input id="fDate" type="date" onchange="onUserFormDateOrKatChange()">
+                  </div>
+                  <div>
+                    <label style="font-size:12px;color:var(--muted);">Kategori Kajian</label>
+                    <select id="fKat" onchange="onUserFormDateOrKatChange()">
+                      <option value="Al-Hikam">Al-Hikam (AH) — Kamis</option>
+                      <option value="Ma'rifatullah">Ma'rifatullah (MR) — Kamis</option>
+                      <option value="Tausiyah Sankar">Tausiyah Sankar — Jumat</option>
+                      <option value="Mabit">Mabit — Bulanan</option>
+                    </select>
+                    <div id="kamisQuickPick" class="quick-pills hidden">
+                      <div id="btnPickAH" class="pill active" data-kat="Al-Hikam" onclick="pickKat(this.dataset.kat)">Al-Hikam (AH)</div>
+                      <div id="btnPickMR" class="pill" data-kat="Ma'rifatullah" onclick="pickKat(this.dataset.kat)">Ma'rifatullah (MR)</div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label style="font-size:12px;color:var(--muted);">Status Kehadiran</label>
+                    <div class="quick-pills">
+                      <div id="btnModeOnline" class="pill active" onclick="setSubmitMode('ONLINE')">Upload Foto (Online)</div>
+                      <div id="btnModeOffline" class="pill" onclick="setSubmitMode('OFFLINE')">Hadir Offline (Tanpa Foto)</div>
+                    </div>
+                  </div>
+
+                  <div id="photoInputGroup">
+                    <label style="font-size:12px;color:var(--muted);">Foto Catatan (JPG, PNG, WEBP)</label>
+                    <input id="fPhoto" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onchange="onPhotoSelected()">
+                    <div id="fPhotoPreviewWrap" class="hidden">
+                      <img id="fPhotoPreview" class="thumb-local" alt="Preview pilihan">
+                      <div id="fPhotoInfo" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
+                    </div>
+                  </div>
+
+                  <div id="offlineInputGroup" class="hidden">
+                    <div class="offline-box" style="padding:10px;margin-bottom:8px;">
+                      Anda hadir langsung (offline), sehingga <b>tidak perlu mengunggah foto resume</b>.
+                    </div>
+                    <label style="font-size:12px;color:var(--muted);">Keterangan Singkat (Opsional)</label>
+                    <input id="fOfflineNote" placeholder="Contoh: Hadir langsung di lokasi kajian">
+                  </div>
+
+                  <button id="btnSubmitResume" class="btn btn-pri" onclick="submitResume()">Kirim Foto Resume</button>
+                  <div id="fMsg" style="font-size:13px;"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="margin:0 0 10px;">Riwayat Setoran Bulan Ini</h3>
+                <div id="myHistory" class="scroll-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ADMIN PORTAL ==================== -->
+      <div id="adminPortal" class="hidden">
+
+        <!-- ADMIN 1: KALENDER RESUME -->
+        <div id="adminResumePage">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <div class="kpi-grid" id="adminKpiGrid" style="flex:1;margin-bottom:0;min-width:280px;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-ghost" onclick="toggleBox('mabitBox')">Jadwal Mabit</button>
+              <button class="btn btn-ghost" onclick="exportCsv()">Ekspor CSV</button>
+            </div>
+          </div>
+
+          <!-- ADMIN MABIT BOX -->
+          <div id="mabitBox" class="card hidden" style="margin-bottom:14px;">
+            <strong>Atur Jadwal Mabit Bulan Ini</strong>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;">
+              <input id="mabitDate" type="date" style="width:auto;">
+              <input id="mabitNote" placeholder="Catatan (misal: Mabit Awal Bulan)" style="flex:1;min-width:200px;">
+              <button class="btn btn-pri" onclick="saveMabit()">Simpan</button>
+              <button class="btn btn-danger" onclick="clearMabit()">Hapus Jadwal</button>
+            </div>
+            <div id="mabitMsg" style="font-size:12px;margin-top:6px;"></div>
+          </div>
+
+          <div class="admin-grid">
+            <div class="card">
+              <h3 style="margin:0 0 8px;">Kalender Kepatuhan</h3>
+              <div class="legend">
+                <span class="chip c-ah">AH: Al-Hikam</span>
+                <span class="chip c-mr">MR: Ma'rifatullah</span>
+                <span class="chip c-sankar">Sankar</span>
+                <span class="chip c-mabit">Mabit</span>
+                <span class="chip c-ok">✓ Lengkap</span>
+              </div>
+              <div class="cal-head" id="aCalHead"></div>
+              <div class="cal-grid" id="aCalGrid"></div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <h3 id="detailTitle" style="margin:0 0 2px;">Pilih tanggal di kalender</h3>
+                  <div id="detailSubTitle" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
+                </div>
+                <button id="btnCopyWa" class="btn btn-ghost btn-sm hidden" onclick="copyMissingForWa()">Salin ke WA</button>
+              </div>
+              <div id="kamisTabs" class="tabs hidden">
+                <button class="tab active" data-kat="ALL" onclick="setKamisFilter(this.dataset.kat, this)">Semua</button>
+                <button class="tab" data-kat="Al-Hikam" onclick="setKamisFilter(this.dataset.kat, this)">Al-Hikam (AH)</button>
+                <button class="tab" data-kat="Ma'rifatullah" onclick="setKamisFilter(this.dataset.kat, this)">Ma'rifatullah (MR)</button>
+              </div>
+              <div class="tabs">
+                <button class="tab active" id="tabDone" onclick="setListTab('DONE')">Sudah Mengumpulkan (0)</button>
+                <button class="tab" id="tabMissing" onclick="setListTab('MISSING')">Belum Mengumpulkan (0)</button>
+              </div>
+              <input id="adminSearch" placeholder="Cari nama / username..." style="margin-bottom:10px;" oninput="renderAdminDetail()">
+              <div id="participantList" class="scroll-list"></div>
+            </div>
+
+            <div>
+              <div class="card" style="margin-bottom:14px;">
+                <h3 style="margin:0 0 8px;">Pratinjau &amp; Verifikasi</h3>
+                <div id="previewEmpty" style="color:var(--muted);font-size:13px;">Klik salah satu nama di daftar <b>Sudah Mengumpulkan</b> untuk melihat foto catatan atau status hadir offline.</div>
+                <div id="previewPanel" class="hidden">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                    <div id="previewMeta" style="font-size:13px;"></div>
+                    <span id="previewStatusBadge" class="badge"></span>
+                  </div>
+
+                  <div id="previewPhotoBox">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                      <button class="btn btn-ghost btn-sm" onclick="zoomImg(-0.2)">Zoom -</button>
+                      <button class="btn btn-ghost btn-sm" onclick="zoomImg(0.2)">Zoom +</button>
+                      <button class="btn btn-ghost btn-sm" onclick="rotateImg()">Putar 90°</button>
+                      <button class="btn btn-ghost btn-sm" onclick="resetImgTransform()">Reset</button>
+                      <button class="btn btn-ghost btn-sm" onclick="openLightboxCurrent()">Layar Penuh</button>
+                    </div>
+                    <div class="img-stage">
+                      <img id="previewImg" class="preview-img" alt="Foto Resume" onerror="fallbackDriveImg(this)">
+                    </div>
+                  </div>
+
+                  <div id="previewOfflineBox" class="offline-box hidden">
+                    <b>Peserta Hadir Offline</b><br>
+                    <span id="previewOfflineNote"></span>
+                  </div>
+
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                    <button id="btnApprove" class="btn btn-ok btn-sm" onclick="verify('Disetujui')">Setujui</button>
+                    <button id="btnRevise" class="btn btn-rev btn-sm" onclick="verify('Revisi')">Minta Revisi</button>
+                    <a id="downloadLink" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Unduh Foto</a>
+                    <button id="btnDeleteSub" class="btn btn-danger btn-sm" onclick="adminDeleteSubmission()">Hapus Laporan</button>
+                  </div>
+                  <textarea id="adminNote" rows="2" placeholder="Catatan feedback untuk peserta (opsional)..." style="margin-top:8px;"></textarea>
+                  <div id="verifyMsg" style="font-size:13px;margin-top:6px;"></div>
+                </div>
+              </div>
+
+              <!-- CATATAN KAJIAN TANGGAL TERPILIH -->
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                  <strong style="font-size:14px;">Catatan Kajian Tanggal Ini</strong>
+                  <button class="btn btn-ghost btn-xs" onclick="openNoteEditorForSelectedDate()">+ Tambah / Edit</button>
+                </div>
+                <div id="adminDayNotesPreview" style="font-size:13px;color:var(--muted);">Belum ada catatan admin untuk tanggal ini.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN 2: INPUT REKAP KEHADIRAN -->
+        <div id="adminAttendancePage" class="hidden">
+          <div class="card" style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <strong>Pengaturan Periode Cut Off Kehadiran</strong>
+                <div style="font-size:12px;color:var(--muted);">Rentang tanggal ini menentukan perhitungan keterlambatan &amp; izin di Home seluruh peserta.</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <input id="cutoffStartInput" type="date" style="width:auto;">
+                <span>s/d</span>
+                <input id="cutoffEndInput" type="date" style="width:auto;">
+                <button class="btn btn-pri btn-sm" onclick="saveCutoff()">Simpan Cut Off</button>
+              </div>
+            </div>
+            <div id="cutoffMsg" style="font-size:12px;margin-top:6px;"></div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h3 style="margin:0 0 8px;">Kalender Kehadiran</h3>
+              <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">Klik tanggal untuk mengisi/mengedit kehadiran semua civitas (default otomatis <b>Tepat Waktu</b>).</p>
+              <div class="cal-head" id="attCalHead"></div>
+              <div class="cal-grid" id="attCalGrid"></div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <div>
+                  <h3 id="attDateTitle" style="margin:0;">Input Kehadiran</h3>
+                  <div id="attDateSub" style="font-size:12px;color:var(--muted);"></div>
+                </div>
+                <button id="btnBulkAtt" class="btn btn-pri btn-sm" onclick="saveAllNoPhotoAttendance()">Simpan Semua (Tanpa Foto)</button>
+              </div>
+              <div id="attBulkMsg" style="font-size:12px;margin-bottom:8px;"></div>
+              <div id="attCivitasList" class="scroll-list" style="max-height:560px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN 3: RESUME KAJIAN (CATATAN ADMIN) -->
+        <div id="adminNotesPage" class="hidden">
+          <div class="two-col">
+            <div class="card">
+              <h3 style="margin:0 0 10px;">Tambah / Edit Catatan Resume Kajian</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div>
+                  <label style="font-size:12px;color:var(--muted);">Tanggal Kajian</label>
+                  <input id="noteDateInput" type="date">
+                </div>
+                <div>
+                  <label style="font-size:12px;color:var(--muted);">Jenis Kajian</label>
+                  <select id="noteKatInput">
+                    <option value="Al-Hikam">Al-Hikam (AH)</option>
+                    <option value="Ma'rifatullah">Ma'rifatullah (MR)</option>
+                    <option value="Tausiyah Sankar">Tausiyah Sankar</option>
+                    <option value="Mabit">Mabit</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size:12px;color:var(--muted);">Judul / Tema Kajian (Opsional)</label>
+                  <input id="noteTitleInput" placeholder="Contoh: Bab Ikhlas &amp; Mengenal Allah">
+                </div>
+                <div>
+                  <label style="font-size:12px;color:var(--muted);">Isi Catatan / Poin Resume (Untuk Membantu Peserta)</label>
+                  <textarea id="noteBodyInput" rows="7" placeholder="Tulis poin-poin inti tausiyah agar peserta mudah menyusun resume..."></textarea>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button id="btnSaveNote" class="btn btn-pri" onclick="saveAdminNote()">Simpan Catatan</button>
+                  <button class="btn btn-ghost" onclick="resetNoteForm()">Reset Form</button>
+                </div>
+                <div id="noteFormMsg" style="font-size:13px;"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 10px;">Daftar Catatan Kajian Bulan Ini</h3>
+              <div id="adminNotesList" class="scroll-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN 4: CIVITAS -->
+        <div id="adminCivitasPage" class="hidden">
+          <div class="card" style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <h3 style="margin:0;">Tambah Data Civitas / Admin</h3>
+                <div id="usersCountInfo" style="font-size:12px;color:var(--muted);margin-top:2px;"></div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px;">
+              <input id="nuUser" placeholder="Username (tanpa spasi)">
+              <input id="nuName" placeholder="Nama Lengkap">
+              <input id="nuPass" type="password" placeholder="Password (min 4 huruf)">
+              <select id="nuRole">
+                <option value="user">Civitas / Peserta</option>
+                <option value="admin">Admin</option>
+              </select>
+              <button class="btn btn-pri" onclick="addNewUser()">+ Tambah Civitas</button>
+            </div>
+            <div id="nuMsg" style="font-size:12px;margin-top:6px;"></div>
           </div>
 
           <div class="card">
-            <h3 style="margin:0 0 10px;">Riwayat Bulan Ini</h3>
-            <div id="myHistory" class="scroll-list"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ADMIN VIEW -->
-      <div id="adminView" class="admin-grid hidden">
-        <div class="card">
-          <h3 style="margin:0 0 8px;">Kalender Kepatuhan</h3>
-          <div class="legend">
-            <span class="chip c-ah">AH: Al-Hikam</span>
-            <span class="chip c-mr">MR: Ma'rifatullah</span>
-            <span class="chip c-sankar">Sankar</span>
-            <span class="chip c-mabit">Mabit</span>
-            <span class="chip c-ok">✓ Lengkap</span>
-          </div>
-          <div class="cal-head" id="aCalHead"></div>
-          <div class="cal-grid" id="aCalGrid"></div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-            <div>
-              <h3 id="detailTitle" style="margin:0 0 2px;">Pilih tanggal di kalender</h3>
-              <div id="detailSubTitle" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <h3 style="margin:0;">Daftar Seluruh Civitas</h3>
+              <input id="civitasSearch" placeholder="Cari nama / username..." style="max-width:260px;" oninput="renderCivitasPage()">
             </div>
-            <button id="btnCopyWa" class="btn btn-ghost btn-sm hidden" onclick="copyMissingForWa()">Salin ke WA</button>
-          </div>
-          <div id="kamisTabs" class="tabs hidden">
-            <button class="tab active" data-kat="ALL" onclick="setKamisFilter(this.dataset.kat, this)">Semua</button>
-            <button class="tab" data-kat="Al-Hikam" onclick="setKamisFilter(this.dataset.kat, this)">Al-Hikam (AH)</button>
-            <button class="tab" data-kat="Ma'rifatullah" onclick="setKamisFilter(this.dataset.kat, this)">Ma'rifatullah (MR)</button>
-          </div>
-          <div class="tabs">
-            <button class="tab active" id="tabDone" onclick="setListTab('DONE')">Sudah Mengumpulkan (0)</button>
-            <button class="tab" id="tabMissing" onclick="setListTab('MISSING')">Belum Mengumpulkan (0)</button>
-          </div>
-          <input id="adminSearch" placeholder="Cari nama / username..." style="margin-bottom:10px;" oninput="renderAdminDetail()">
-          <div id="participantList" class="scroll-list"></div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin:0 0 8px;">Pratinjau &amp; Verifikasi</h3>
-          <div id="previewEmpty" style="color:var(--muted);font-size:13px;">Klik salah satu nama di daftar <b>Sudah Mengumpulkan</b> untuk melihat foto catatan atau status hadir offline.</div>
-          <div id="previewPanel" class="hidden">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-              <div id="previewMeta" style="font-size:13px;"></div>
-              <span id="previewStatusBadge" class="badge"></span>
-            </div>
-
-            <div id="previewPhotoBox">
-              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-                <button class="btn btn-ghost btn-sm" onclick="zoomImg(-0.2)">Zoom -</button>
-                <button class="btn btn-ghost btn-sm" onclick="zoomImg(0.2)">Zoom +</button>
-                <button class="btn btn-ghost btn-sm" onclick="rotateImg()">Putar 90°</button>
-                <button class="btn btn-ghost btn-sm" onclick="resetImgTransform()">Reset</button>
-                <button class="btn btn-ghost btn-sm" onclick="openLightboxCurrent()">Layar Penuh</button>
-              </div>
-              <div class="img-stage">
-                <img id="previewImg" class="preview-img" alt="Foto Resume" onerror="fallbackDriveImg(this)">
-              </div>
-            </div>
-
-            <div id="previewOfflineBox" class="offline-box hidden">
-              <b>Peserta Hadir Offline</b><br>
-              <span id="previewOfflineNote"></span>
-            </div>
-
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-              <button id="btnApprove" class="btn btn-ok" onclick="verify('Disetujui')">Setujui</button>
-              <button id="btnRevise" class="btn btn-rev" onclick="verify('Revisi')">Minta Foto / Revisi</button>
-              <a id="downloadLink" class="btn btn-ghost" target="_blank" rel="noopener" style="text-decoration:none;">Unduh Foto</a>
-            </div>
-            <textarea id="adminNote" rows="2" placeholder="Catatan feedback untuk peserta (opsional)..." style="margin-top:8px;"></textarea>
-            <div id="verifyMsg" style="font-size:13px;margin-top:6px;"></div>
+            <div id="allUsersList" class="scroll-list" style="max-height:520px;"></div>
           </div>
         </div>
       </div>
@@ -343,18 +606,41 @@
 <script>
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwZPcEGpU362-q29v1gc3_ShV_I0g1PPWddwEtxwXLwOKgHN7Luj5Yx5oV6osYvNg3e/exec';
 const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-const SESSION_KEY = 'rt_gh_session_v1';
+const SESSION_KEY = 'rt_gh_session_v2';
+const PHOTO_ATT_STATUSES = ['Cuti Tahunan', 'Cuti Khusus', 'Izin 1 Hari', 'Izin 3 Jam', 'Sakit', 'Tugas/Piket'];
+const ATT_STATUS_LIST = [
+  'Tepat Waktu', 'Terlambat', 'Cuti Tahunan', 'Cuti Khusus',
+  'Izin 1 Hari', 'Izin 3 Jam', 'Sakit', 'Tugas/Piket', 'Tanpa Keterangan'
+];
+const ATT_CODE_META = {
+  'Tepat Waktu': { code: 'TW', cls: 'c-ok' },
+  'Terlambat': { code: 'TL', cls: 'c-warn' },
+  'Cuti Tahunan': { code: 'CT', cls: 'c-purple' },
+  'Cuti Khusus': { code: 'CK', cls: 'c-purple' },
+  'Izin 1 Hari': { code: 'I1', cls: 'c-ah' },
+  'Izin 3 Jam': { code: 'I3', cls: 'c-ah' },
+  'Sakit': { code: 'SK', cls: 'c-rev' },
+  'Tugas/Piket': { code: 'TP', cls: 'c-off' },
+  'Tanpa Keterangan': { code: 'TK', cls: 'c-rev' }
+};
 
 let authToken = null;
 let user = null;
 let appData = null;
+let userTab = 'HOME';
+let adminTab = 'RESUME';
 let selectedDate = null;
+let attSelectedDate = null;
 let listTab = 'DONE';
 let kamisFilter = 'ALL';
 let selectedSub = null;
 let submitMode = 'ONLINE';
 let imgZoom = 1;
 let imgRot = 0;
+
+let miniCalYear = new Date().getFullYear();
+let miniCalMonth = new Date().getMonth() + 1;
+let miniCalSelected = null;
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -376,7 +662,7 @@ function setSyncing(on) {
 
 async function callApi(action, payload = {}) {
   if (!GAS_API_URL || GAS_API_URL.includes('GANTI_DENGAN')) {
-    throw new Error('GAS_API_URL di index.html belum diisi dengan URL /exec Apps Script.');
+    throw new Error('GAS_API_URL di index.html belum diisi.');
   }
   const res = await fetch(GAS_API_URL, {
     method: 'POST',
@@ -392,7 +678,7 @@ async function callApi(action, payload = {}) {
   try {
     data = JSON.parse(text);
   } catch (e) {
-    throw new Error('Respon server bukan JSON. Pastikan Deploy Apps Script disetel "Yang memiliki akses: Siapa saja".');
+    throw new Error('Respon server bukan JSON. Pastikan Apps Script di-deploy dengan versi baru & akses "Siapa saja".');
   }
   if (data && data.unauthorized) {
     handleUnauthorized(data.message);
@@ -431,10 +717,13 @@ function handleUnauthorized(msg) {
   });
   document.getElementById('yInput').value = now.getFullYear();
   document.getElementById('fDate').value = getTodayIso();
+  document.getElementById('noteDateInput').value = getTodayIso();
 
   const heads = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(d => `<div>${d}</div>`).join('');
   document.getElementById('uCalHead').innerHTML = heads;
   document.getElementById('aCalHead').innerHTML = heads;
+  document.getElementById('attCalHead').innerHTML = heads;
+  document.getElementById('miniCalHead').innerHTML = heads;
 
   const saved = localStorage.getItem(SESSION_KEY);
   if (saved) {
@@ -495,21 +784,26 @@ function enterApp(token, userObj, initialData) {
   authToken = token;
   user = userObj;
   selectedDate = getTodayIso();
+  attSelectedDate = getTodayIso();
   selectedSub = null;
+  miniCalYear = Number(document.getElementById('yInput').value);
+  miniCalMonth = Number(document.getElementById('mSel').value);
+  miniCalSelected = null;
 
   document.getElementById('loginView').classList.add('hidden');
   document.getElementById('appView').classList.remove('hidden');
-  document.getElementById('roleTitle').textContent = user.role === 'admin' ? 'Resume Tausiyah — Admin' : 'Resume Tausiyah';
-  document.getElementById('userBadge').textContent = `${user.nama} (@${user.username})`;
 
   const isAdmin = user.role === 'admin';
-  document.getElementById('adminView').classList.toggle('hidden', !isAdmin);
-  document.getElementById('userView').classList.toggle('hidden', isAdmin);
-  document.getElementById('btnMabitModal').classList.toggle('hidden', !isAdmin);
-  document.getElementById('btnUsersModal').classList.toggle('hidden', !isAdmin);
-  document.getElementById('btnExportCsv').classList.toggle('hidden', !isAdmin);
-  document.getElementById('mabitBox').classList.add('hidden');
-  document.getElementById('usersBox').classList.add('hidden');
+  document.getElementById('roleTitle').textContent = isAdmin ? 'Portal Admin — Tausiyah & Kehadiran' : 'Portal Civitas';
+  document.getElementById('userBadge').textContent = `${user.nama} (@${user.username})`;
+
+  document.getElementById('userPortal').classList.toggle('hidden', isAdmin);
+  document.getElementById('userMenubar').classList.toggle('hidden', isAdmin);
+  document.getElementById('adminPortal').classList.toggle('hidden', !isAdmin);
+  document.getElementById('adminMenubar').classList.toggle('hidden', !isAdmin);
+
+  if (isAdmin) setAdminTab('RESUME');
+  else setUserTab('HOME');
 
   setSubmitMode('ONLINE');
   syncKamisQuickPick();
@@ -527,6 +821,28 @@ function logout() {
   if (tok) callApi('logout', { token: tok }).catch(() => {});
 }
 
+function setUserTab(tab) {
+  userTab = tab;
+  document.querySelectorAll('#userMenubar .nav-tab[data-utab]').forEach(b => {
+    b.classList.toggle('active', b.dataset.utab === tab);
+  });
+  document.getElementById('userHomePage').classList.toggle('hidden', tab !== 'HOME');
+  document.getElementById('userResumePage').classList.toggle('hidden', tab !== 'RESUME');
+  if (appData) renderCurrentView();
+}
+
+function setAdminTab(tab) {
+  adminTab = tab;
+  document.querySelectorAll('#adminMenubar .nav-tab[data-atab]').forEach(b => {
+    b.classList.toggle('active', b.dataset.atab === tab);
+  });
+  document.getElementById('adminResumePage').classList.toggle('hidden', tab !== 'RESUME');
+  document.getElementById('adminAttendancePage').classList.toggle('hidden', tab !== 'ATTENDANCE');
+  document.getElementById('adminNotesPage').classList.toggle('hidden', tab !== 'NOTES');
+  document.getElementById('adminCivitasPage').classList.toggle('hidden', tab !== 'CIVITAS');
+  if (appData) renderCurrentView();
+}
+
 function onPeriodChange() {
   const y = Number(document.getElementById('yInput').value);
   const m = Number(document.getElementById('mSel').value);
@@ -534,6 +850,9 @@ function onPeriodChange() {
   const today = getTodayIso();
 
   selectedDate = today.startsWith(prefix) ? today : `${prefix}-01`;
+  attSelectedDate = selectedDate;
+  miniCalYear = y;
+  miniCalMonth = m;
   selectedSub = null;
   document.getElementById('previewPanel').classList.add('hidden');
   document.getElementById('previewEmpty').classList.remove('hidden');
@@ -542,17 +861,6 @@ function onPeriodChange() {
 
 function toggleBox(id) {
   document.getElementById(id).classList.toggle('hidden');
-}
-
-function setSubmitMode(mode) {
-  submitMode = mode;
-  const isOff = mode === 'OFFLINE';
-  document.getElementById('btnModeOnline').classList.toggle('active', !isOff);
-  document.getElementById('btnModeOffline').classList.toggle('active', isOff);
-  document.getElementById('photoInputGroup').classList.toggle('hidden', isOff);
-  document.getElementById('offlineInputGroup').classList.toggle('hidden', !isOff);
-  document.getElementById('btnSubmitResume').textContent = isOff ? 'Konfirmasi Hadir Offline' : 'Kirim Foto Resume';
-  document.getElementById('fMsg').textContent = '';
 }
 
 function openPassModal() {
@@ -582,119 +890,6 @@ async function submitOwnPassword() {
   }
 }
 
-async function saveMabit() {
-  const tgl = document.getElementById('mabitDate').value;
-  const note = document.getElementById('mabitNote').value;
-  const msg = document.getElementById('mabitMsg');
-  msg.textContent = 'Menyimpan...';
-  try {
-    const res = await callApi('saveMabitSchedule', { token: authToken, tanggal: tgl, catatan: note });
-    msg.style.color = res.ok ? 'var(--green)' : 'var(--red)';
-    msg.textContent = res.ok ? 'Jadwal Mabit tersimpan.' : res.message;
-    if (res.ok) {
-      const prefix = `${document.getElementById('yInput').value}-${String(document.getElementById('mSel').value).padStart(2, '0')}`;
-      if (tgl.startsWith(prefix) && appData) {
-        appData.mabitSchedule = res.mabitSchedule;
-        renderCurrentView();
-      } else {
-        refreshData();
-      }
-    }
-  } catch (err) {
-    msg.style.color = 'var(--red)';
-    msg.textContent = err.message;
-  }
-}
-
-async function clearMabit() {
-  const y = Number(document.getElementById('yInput').value);
-  const m = Number(document.getElementById('mSel').value);
-  const msg = document.getElementById('mabitMsg');
-  try {
-    const res = await callApi('deleteMabitSchedule', { token: authToken, year: y, month: m });
-    msg.style.color = res.ok ? 'var(--green)' : 'var(--red)';
-    msg.textContent = res.ok ? 'Jadwal Mabit bulan ini dihapus.' : res.message;
-    if (res.ok && appData) {
-      appData.mabitSchedule = null;
-      renderCurrentView();
-    }
-  } catch (err) {
-    msg.style.color = 'var(--red)';
-    msg.textContent = err.message;
-  }
-}
-
-async function addNewUser() {
-  const msg = document.getElementById('nuMsg');
-  msg.textContent = 'Menyimpan akun...';
-  try {
-    const res = await callApi('createUser', {
-      token: authToken,
-      payload: {
-        username: document.getElementById('nuUser').value,
-        nama: document.getElementById('nuName').value,
-        password: document.getElementById('nuPass').value,
-        role: document.getElementById('nuRole').value
-      }
-    });
-    msg.style.color = res.ok ? 'var(--green)' : 'var(--red)';
-    msg.textContent = res.message;
-    if (res.ok && appData && res.user) {
-      document.getElementById('nuUser').value = '';
-      document.getElementById('nuName').value = '';
-      document.getElementById('nuPass').value = '';
-      appData.allUsers.push(res.user);
-      if (res.user.role === 'user') appData.activeUsers.push({ username: res.user.username, nama: res.user.nama });
-      renderCurrentView();
-    }
-  } catch (err) {
-    msg.style.color = 'var(--red)';
-    msg.textContent = err.message;
-  }
-}
-
-async function toggleUserStatus(uname) {
-  try {
-    const res = await callApi('toggleUserActive', { token: authToken, targetUsername: uname });
-    if (!res.ok) return alert(res.message);
-    if (appData) {
-      const target = appData.allUsers.find(u => u.username.toLowerCase() === uname.toLowerCase());
-      if (target) target.aktif = res.aktif;
-      appData.activeUsers = appData.allUsers
-        .filter(u => u.aktif && u.role === 'user')
-        .map(u => ({ username: u.username, nama: u.nama }));
-      renderCurrentView();
-    }
-  } catch (err) { alert(err.message); }
-}
-
-async function promptResetPass(uname) {
-  const newPass = prompt(`Masukkan password baru untuk @${uname} (min 4 karakter):`);
-  if (!newPass) return;
-  try {
-    const res = await callApi('resetUserPassword', { token: authToken, targetUsername: uname, newPass });
-    alert(res.message);
-  } catch (err) { alert(err.message); }
-}
-
-function renderAllUsersList(list) {
-  const box = document.getElementById('allUsersList');
-  if (!list || !list.length) { box.innerHTML = ''; return; }
-  box.innerHTML = list.map(u => `
-    <div class="user-row">
-      <div>
-        <b>${escapeHtml(u.nama)}</b> <span style="color:var(--muted);">@${escapeHtml(u.username)}</span>
-        <span class="badge ${u.aktif ? 'b-ok' : 'b-no'}">${u.aktif ? 'Aktif' : 'Nonaktif'}</span>
-        <span class="badge b-wait">${escapeHtml(u.role)}</span>
-      </div>
-      <div style="display:flex;gap:6px;">
-        <button class="btn btn-ghost btn-sm" data-user="${escapeHtml(u.username)}" onclick="promptResetPass(this.dataset.user)">Reset Pass</button>
-        <button class="btn ${u.aktif ? 'btn-danger' : 'btn-ok'} btn-sm" data-user="${escapeHtml(u.username)}" onclick="toggleUserStatus(this.dataset.user)">${u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
-      </div>
-    </div>
-  `).join('');
-}
-
 async function refreshData() {
   if (!authToken) return;
   const y = Number(document.getElementById('yInput').value);
@@ -712,6 +907,13 @@ async function refreshData() {
 
 function applyAppData(data) {
   appData = data;
+  if (!appData.resumeNotes) appData.resumeNotes = [];
+  if (!appData.attendance) appData.attendance = [];
+  if (!appData.annualLeaveUsedByUser) appData.annualLeaveUsedByUser = {};
+  if (appData.cutoff) {
+    document.getElementById('cutoffStartInput').value = appData.cutoff.start || '';
+    document.getElementById('cutoffEndInput').value = appData.cutoff.end || '';
+  }
   if (selectedSub) {
     selectedSub = data.submissions.find(x => x.id === selectedSub.id) || null;
     if (selectedSub) updatePreviewMeta(selectedSub);
@@ -754,27 +956,297 @@ function renderCurrentView() {
     document.getElementById('uMabitBanner').classList.add('hidden');
   }
 
-  document.getElementById('usersCountInfo').textContent = `Peserta aktif: ${appData.activeUsers.length} orang`;
-  renderKPI(appData.counts, appData.approvedCounts, appData.offlineCounts || {});
-
   if (user.role === 'admin') {
-    renderAllUsersList(appData.allUsers);
+    renderKPI('adminKpiGrid', appData.counts, appData.approvedCounts, appData.offlineCounts || {});
     renderCalendar('aCalGrid', y, m, true);
     renderAdminDetail();
+    renderAdminNotesList();
+    renderAttendanceCalendar();
+    renderAttendanceDayPanel();
+    renderCivitasPage();
   } else {
+    renderUserHome();
+    renderKPI('userKpiGrid', appData.counts, appData.approvedCounts, appData.offlineCounts || {});
     renderCalendar('uCalGrid', y, m, false);
+    renderUserAdminNotes();
     renderUserHistory(appData.mySubmissions);
   }
 }
 
-function renderKPI(c, approved, offline) {
+/* ==================== USER HOME ==================== */
+function getMonthSchedules(year, month) {
+  const totalDays = new Date(year, month, 0).getDate();
+  const mabitDate = appData.mabitSchedule ? appData.mabitSchedule.tanggal : '';
+  const list = [];
+  for (let d = 1; d <= totalDays; d++) {
+    const iso = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const dow = new Date(year, month - 1, d).getDay();
+    if (dow === 4) {
+      list.push({ tanggal: iso, kategori: 'Al-Hikam' });
+      list.push({ tanggal: iso, kategori: "Ma'rifatullah" });
+    }
+    if (dow === 5) list.push({ tanggal: iso, kategori: 'Tausiyah Sankar' });
+    if (iso === mabitDate) list.push({ tanggal: iso, kategori: 'Mabit' });
+  }
+  return list;
+}
+
+function renderUserHome() {
+  const y = Number(document.getElementById('yInput').value);
+  const m = Number(document.getElementById('mSel').value);
+  document.getElementById('homeResumePeriod').textContent = `${MONTHS[m - 1]} ${y}`;
+  document.getElementById('homeLeaveYearBadge').textContent = `Tahun ${y}`;
+
+  // 1. Rekap Resume
+  const scheduled = getMonthSchedules(y, m);
+  const doneSubs = appData.mySubmissions || [];
+  const missing = scheduled.filter(sch =>
+    !doneSubs.some(s => s.tanggal_kajian === sch.tanggal && s.kategori === sch.kategori)
+  );
+  document.getElementById('homeResumeDone').textContent = doneSubs.length;
+  document.getElementById('homeResumeMissing').textContent = missing.length;
+
+  const missBox = document.getElementById('homeMissingResumeList');
+  if (!missing.length) {
+    missBox.innerHTML = `<div style="color:var(--green);font-size:13px;padding:6px 0;">Alhamdulillah, semua jadwal kajian bulan ini sudah diinput.</div>`;
+  } else {
+    const today = getTodayIso();
+    missBox.innerHTML = missing.map(item => {
+      const isPast = item.tanggal <= today;
+      return `<div class="item" style="margin-bottom:6px;padding:8px 10px;" data-tgl="${escapeHtml(item.tanggal)}" data-kat="${escapeHtml(item.kategori)}" onclick="goToResumeFromHome(this.dataset.tgl, this.dataset.kat)">
+        <div>
+          <b>${escapeHtml(item.tanggal)}</b> • ${escapeHtml(item.kategori)}
+          <span class="badge ${isPast ? 'b-no' : 'b-wait'}" style="margin-left:4px;">${isPast ? 'Terlewat' : 'Jadwal'}</span>
+        </div>
+        <span class="btn btn-pri btn-xs">Setor →</span>
+      </div>`;
+    }).join('');
+  }
+
+  // 2. Rekap Cuti Tahunan (Tahun berjalan, kuota 6)
+  const quota = (appData.cutoff && appData.cutoff.annualLeaveQuota) ? appData.cutoff.annualLeaveQuota : 6;
+  const yearPrefix = `${y}-`;
+  const leaveList = (appData.attendance || []).filter(a => a.status === 'Cuti Tahunan' && a.tanggal.startsWith(yearPrefix));
+  const used = leaveList.length;
+  const remain = Math.max(0, quota - used);
+
+  document.getElementById('homeLeaveUsed').textContent = `${used} hari`;
+  document.getElementById('homeLeaveRemain').textContent = `${remain} hari`;
+
+  const leaveWarn = document.getElementById('homeLeaveWarn');
+  if (used >= quota) {
+    leaveWarn.classList.remove('hidden');
+    leaveWarn.textContent = `⚠️ Kuota cuti tahunan (${quota} hari) sudah habis.`;
+  } else if (remain <= 1) {
+    leaveWarn.classList.remove('hidden');
+    leaveWarn.textContent = `⚠️ Sisa cuti tahunan tinggal ${remain} hari lagi.`;
+  } else {
+    leaveWarn.classList.add('hidden');
+  }
+
+  const leaveBox = document.getElementById('homeLeaveList');
+  if (!leaveList.length) {
+    leaveBox.innerHTML = `<div style="color:var(--muted);font-size:13px;padding:6px 0;">Belum ada penggunaan cuti tahunan di tahun ${y}.</div>`;
+  } else {
+    leaveBox.innerHTML = leaveList.map(a => `
+      <div class="item" style="cursor:default;margin-bottom:6px;padding:8px 10px;">
+        <button class="date-link" onclick="jumpToMiniCal('${escapeHtml(a.tanggal)}')">📅 ${escapeHtml(a.tanggal)}</button>
+        ${a.foto_id ? `<button class="btn btn-ghost btn-xs" onclick="openAttLightbox('${escapeHtml(a.id)}')">Bukti Foto</button>` : '<span style="font-size:11px;color:var(--muted);">Tanpa foto</span>'}
+      </div>
+    `).join('');
+  }
+
+  // 3. Rekap Kehadiran (Per Cut Off Berjalan)
+  const cStart = appData.cutoff ? appData.cutoff.start : `${y}-${String(m).padStart(2, '0')}-01`;
+  const cEnd = appData.cutoff ? appData.cutoff.end : `${y}-${String(m).padStart(2, '0')}-31`;
+  document.getElementById('homeCutoffText').textContent = `Cut Off Aktif: ${cStart} s/d ${cEnd}`;
+
+  const cutAtt = (appData.attendance || []).filter(a => a.tanggal >= cStart && a.tanggal <= cEnd);
+  const byStatus = name => cutAtt.filter(a => a.status === name);
+
+  const tepatWaktu = byStatus('Tepat Waktu');
+  const terlambat = byStatus('Terlambat');
+  const izin1 = byStatus('Izin 1 Hari');
+  const izin3 = byStatus('Izin 3 Jam');
+  const sakit = byStatus('Sakit');
+  const tugas = byStatus('Tugas/Piket');
+  const cutiKhusus = byStatus('Cuti Khusus');
+  const alfa = byStatus('Tanpa Keterangan');
+
+  const renderDateChips = (arr, extraFn) => {
+    if (!arr.length) return '';
+    return `<div class="date-chip-list">` + arr.map(a => {
+      const extra = extraFn ? extraFn(a) : '';
+      const photoBtn = a.foto_id ? `<span class="badge b-wait" style="margin-left:3px;" onclick="event.stopPropagation();openAttLightbox('${escapeHtml(a.id)}')">Foto</span>` : '';
+      return `<button class="date-link" onclick="jumpToMiniCal('${escapeHtml(a.tanggal)}')">📅 ${escapeHtml(a.tanggal)}${extra ? ' • ' + escapeHtml(extra) : ''}${photoBtn}</button>`;
+    }).join('') + `</div>`;
+  };
+
+  let html = `
+    <div class="stat-row">
+      <div class="stat-head"><span><b>Tepat Waktu</b></span><span class="badge b-ok">${tepatWaktu.length} hari</span></div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-head">
+        <span><b>Terlambat</b> <small style="color:var(--muted);">(Maks 3x / cut off)</small></span>
+        <span class="badge ${terlambat.length >= 3 ? 'b-no' : 'b-rev'}">${terlambat.length} / 3</span>
+      </div>
+      ${terlambat.length >= 3 ? `<div class="warn-banner">⚠️ Peringatan: Keterlambatan sudah mencapai ${terlambat.length}x pada cut off ini!</div>` : ''}
+      ${renderDateChips(terlambat, a => a.detail && a.detail.jam_terlambat ? a.detail.jam_terlambat : '')}
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-head">
+        <span><b>Izin 1 Hari</b> <small style="color:var(--muted);">(Maks 1x / cut off)</small></span>
+        <span class="badge ${izin1.length >= 1 ? 'b-no' : 'b-wait'}">${izin1.length} / 1</span>
+      </div>
+      ${izin1.length >= 1 ? `<div class="warn-banner">⚠️ Peringatan: Kuota Izin 1 Hari sudah terpakai (${izin1.length}x) pada cut off ini!</div>` : ''}
+      ${renderDateChips(izin1)}
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-head">
+        <span><b>Izin 3 Jam</b> <small style="color:var(--muted);">(Maks 3x / cut off)</small></span>
+        <span class="badge ${izin3.length >= 3 ? 'b-no' : 'b-wait'}">${izin3.length} / 3</span>
+      </div>
+      ${izin3.length >= 3 ? `<div class="warn-banner">⚠️ Peringatan: Izin 3 Jam sudah mencapai ${izin3.length}x pada cut off ini!</div>` : ''}
+      ${renderDateChips(izin3, a => {
+        const d = a.detail || {};
+        return [d.sesi, (d.jam_dari && d.jam_sampai) ? `${d.jam_dari}-${d.jam_sampai}` : ''].filter(Boolean).join(' ');
+      })}
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-head"><span><b>Sakit</b></span><span class="badge b-rev">${sakit.length} hari</span></div>
+      ${renderDateChips(sakit)}
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-head"><span><b>Tugas / Piket</b></span><span class="badge b-off">${tugas.length} hari</span></div>
+      ${renderDateChips(tugas, a => a.detail && a.detail.keterangan ? a.detail.keterangan : '')}
+    </div>
+  `;
+
+  if (cutiKhusus.length) {
+    html += `<div class="stat-row">
+      <div class="stat-head"><span><b>Cuti Khusus</b> <small style="color:var(--muted);">(Tidak potong cuti tahunan)</small></span><span class="badge b-purple">${cutiKhusus.length} hari</span></div>
+      ${renderDateChips(cutiKhusus, a => a.detail && a.detail.keterangan ? a.detail.keterangan : '')}
+    </div>`;
+  }
+  if (alfa.length) {
+    html += `<div class="stat-row">
+      <div class="stat-head"><span><b>Tanpa Keterangan</b></span><span class="badge b-no">${alfa.length} hari</span></div>
+      ${renderDateChips(alfa)}
+    </div>`;
+  }
+
+  document.getElementById('homeAttBreakdown').innerHTML = html;
+  renderMiniCalendar();
+}
+
+function goToResumeFromHome(tgl, kat) {
+  setUserTab('RESUME');
+  document.getElementById('fDate').value = tgl;
+  document.getElementById('fKat').value = kat;
+  selectedDate = tgl;
+  onUserFormDateOrKatChange();
+  const y = Number(document.getElementById('yInput').value);
+  const m = Number(document.getElementById('mSel').value);
+  renderCalendar('uCalGrid', y, m, false);
+  document.getElementById('userFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function shiftMiniCal(delta) {
+  miniCalMonth += delta;
+  if (miniCalMonth < 1) { miniCalMonth = 12; miniCalYear--; }
+  if (miniCalMonth > 12) { miniCalMonth = 1; miniCalYear++; }
+  renderMiniCalendar();
+}
+
+function jumpToMiniCal(iso) {
+  const parts = iso.split('-');
+  miniCalYear = Number(parts[0]);
+  miniCalMonth = Number(parts[1]);
+  miniCalSelected = iso;
+  renderMiniCalendar();
+  document.getElementById('miniCalBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function renderMiniCalendar() {
+  document.getElementById('miniCalTitle').textContent = `${MONTHS[miniCalMonth - 1]} ${miniCalYear}`;
+  const firstDow = new Date(miniCalYear, miniCalMonth - 1, 1).getDay();
+  const totalDays = new Date(miniCalYear, miniCalMonth, 0).getDate();
+  const attMap = {};
+  (appData.attendance || []).forEach(a => { attMap[a.tanggal] = a; });
+
+  const cStart = appData.cutoff ? appData.cutoff.start : '';
+  const cEnd = appData.cutoff ? appData.cutoff.end : '';
+
+  let html = '';
+  for (let i = 0; i < firstDow; i++) html += `<div></div>`;
+  for (let d = 1; d <= totalDays; d++) {
+    const iso = `${miniCalYear}-${String(miniCalMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const rec = attMap[iso];
+    const meta = rec ? (ATT_CODE_META[rec.status] || { code: '?', cls: 'c-none' }) : null;
+    const selCls = miniCalSelected === iso ? 'selected' : '';
+    const cutCls = (iso >= cStart && iso <= cEnd) ? 'in-cutoff' : '';
+    html += `<div class="mini-day ${cutCls} ${selCls}" onclick="selectMiniCalDate('${iso}')">
+      <b>${d}</b>
+      ${meta ? `<span class="mini-code ${meta.cls}">${meta.code}</span>` : `<span style="height:14px;"></span>`}
+    </div>`;
+  }
+  document.getElementById('miniCalGrid').innerHTML = html;
+  renderMiniCalDetail();
+}
+
+function selectMiniCalDate(iso) {
+  miniCalSelected = iso;
+  renderMiniCalendar();
+}
+
+function renderMiniCalDetail() {
+  const box = document.getElementById('miniCalDetail');
+  if (!miniCalSelected) { box.classList.add('hidden'); return; }
+  const rec = (appData.attendance || []).find(a => a.tanggal === miniCalSelected);
+  box.classList.remove('hidden');
+  if (!rec) {
+    box.innerHTML = `<b>${escapeHtml(miniCalSelected)}</b> — Belum ada catatan kehadiran pada tanggal ini.`;
+    return;
+  }
+  const d = rec.detail || {};
+  const extras = [];
+  if (d.jam_terlambat) extras.push(`Jam datang/terlambat: ${d.jam_terlambat}`);
+  if (d.sesi) extras.push(`Sesi: ${d.sesi}`);
+  if (d.jam_dari && d.jam_sampai) extras.push(`Waktu: ${d.jam_dari} - ${d.jam_sampai}`);
+  if (d.keterangan) extras.push(`Keterangan: ${d.keterangan}`);
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div>
+        <b>${escapeHtml(rec.tanggal)}</b> • <b>${escapeHtml(rec.status)}</b>
+        ${extras.length ? `<div style="font-size:12px;margin-top:2px;">${escapeHtml(extras.join(' | '))}</div>` : ''}
+      </div>
+      ${rec.foto_id ? `<button class="btn btn-pri btn-xs" onclick="openAttLightbox('${escapeHtml(rec.id)}')">Lihat Bukti Foto</button>` : ''}
+    </div>
+  `;
+}
+
+function openAttLightbox(attId) {
+  const rec = (appData.attendance || []).find(a => a.id === attId);
+  if (!rec || !rec.foto_id) return;
+  openLightboxRaw(rec.foto_url, rec.foto_id, `${rec.nama} — ${rec.status} (${rec.tanggal})`);
+}
+
+/* ==================== USER & ADMIN RESUME ==================== */
+function renderKPI(targetId, c, approved, offline) {
   const list = [
     ['Al-Hikam', c['Al-Hikam'] || 0, approved['Al-Hikam'] || 0, offline['Al-Hikam'] || 0],
     ["Ma'rifatullah", c["Ma'rifatullah"] || 0, approved["Ma'rifatullah"] || 0, offline["Ma'rifatullah"] || 0],
     ['Tausiyah Sankar', c['Tausiyah Sankar'] || 0, approved['Tausiyah Sankar'] || 0, offline['Tausiyah Sankar'] || 0],
     ['Mabit', c['Mabit'] || 0, approved['Mabit'] || 0, offline['Mabit'] || 0]
   ];
-  document.getElementById('kpiGrid').innerHTML = list.map(([k, total, ok, off]) => `
+  document.getElementById(targetId).innerHTML = list.map(([k, total, ok, off]) => `
     <div class="card kpi">
       <span style="font-size:12px;color:var(--muted);">${escapeHtml(k)}</span>
       <b>${total}</b>
@@ -871,12 +1343,40 @@ function onDayClick(iso, dow, isAdmin) {
     if (isMabit) document.getElementById('fKat').value = 'Mabit';
     else if (dow === 4) document.getElementById('fKat').value = 'Al-Hikam';
     else if (dow === 5) document.getElementById('fKat').value = 'Tausiyah Sankar';
-    syncKamisQuickPick();
+    onUserFormDateOrKatChange();
     renderCalendar('uCalGrid', y, m, false);
     if (window.innerWidth < 900) {
       document.getElementById('userFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
+}
+
+function onUserFormDateOrKatChange() {
+  syncKamisQuickPick();
+  renderUserAdminNotes();
+}
+
+function renderUserAdminNotes() {
+  const box = document.getElementById('userAdminNotesBox');
+  if (!appData) return;
+  const tgl = document.getElementById('fDate').value || selectedDate;
+  const kat = document.getElementById('fKat').value;
+  const notes = (appData.resumeNotes || []).filter(n => n.tanggal === tgl);
+  if (!notes.length) {
+    box.innerHTML = `<span style="color:var(--muted);">Belum ada catatan kajian dari admin untuk tanggal ${escapeHtml(tgl || '-')}.</span>`;
+    return;
+  }
+  notes.sort((a, b) => (a.kategori === kat ? -1 : b.kategori === kat ? 1 : 0));
+  box.innerHTML = notes.map(n => `
+    <div class="note-box" style="margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+        <b>${escapeHtml(n.kategori)}</b>
+        <span style="font-size:11px;opacity:.8;">${escapeHtml(n.tanggal)}</span>
+      </div>
+      ${n.judul ? `<div style="font-weight:700;margin-bottom:4px;">${escapeHtml(n.judul)}</div>` : ''}
+      <div style="white-space:pre-wrap;">${escapeHtml(n.catatan)}</div>
+    </div>
+  `).join('');
 }
 
 function syncKamisQuickPick() {
@@ -890,7 +1390,18 @@ function syncKamisQuickPick() {
 
 function pickKat(kat) {
   document.getElementById('fKat').value = kat;
-  syncKamisQuickPick();
+  onUserFormDateOrKatChange();
+}
+
+function setSubmitMode(mode) {
+  submitMode = mode;
+  const isOff = mode === 'OFFLINE';
+  document.getElementById('btnModeOnline').classList.toggle('active', !isOff);
+  document.getElementById('btnModeOffline').classList.toggle('active', isOff);
+  document.getElementById('photoInputGroup').classList.toggle('hidden', isOff);
+  document.getElementById('offlineInputGroup').classList.toggle('hidden', !isOff);
+  document.getElementById('btnSubmitResume').textContent = isOff ? 'Konfirmasi Hadir Offline' : 'Kirim Foto Resume';
+  document.getElementById('fMsg').textContent = '';
 }
 
 function setKamisFilter(kat, el) {
@@ -966,45 +1477,69 @@ function renderAdminDetail() {
 
     if (!viewSubs.length) {
       box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Tidak ada data setoran yang cocok.</p>`;
-      return;
+    } else {
+      box.innerHTML = viewSubs.map(s => {
+        const bClass = getStatusBadgeClass(s.status);
+        const sel = selectedSub && selectedSub.id === s.id ? 'selected' : '';
+        return `<div class="item ${sel}" onclick="selectSubmissionById('${escapeHtml(s.id)}')">
+          <div>
+            <b>${escapeHtml(s.nama)}</b> <span style="color:var(--muted);font-size:12px;">@${escapeHtml(s.username)}</span><br>
+            <span style="font-size:12px;color:var(--muted);">${escapeHtml(s.kategori)} • ${escapeHtml(s.timestamp)}</span>
+          </div>
+          <span class="badge ${bClass}">${escapeHtml(s.status)}</span>
+        </div>`;
+      }).join('');
     }
-
-    box.innerHTML = viewSubs.map(s => {
-      const bClass = getStatusBadgeClass(s.status);
-      const sel = selectedSub && selectedSub.id === s.id ? 'selected' : '';
-      return `<div class="item ${sel}" onclick="selectSubmissionById('${escapeHtml(s.id)}')">
-        <div>
-          <b>${escapeHtml(s.nama)}</b> <span style="color:var(--muted);font-size:12px;">@${escapeHtml(s.username)}</span><br>
-          <span style="font-size:12px;color:var(--muted);">${escapeHtml(s.kategori)} • ${escapeHtml(s.timestamp)}</span>
-        </div>
-        <span class="badge ${bClass}">${escapeHtml(s.status)}</span>
-      </div>`;
-    }).join('');
   } else {
     if (!neededCats.length) {
       box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Tidak ada jadwal kajian rutin pada tanggal ini.</p>`;
-      return;
-    }
-    const viewMissing = query
-      ? missing.filter(m => m.nama.toLowerCase().includes(query) || m.username.toLowerCase().includes(query))
-      : missing;
+    } else {
+      const viewMissing = query
+        ? missing.filter(m => m.nama.toLowerCase().includes(query) || m.username.toLowerCase().includes(query))
+        : missing;
 
-    if (!viewMissing.length) {
-      box.innerHTML = `<p style="color:var(--green);font-size:13px;">Semua peserta aktif sudah mengumpulkan pada filter ini.</p>`;
-      return;
+      if (!viewMissing.length) {
+        box.innerHTML = `<p style="color:var(--green);font-size:13px;">Semua peserta aktif sudah mengumpulkan pada filter ini.</p>`;
+      } else {
+        box.innerHTML = viewMissing.map(m => `
+          <div class="item" style="cursor:default;">
+            <div>
+              <b>${escapeHtml(m.nama)}</b> <span style="color:var(--muted);font-size:12px;">@${escapeHtml(m.username)}</span><br>
+              <span style="font-size:12px;color:var(--muted);">Belum: ${escapeHtml(m.cat)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button class="btn btn-ghost btn-xs" data-user="${escapeHtml(m.username)}" data-cat="${escapeHtml(m.cat)}" onclick="adminMarkOffline(this.dataset.user, this.dataset.cat, this)">Tandai Offline</button>
+              <span class="badge b-no">Belum</span>
+            </div>
+          </div>
+        `).join('');
+      }
     }
-    box.innerHTML = viewMissing.map(m => `
-      <div class="item" style="cursor:default;">
-        <div>
-          <b>${escapeHtml(m.nama)}</b> <span style="color:var(--muted);font-size:12px;">@${escapeHtml(m.username)}</span><br>
-          <span style="font-size:12px;color:var(--muted);">Belum: ${escapeHtml(m.cat)}</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <button class="btn btn-ghost btn-sm" data-user="${escapeHtml(m.username)}" data-cat="${escapeHtml(m.cat)}" onclick="adminMarkOffline(this.dataset.user, this.dataset.cat, this)">Tandai Offline</button>
-          <span class="badge b-no">Belum</span>
-        </div>
+  }
+
+  // Render pratinjau catatan kajian untuk tanggal ini di kolom kanan admin
+  const dayNotes = (appData.resumeNotes || []).filter(n => n.tanggal === selectedDate);
+  const notePreview = document.getElementById('adminDayNotesPreview');
+  if (!dayNotes.length) {
+    notePreview.innerHTML = `<span style="color:var(--muted);">Belum ada catatan admin untuk tanggal ${escapeHtml(selectedDate)}.</span>`;
+  } else {
+    notePreview.innerHTML = dayNotes.map(n => `
+      <div class="note-box" style="margin-bottom:6px;padding:8px 10px;">
+        <b>${escapeHtml(n.kategori)}</b>${n.judul ? ` — ${escapeHtml(n.judul)}` : ''}
+        <div style="white-space:pre-wrap;margin-top:3px;font-size:12px;">${escapeHtml(n.catatan)}</div>
       </div>
     `).join('');
+  }
+}
+
+function openNoteEditorForSelectedDate() {
+  setAdminTab('NOTES');
+  if (selectedDate) {
+    document.getElementById('noteDateInput').value = selectedDate;
+    const dow = new Date(selectedDate + 'T00:00:00').getDay();
+    if (dow === 5) document.getElementById('noteKatInput').value = 'Tausiyah Sankar';
+    else if (appData.mabitSchedule && appData.mabitSchedule.tanggal === selectedDate) document.getElementById('noteKatInput').value = 'Mabit';
+    else document.getElementById('noteKatInput').value = 'Al-Hikam';
   }
 }
 
@@ -1015,12 +1550,7 @@ async function adminMarkOffline(targetUsername, kategori, btn) {
   try {
     const res = await callApi('markOffline', {
       token: authToken,
-      payload: {
-        targetUsername,
-        kategori,
-        tanggal: selectedDate,
-        catatan: 'Ditandai hadir offline oleh Admin'
-      }
+      payload: { targetUsername, kategori, tanggal: selectedDate, catatan: 'Ditandai hadir offline oleh Admin' }
     });
     if (!res.ok) {
       alert(res.message);
@@ -1046,18 +1576,15 @@ function copyMissingForWa() {
   if (!selectedDate || !appData) return;
   const { missing } = getMissingForSelected();
   if (!missing.length) return;
-
   const grouped = {};
   missing.forEach(m => {
     if (!grouped[m.cat]) grouped[m.cat] = [];
     grouped[m.cat].push(m.nama);
   });
-
   let text = `*Pengingat Resume Tausiyah (${selectedDate})*\nPeserta yang belum setor / konfirmasi hadir offline:\n`;
   Object.keys(grouped).forEach(cat => {
     text += `\n*${cat}:*\n` + grouped[cat].map((n, i) => `${i + 1}. ${n}`).join('\n') + '\n';
   });
-
   navigator.clipboard.writeText(text).then(() => {
     const btn = document.getElementById('btnCopyWa');
     btn.textContent = 'Tersalin!';
@@ -1105,33 +1632,27 @@ function updatePreviewMeta(s) {
 function applyImgTransform() {
   document.getElementById('previewImg').style.transform = `scale(${imgZoom}) rotate(${imgRot}deg)`;
 }
-function zoomImg(delta) {
-  imgZoom = Math.min(3, Math.max(0.6, +(imgZoom + delta).toFixed(1)));
-  applyImgTransform();
-}
-function rotateImg() {
-  imgRot = (imgRot + 90) % 360;
-  applyImgTransform();
-}
-function resetImgTransform() {
-  imgZoom = 1; imgRot = 0;
-  applyImgTransform();
-}
+function zoomImg(delta) { imgZoom = Math.min(3, Math.max(0.6, +(imgZoom + delta).toFixed(1))); applyImgTransform(); }
+function rotateImg() { imgRot = (imgRot + 90) % 360; applyImgTransform(); }
+function resetImgTransform() { imgZoom = 1; imgRot = 0; applyImgTransform(); }
 
 function openLightboxCurrent() {
   if (!selectedSub || !selectedSub.foto_id) return;
-  openLightboxById(selectedSub.id);
+  openLightboxRaw(selectedSub.foto_url, selectedSub.foto_id, `${selectedSub.nama} — ${selectedSub.kategori} (${selectedSub.tanggal_kajian})`);
 }
 
 function openLightboxById(id) {
-  if (!appData) return;
   const s = appData.submissions.find(x => x.id === id);
   if (!s || !s.foto_id) return;
+  openLightboxRaw(s.foto_url, s.foto_id, `${s.nama} — ${s.kategori} (${s.tanggal_kajian})`);
+}
+
+function openLightboxRaw(url, fileId, caption) {
   const img = document.getElementById('lightboxImg');
-  img.dataset.fileId = s.foto_id;
+  img.dataset.fileId = fileId;
   img.dataset.retried = '0';
-  img.src = s.foto_url;
-  document.getElementById('lightboxCaption').textContent = `${s.nama} — ${s.kategori} (${s.tanggal_kajian})`;
+  img.src = url;
+  document.getElementById('lightboxCaption').textContent = caption || '';
   document.getElementById('lightboxModal').classList.remove('hidden');
 }
 
@@ -1171,6 +1692,42 @@ async function verify(status) {
     msg.textContent = err.message;
   } finally {
     b1.disabled = b2.disabled = false;
+  }
+}
+
+async function adminDeleteSubmission() {
+  if (!selectedSub) return;
+  if (!confirm(`Hapus laporan ${selectedSub.nama} (${selectedSub.kategori} • ${selectedSub.tanggal_kajian})? File foto juga akan dihapus.`)) return;
+  const btn = document.getElementById('btnDeleteSub');
+  btn.disabled = true;
+  try {
+    const res = await callApi('deleteSubmission', { token: authToken, submissionId: selectedSub.id });
+    if (!res.ok) return alert(res.message);
+    appData.submissions = appData.submissions.filter(x => x.id !== selectedSub.id);
+    selectedSub = null;
+    document.getElementById('previewPanel').classList.add('hidden');
+    document.getElementById('previewEmpty').classList.remove('hidden');
+    recomputeCounts();
+    renderCurrentView();
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function deleteMySubmission(id) {
+  const s = (appData.mySubmissions || []).find(x => x.id === id);
+  if (!s) return;
+  if (!confirm(`Hapus laporan ${s.kategori} (${s.tanggal_kajian}) milik Anda?`)) return;
+  try {
+    const res = await callApi('deleteSubmission', { token: authToken, submissionId: id });
+    if (!res.ok) return alert(res.message);
+    appData.submissions = appData.submissions.filter(x => x.id !== id);
+    recomputeCounts();
+    renderCurrentView();
+  } catch (err) {
+    alert(err.message);
   }
 }
 
@@ -1233,11 +1790,7 @@ async function submitResume() {
       msg.textContent = 'Mengirim konfirmasi hadir offline...';
       res = await callApi('markOffline', {
         token: authToken,
-        payload: {
-          kategori: kat,
-          tanggal: tgl,
-          catatan: document.getElementById('fOfflineNote').value
-        }
+        payload: { kategori: kat, tanggal: tgl, catatan: document.getElementById('fOfflineNote').value }
       });
     } else {
       const file = document.getElementById('fPhoto').files[0];
@@ -1252,12 +1805,7 @@ async function submitResume() {
       const compressed = await compressImage(file);
       res = await callApi('uploadResumePhoto', {
         token: authToken,
-        payload: {
-          kategori: kat,
-          tanggal: tgl,
-          mimeType: compressed.mimeType,
-          base64Data: compressed.base64Data
-        }
+        payload: { kategori: kat, tanggal: tgl, mimeType: compressed.mimeType, base64Data: compressed.base64Data }
       });
     }
 
@@ -1272,9 +1820,7 @@ async function submitResume() {
       msg.textContent = 'Kehadiran offline berhasil dicatat (tidak perlu kirim foto).';
       document.getElementById('fOfflineNote').value = '';
     } else {
-      msg.textContent = res.updated
-        ? 'Foto resume berhasil diperbarui untuk direview ulang!'
-        : 'Foto resume berhasil dikirim!';
+      msg.textContent = res.updated ? 'Foto resume berhasil diperbarui!' : 'Foto resume berhasil dikirim!';
       document.getElementById('fPhoto').value = '';
       document.getElementById('fPhotoPreviewWrap').classList.add('hidden');
     }
@@ -1302,13 +1848,12 @@ async function submitResume() {
 }
 
 function prepareReuploadById(id) {
-  if (!appData) return;
   const s = appData.submissions.find(x => x.id === id);
   if (!s) return;
   setSubmitMode('ONLINE');
   document.getElementById('fDate').value = s.tanggal_kajian;
   document.getElementById('fKat').value = s.kategori;
-  syncKamisQuickPick();
+  onUserFormDateOrKatChange();
   document.getElementById('fMsg').style.color = 'var(--amber)';
   document.getElementById('fMsg').textContent = 'Silakan pilih foto baru lalu kirim ulang (atau pilih Hadir Offline).';
   document.getElementById('userFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1324,10 +1869,10 @@ function renderUserHistory(list) {
     const bClass = getStatusBadgeClass(s.status);
     const safeId = escapeHtml(s.id);
     const viewBtn = s.foto_id
-      ? `<button class="btn btn-ghost btn-sm" onclick="openLightboxById('${safeId}')">Lihat Foto</button>`
-      : `<span style="font-size:11px;color:var(--muted);align-self:center;">Tanpa lampiran foto</span>`;
+      ? `<button class="btn btn-ghost btn-xs" onclick="openLightboxById('${safeId}')">Lihat Foto</button>`
+      : `<span style="font-size:11px;color:var(--muted);align-self:center;">Tanpa foto</span>`;
     const reuploadBtn = s.status === 'Revisi'
-      ? `<button class="btn btn-rev btn-sm" onclick="prepareReuploadById('${safeId}')">Perbaiki / Kirim Ulang</button>`
+      ? `<button class="btn btn-rev btn-xs" onclick="prepareReuploadById('${safeId}')">Kirim Ulang</button>`
       : '';
     return `<div class="item" style="cursor:default;flex-direction:column;align-items:stretch;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -1337,9 +1882,511 @@ function renderUserHistory(list) {
         </div>
         <span class="badge ${bClass}">${escapeHtml(s.status)}</span>
       </div>
-      <div style="display:flex;gap:6px;margin-top:6px;">
-        ${viewBtn}
-        ${reuploadBtn}
+      <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+        <div style="display:flex;gap:6px;">${viewBtn}${reuploadBtn}</div>
+        <button class="btn btn-danger btn-xs" onclick="deleteMySubmission('${safeId}')">Hapus</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ==================== ADMIN MABIT ==================== */
+async function saveMabit() {
+  const tgl = document.getElementById('mabitDate').value;
+  const note = document.getElementById('mabitNote').value;
+  const msg = document.getElementById('mabitMsg');
+  msg.textContent = 'Menyimpan...';
+  try {
+    const res = await callApi('saveMabitSchedule', { token: authToken, tanggal: tgl, catatan: note });
+    msg.style.color = res.ok ? 'var(--green)' : 'var(--red)';
+    msg.textContent = res.ok ? 'Jadwal Mabit tersimpan.' : res.message;
+    if (res.ok) {
+      const prefix = `${document.getElementById('yInput').value}-${String(document.getElementById('mSel').value).padStart(2, '0')}`;
+      if (tgl.startsWith(prefix) && appData) {
+        appData.mabitSchedule = res.mabitSchedule;
+        renderCurrentView();
+      } else {
+        refreshData();
+      }
+    }
+  } catch (err) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = err.message;
+  }
+}
+
+async function clearMabit() {
+  const y = Number(document.getElementById('yInput').value);
+  const m = Number(document.getElementById('mSel').value);
+  const msg = document.getElementById('mabitMsg');
+  try {
+    const res = await callApi('deleteMabitSchedule', { token: authToken, year: y, month: m });
+    msg.style.color = res.ok ? 'var(--green)' : 'var(--red)';
+    msg.textContent = res.ok ? 'Jadwal Mabit bulan ini dihapus.' : res.message;
+    if (res.ok && appData) {
+      appData.mabitSchedule = null;
+      renderCurrentView();
+    }
+  } catch (err) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = err.message;
+  }
+}
+
+/* ==================== ADMIN RESUME KAJIAN (CATATAN) ==================== */
+async function saveAdminNote() {
+  const tgl = document.getElementById('noteDateInput').value;
+  const kat = document.getElementById('noteKatInput').value;
+  const judul = document.getElementById('noteTitleInput').value;
+  const catatan = document.getElementById('noteBodyInput').value;
+  const msg = document.getElementById('noteFormMsg');
+  const btn = document.getElementById('btnSaveNote');
+
+  btn.disabled = true;
+  msg.style.color = 'var(--muted)';
+  msg.textContent = 'Menyimpan catatan...';
+  try {
+    const res = await callApi('saveResumeNote', {
+      token: authToken,
+      payload: { tanggal: tgl, kategori: kat, judul, catatan }
+    });
+    if (!res.ok) {
+      msg.style.color = 'var(--red)';
+      msg.textContent = res.message;
+      return;
+    }
+    msg.style.color = 'var(--green)';
+    msg.textContent = res.updated ? 'Catatan kajian diperbarui!' : 'Catatan kajian disimpan!';
+
+    const prefix = `${document.getElementById('yInput').value}-${String(document.getElementById('mSel').value).padStart(2, '0')}`;
+    if (res.note && res.note.tanggal.startsWith(prefix) && appData) {
+      const idx = appData.resumeNotes.findIndex(x => x.id === res.note.id);
+      if (idx >= 0) appData.resumeNotes[idx] = res.note;
+      else appData.resumeNotes.unshift(res.note);
+      renderCurrentView();
+    } else {
+      await refreshData();
+    }
+  } catch (err) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function resetNoteForm() {
+  document.getElementById('noteTitleInput').value = '';
+  document.getElementById('noteBodyInput').value = '';
+  document.getElementById('noteFormMsg').textContent = '';
+}
+
+function editAdminNoteById(id) {
+  const n = (appData.resumeNotes || []).find(x => x.id === id);
+  if (!n) return;
+  document.getElementById('noteDateInput').value = n.tanggal;
+  document.getElementById('noteKatInput').value = n.kategori;
+  document.getElementById('noteTitleInput').value = n.judul || '';
+  document.getElementById('noteBodyInput').value = n.catatan || '';
+  document.getElementById('noteFormMsg').style.color = 'var(--blue)';
+  document.getElementById('noteFormMsg').textContent = `Mengedit catatan ${n.kategori} (${n.tanggal})`;
+}
+
+async function deleteAdminNoteById(id) {
+  if (!confirm('Hapus catatan kajian ini?')) return;
+  try {
+    const res = await callApi('deleteResumeNote', { token: authToken, noteId: id });
+    if (!res.ok) return alert(res.message);
+    appData.resumeNotes = appData.resumeNotes.filter(x => x.id !== id);
+    renderCurrentView();
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+function renderAdminNotesList() {
+  const box = document.getElementById('adminNotesList');
+  const notes = appData.resumeNotes || [];
+  if (!notes.length) {
+    box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Belum ada catatan kajian pada bulan ini.</p>`;
+    return;
+  }
+  box.innerHTML = notes.map(n => `
+    <div class="item" style="cursor:default;flex-direction:column;align-items:stretch;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <span class="badge b-wait">${escapeHtml(n.kategori)}</span>
+          <b style="margin-left:4px;">${escapeHtml(n.tanggal)}</b>
+          ${n.judul ? `<div style="font-weight:700;margin-top:4px;">${escapeHtml(n.judul)}</div>` : ''}
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-ghost btn-xs" onclick="editAdminNoteById('${escapeHtml(n.id)}')">Edit</button>
+          <button class="btn btn-danger btn-xs" onclick="deleteAdminNoteById('${escapeHtml(n.id)}')">Hapus</button>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--ink);white-space:pre-wrap;margin-top:6px;">${escapeHtml(n.catatan)}</div>
+    </div>
+  `).join('');
+}
+
+/* ==================== ADMIN INPUT REKAP KEHADIRAN ==================== */
+async function saveCutoff() {
+  const start = document.getElementById('cutoffStartInput').value;
+  const end = document.getElementById('cutoffEndInput').value;
+  const msg = document.getElementById('cutoffMsg');
+  msg.style.color = 'var(--muted)';
+  msg.textContent = 'Menyimpan periode cut off...';
+  try {
+    const res = await callApi('saveCutoffSettings', { token: authToken, start, end });
+    msg.style.color = res.ok ? 'var(--green)' : 'var(--red)';
+    msg.textContent = res.ok ? `Periode Cut Off diperbarui (${start} s/d ${end}).` : res.message;
+    if (res.ok) await refreshData();
+  } catch (err) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = err.message;
+  }
+}
+
+function renderAttendanceCalendar() {
+  const y = Number(document.getElementById('yInput').value);
+  const m = Number(document.getElementById('mSel').value);
+  const firstDow = new Date(y, m - 1, 1).getDay();
+  const totalDays = new Date(y, m, 0).getDate();
+  const todayIso = getTodayIso();
+
+  let html = '';
+  for (let i = 0; i < firstDow; i++) html += `<div></div>`;
+  for (let d = 1; d <= totalDays; d++) {
+    const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const dayAtt = (appData.attendance || []).filter(a => a.tanggal === iso);
+    const nonTw = dayAtt.filter(a => a.status !== 'Tepat Waktu').length;
+    const activeCls = attSelectedDate === iso ? 'active' : '';
+    const todayCls = todayIso === iso ? 'today' : '';
+
+    let chips = '';
+    if (dayAtt.length > 0) {
+      chips += `<span class="chip c-ok">Input: ${dayAtt.length}</span>`;
+      if (nonTw > 0) chips += `<span class="chip c-warn">Khusus: ${nonTw}</span>`;
+    }
+    html += `<div class="day ${todayCls} ${activeCls}" onclick="onAttDayClick('${iso}')">
+      <div class="day-num"><span>${d}</span></div>${chips}
+    </div>`;
+  }
+  document.getElementById('attCalGrid').innerHTML = html;
+}
+
+function onAttDayClick(iso) {
+  attSelectedDate = iso;
+  document.getElementById('attBulkMsg').textContent = '';
+  renderAttendanceCalendar();
+  renderAttendanceDayPanel();
+}
+
+function renderAttendanceDayPanel() {
+  if (!attSelectedDate || !appData) return;
+  document.getElementById('attDateTitle').textContent = `Kehadiran: ${attSelectedDate}`;
+  const users = appData.activeUsers || [];
+  document.getElementById('attDateSub').textContent = `${users.length} civitas aktif • Default otomatis: Tepat Waktu`;
+
+  const dayMap = {};
+  (appData.attendance || []).filter(a => a.tanggal === attSelectedDate).forEach(a => {
+    dayMap[a.username.toLowerCase()] = a;
+  });
+
+  const box = document.getElementById('attCivitasList');
+  if (!users.length) {
+    box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Belum ada civitas aktif. Tambahkan di menu Civitas.</p>`;
+    return;
+  }
+
+  box.innerHTML = users.map((u, idx) => {
+    const rec = dayMap[u.username.toLowerCase()];
+    const curStatus = rec ? rec.status : 'Tepat Waktu';
+    const d = (rec && rec.detail) ? rec.detail : {};
+    const leaveUsed = (appData.annualLeaveUsedByUser && appData.annualLeaveUsedByUser[u.username.toLowerCase()]) || 0;
+    const leaveRemain = Math.max(0, 6 - leaveUsed);
+    const savedBadge = rec
+      ? `<span class="badge ${ATT_CODE_META[rec.status] ? (rec.status === 'Tepat Waktu' ? 'b-ok' : 'b-wait') : 'b-wait'}">Tersimpan: ${escapeHtml(rec.status)}</span>`
+      : `<span class="badge" style="background:#f1f5f9;color:#475569;">Belum disimpan</span>`;
+
+    const opts = ATT_STATUS_LIST.map(st => `<option value="${escapeHtml(st)}" ${st === curStatus ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('');
+
+    return `<div class="att-row" id="attRow_${idx}" data-user="${escapeHtml(u.username)}" data-nama="${escapeHtml(u.nama)}">
+      <div class="att-row-top">
+        <div>
+          <b>${escapeHtml(u.nama)}</b> <span style="color:var(--muted);font-size:12px;">@${escapeHtml(u.username)}</span>
+          <div style="margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            ${savedBadge}
+            <span style="font-size:11px;color:var(--muted);">Sisa Cuti: <b>${leaveRemain}/6</b></span>
+            ${rec && rec.foto_id ? `<button class="btn btn-ghost btn-xs" onclick="openAttLightbox('${escapeHtml(rec.id)}')">Lihat Foto Form</button>` : ''}
+            ${rec ? `<button class="btn btn-danger btn-xs" onclick="adminDeleteAtt('${escapeHtml(rec.id)}')">Hapus</button>` : ''}
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <select id="attSel_${idx}" style="width:auto;min-width:165px;" onchange="onAttStatusChange(${idx})">${opts}</select>
+          <button id="attBtn_${idx}" class="btn btn-pri btn-sm" onclick="saveOneAttendance(${idx})">Simpan</button>
+        </div>
+      </div>
+
+      <div id="attExtra_${idx}" class="att-extra hidden">
+        <div id="attLateWrap_${idx}" class="hidden">
+          <label style="font-size:11px;color:var(--muted);">Jam / Durasi Terlambat</label>
+          <input id="attLate_${idx}" value="${escapeHtml(d.jam_terlambat || '')}" placeholder="Contoh: 07:25 (25 mnt)">
+        </div>
+        <div id="attNoteWrap_${idx}" class="hidden">
+          <label id="attNoteLabel_${idx}" style="font-size:11px;color:var(--muted);">Keterangan</label>
+          <input id="attNote_${idx}" value="${escapeHtml(d.keterangan || '')}" placeholder="Tulis keterangan...">
+        </div>
+        <div id="attSesiWrap_${idx}" class="hidden">
+          <label style="font-size:11px;color:var(--muted);">Sesi Izin 3 Jam</label>
+          <select id="attSesi_${idx}">
+            <option value="Pagi" ${d.sesi === 'Sore' ? '' : 'selected'}>Pagi</option>
+            <option value="Sore" ${d.sesi === 'Sore' ? 'selected' : ''}>Sore</option>
+          </select>
+        </div>
+        <div id="attDariWrap_${idx}" class="hidden">
+          <label style="font-size:11px;color:var(--muted);">Dari Jam</label>
+          <input id="attDari_${idx}" type="time" value="${escapeHtml(d.jam_dari || '')}">
+        </div>
+        <div id="attSampaiWrap_${idx}" class="hidden">
+          <label style="font-size:11px;color:var(--muted);">Sampai Jam</label>
+          <input id="attSampai_${idx}" type="time" value="${escapeHtml(d.jam_sampai || '')}">
+        </div>
+        <div id="attPhotoWrap_${idx}" class="hidden">
+          <label style="font-size:11px;color:var(--muted);">Bukti Foto Form ${rec && rec.foto_id ? '(Sudah ada, upload untuk ganti)' : '(Wajib)'}</label>
+          <input id="attFile_${idx}" type="file" accept="image/jpeg,image/png,image/webp">
+        </div>
+      </div>
+      <div id="attMsg_${idx}" style="font-size:12px;margin-top:6px;"></div>
+    </div>`;
+  }).join('');
+
+  users.forEach((_, idx) => onAttStatusChange(idx));
+}
+
+function onAttStatusChange(idx) {
+  const st = document.getElementById(`attSel_${idx}`).value;
+  const isLate = st === 'Terlambat';
+  const isIzin3 = st === 'Izin 3 Jam';
+  const needsNote = ['Cuti Khusus', 'Cuti Tahunan', 'Izin 1 Hari', 'Sakit', 'Tugas/Piket'].includes(st);
+  const needsPhoto = PHOTO_ATT_STATUSES.includes(st);
+
+  document.getElementById(`attLateWrap_${idx}`).classList.toggle('hidden', !isLate);
+  document.getElementById(`attNoteWrap_${idx}`).classList.toggle('hidden', !needsNote);
+  document.getElementById(`attNoteLabel_${idx}`).textContent = st === 'Cuti Khusus' ? 'Keterangan Cuti Khusus (Wajib)' : 'Keterangan (Opsional)';
+  document.getElementById(`attSesiWrap_${idx}`).classList.toggle('hidden', !isIzin3);
+  document.getElementById(`attDariWrap_${idx}`).classList.toggle('hidden', !isIzin3);
+  document.getElementById(`attSampaiWrap_${idx}`).classList.toggle('hidden', !isIzin3);
+  document.getElementById(`attPhotoWrap_${idx}`).classList.toggle('hidden', !needsPhoto);
+  document.getElementById(`attExtra_${idx}`).classList.toggle('hidden', !isLate && !needsNote && !isIzin3 && !needsPhoto);
+}
+
+function buildAttDetailFromRow(idx, st) {
+  const d = {};
+  if (st === 'Terlambat') d.jam_terlambat = document.getElementById(`attLate_${idx}`).value.trim();
+  if (['Cuti Khusus', 'Cuti Tahunan', 'Izin 1 Hari', 'Sakit', 'Tugas/Piket'].includes(st)) {
+    const ket = document.getElementById(`attNote_${idx}`).value.trim();
+    if (ket) d.keterangan = ket;
+  }
+  if (st === 'Izin 3 Jam') {
+    d.sesi = document.getElementById(`attSesi_${idx}`).value;
+    d.jam_dari = document.getElementById(`attDari_${idx}`).value;
+    d.jam_sampai = document.getElementById(`attSampai_${idx}`).value;
+  }
+  return d;
+}
+
+async function saveOneAttendance(idx) {
+  const row = document.getElementById(`attRow_${idx}`);
+  const uname = row.dataset.user;
+  const st = document.getElementById(`attSel_${idx}`).value;
+  const msg = document.getElementById(`attMsg_${idx}`);
+  const btn = document.getElementById(`attBtn_${idx}`);
+  const file = document.getElementById(`attFile_${idx}`).files[0];
+
+  const detail = buildAttDetailFromRow(idx, st);
+  if (st === 'Terlambat' && !detail.jam_terlambat) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = 'Isi jam / durasi terlambat terlebih dahulu.';
+    return;
+  }
+  if (st === 'Cuti Khusus' && !detail.keterangan) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = 'Isi keterangan Cuti Khusus terlebih dahulu.';
+    return;
+  }
+  if (st === 'Izin 3 Jam' && (!detail.jam_dari || !detail.jam_sampai)) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = 'Isi waktu Dari dan Sampai untuk Izin 3 Jam.';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '...';
+  msg.style.color = 'var(--muted)';
+  msg.textContent = file ? 'Mengompres foto & menyimpan...' : 'Menyimpan...';
+
+  try {
+    let payload = { tanggal: attSelectedDate, username: uname, status: st, detail };
+    if (file) {
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        throw new Error('Bukti form harus berupa foto (JPG, PNG, WEBP).');
+      }
+      const compressed = await compressImage(file);
+      payload.mimeType = compressed.mimeType;
+      payload.base64Data = compressed.base64Data;
+    }
+
+    const res = await callApi('saveAttendance', { token: authToken, payload });
+    if (!res.ok) {
+      msg.style.color = 'var(--red)';
+      msg.textContent = res.message;
+      return;
+    }
+    await refreshData();
+  } catch (err) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Simpan';
+  }
+}
+
+async function saveAllNoPhotoAttendance() {
+  const users = appData.activeUsers || [];
+  const rows = [];
+  users.forEach((u, idx) => {
+    const st = document.getElementById(`attSel_${idx}`).value;
+    if (PHOTO_ATT_STATUSES.includes(st)) return; // status berfoto disimpan per baris
+    rows.push({
+      username: u.username,
+      nama: u.nama,
+      status: st,
+      detail: buildAttDetailFromRow(idx, st)
+    });
+  });
+
+  const msg = document.getElementById('attBulkMsg');
+  const btn = document.getElementById('btnBulkAtt');
+  if (!rows.length) {
+    msg.style.color = 'var(--amber)';
+    msg.textContent = 'Semua baris saat ini menggunakan status wajib foto — silakan simpan per baris.';
+    return;
+  }
+
+  btn.disabled = true;
+  msg.style.color = 'var(--muted)';
+  msg.textContent = `Menyimpan ${rows.length} data kehadiran...`;
+  try {
+    const res = await callApi('saveAttendanceBulk', { token: authToken, tanggal: attSelectedDate, rows });
+    if (!res.ok) {
+      msg.style.color = 'var(--red)';
+      msg.textContent = res.message;
+      return;
+    }
+    msg.style.color = 'var(--green)';
+    msg.textContent = `${res.items.length} data kehadiran berhasil disimpan.`;
+    await refreshData();
+  } catch (err) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function adminDeleteAtt(attId) {
+  if (!confirm('Hapus data kehadiran ini?')) return;
+  try {
+    const res = await callApi('deleteAttendance', { token: authToken, attendanceId: attId });
+    if (!res.ok) return alert(res.message);
+    await refreshData();
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+/* ==================== ADMIN CIVITAS ==================== */
+async function addNewUser() {
+  const msg = document.getElementById('nuMsg');
+  msg.style.color = 'var(--muted)';
+  msg.textContent = 'Menyimpan akun...';
+  try {
+    const res = await callApi('createUser', {
+      token: authToken,
+      payload: {
+        username: document.getElementById('nuUser').value,
+        nama: document.getElementById('nuName').value,
+        password: document.getElementById('nuPass').value,
+        role: document.getElementById('nuRole').value
+      }
+    });
+    msg.style.color = res.ok ? 'var(--green)' : 'var(--red)';
+    msg.textContent = res.message;
+    if (res.ok && appData && res.user) {
+      document.getElementById('nuUser').value = '';
+      document.getElementById('nuName').value = '';
+      document.getElementById('nuPass').value = '';
+      appData.allUsers.push(res.user);
+      if (res.user.role === 'user') appData.activeUsers.push({ username: res.user.username, nama: res.user.nama });
+      renderCurrentView();
+    }
+  } catch (err) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = err.message;
+  }
+}
+
+async function toggleUserStatus(uname) {
+  try {
+    const res = await callApi('toggleUserActive', { token: authToken, targetUsername: uname });
+    if (!res.ok) return alert(res.message);
+    if (appData) {
+      const target = appData.allUsers.find(u => u.username.toLowerCase() === uname.toLowerCase());
+      if (target) target.aktif = res.aktif;
+      appData.activeUsers = appData.allUsers
+        .filter(u => u.aktif && u.role === 'user')
+        .map(u => ({ username: u.username, nama: u.nama }));
+      renderCurrentView();
+    }
+  } catch (err) { alert(err.message); }
+}
+
+async function promptResetPass(uname) {
+  const newPass = prompt(`Masukkan password baru untuk @${uname} (min 4 karakter):`);
+  if (!newPass) return;
+  try {
+    const res = await callApi('resetUserPassword', { token: authToken, targetUsername: uname, newPass });
+    alert(res.message);
+  } catch (err) { alert(err.message); }
+}
+
+function renderCivitasPage() {
+  if (!appData) return;
+  document.getElementById('usersCountInfo').textContent = `Civitas aktif: ${appData.activeUsers.length} orang`;
+  const box = document.getElementById('allUsersList');
+  const q = String(document.getElementById('civitasSearch').value || '').trim().toLowerCase();
+  const list = (appData.allUsers || []).filter(u =>
+    !q || u.nama.toLowerCase().includes(q) || u.username.toLowerCase().includes(q)
+  );
+  if (!list.length) {
+    box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Tidak ada civitas yang cocok.</p>`;
+    return;
+  }
+  box.innerHTML = list.map(u => {
+    const used = (appData.annualLeaveUsedByUser && appData.annualLeaveUsedByUser[u.username.toLowerCase()]) || 0;
+    const remain = Math.max(0, 6 - used);
+    return `<div class="user-row">
+      <div>
+        <b>${escapeHtml(u.nama)}</b> <span style="color:var(--muted);">@${escapeHtml(u.username)}</span>
+        <span class="badge ${u.aktif ? 'b-ok' : 'b-no'}">${u.aktif ? 'Aktif' : 'Nonaktif'}</span>
+        <span class="badge b-wait">${escapeHtml(u.role)}</span>
+        ${u.role === 'user' ? `<span class="badge b-purple">Sisa Cuti: ${remain}/6</span>` : ''}
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-ghost btn-xs" data-user="${escapeHtml(u.username)}" onclick="promptResetPass(this.dataset.user)">Reset Pass</button>
+        <button class="btn ${u.aktif ? 'btn-danger' : 'btn-ok'} btn-xs" data-user="${escapeHtml(u.username)}" onclick="toggleUserStatus(this.dataset.user)">${u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
       </div>
     </div>`;
   }).join('');
