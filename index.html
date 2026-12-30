@@ -44,16 +44,12 @@
     }
     .menu-toggle { display:none; border:1px solid var(--line); background:#fff; border-radius:9px; padding:6px 10px; font-size:16px; cursor:pointer; }
     .sb-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,.5); z-index:35; }
-    .mobile-strip { display:none; gap:6px; overflow-x:auto; padding:8px 12px; background:#fff; border-bottom:1px solid var(--line); }
-    .m-pill { padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:#f8fafc; font-size:12px; font-weight:600; white-space:nowrap; cursor:pointer; text-decoration:none; color:var(--ink); }
-    .m-pill.active { background:var(--pri); color:#fff; border-color:var(--pri); }
 
     @media (max-width:960px) {
       .sidebar { position:fixed; left:0; top:0; transform:translateX(-100%); }
       .sidebar.open { transform:translateX(0); }
       .sb-backdrop.open { display:block; }
       .menu-toggle { display:inline-flex; align-items:center; }
-      .mobile-strip { display:flex; }
     }
 
     .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 1px 3px rgba(15,23,42,.04); }
@@ -75,14 +71,17 @@
     @media (max-width:600px) { .wrap { padding:12px 10px 28px; } .topbar { padding:10px 12px; } }
 
     /* KPI / Summary cards */
-    .kpi-grid-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:14px; }
+    .kpi-grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:14px; }
     .kpi-grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
-    @media (max-width:1150px) { .kpi-grid-5 { grid-template-columns:repeat(3,1fr); } }
-    @media (max-width:720px) { .kpi-grid-5, .kpi-grid-4 { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:720px) { .kpi-grid-4 { grid-template-columns:repeat(2,1fr); } }
     .kpi b { display:block; font-size:22px; margin-top:4px; }
     .kpi small { color:var(--muted); font-size:11px; }
-    .prog-track { height:7px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-top:8px; }
-    .prog-fill { height:100%; background:var(--pri); border-radius:999px; }
+
+    .stat-row { border:1px solid var(--line); border-radius:11px; padding:11px 13px; margin-bottom:9px; background:#fff; }
+    .stat-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13.5px; flex-wrap:wrap; }
+    .date-chip-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .date-link { display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; font-size:11.5px; font-weight:600; cursor:pointer; color:var(--ink); }
+    .date-link:hover { border-color:var(--blue); background:#eff6ff; color:var(--blue); }
 
     /* 4-column Admin Resume grid & 3-column User Resume grid like Image 3 */
     .admin-4grid { display:grid; grid-template-columns:1.05fr 0.92fr 1.08fr 0.95fr; gap:14px; align-items:start; }
@@ -296,29 +295,14 @@
         </div>
       </header>
 
-      <!-- MOBILE QUICK STRIP -->
-      <div id="userMobileStrip" class="mobile-strip hidden">
-        <button class="m-pill active" data-utab="HOME" onclick="setUserTab('HOME')">Home</button>
-        <button class="m-pill" data-utab="RESUME" onclick="setUserTab('RESUME')">Input Resume</button>
-        <a class="m-pill" href="https://sankar-dtr.my.id/v2/">Mutabaah ↗</a>
-        <a class="m-pill" href="https://smkidt.portalsdti.id/login">SMKI ↗</a>
-        <a class="m-pill" href="https://checkpoint-tksd.netlify.app/">Presensi ↗</a>
-      </div>
-      <div id="adminMobileStrip" class="mobile-strip hidden">
-        <button class="m-pill active" data-atab="RESUME" onclick="setAdminTab('RESUME')">Kalender Resume</button>
-        <button class="m-pill" data-atab="ATTENDANCE" onclick="setAdminTab('ATTENDANCE')">Input Kehadiran</button>
-        <button class="m-pill" data-atab="NOTES" onclick="setAdminTab('NOTES')">Catatan Harian</button>
-        <button class="m-pill" data-atab="CIVITAS" onclick="setAdminTab('CIVITAS')">Civitas</button>
-      </div>
-
       <main class="wrap">
         <!-- ==================== USER PORTAL ==================== -->
         <div id="userPortal" class="hidden">
 
           <!-- USER: HOME -->
           <div id="userHomePage">
-            <!-- 5-CARD TOP SUMMARY LIKE IMAGE 3 -->
-            <div class="kpi-grid-5">
+            <!-- 2-CARD TOP SUMMARY -->
+            <div class="kpi-grid-2">
               <div class="card kpi" style="background:#f0fdf4;border-color:#bbf7d0;">
                 <span style="font-size:12px;color:#166534;font-weight:700;">📖 Resume Diisi</span>
                 <b id="kpiHomeDone" style="color:#166534;">0</b>
@@ -328,21 +312,6 @@
                 <span style="font-size:12px;color:#9a3412;font-weight:700;">⏳ Belum Diisi</span>
                 <b id="kpiHomeMiss" style="color:#9a3412;">0</b>
                 <small>Jadwal bulan ini</small>
-              </div>
-              <div class="card kpi">
-                <span style="font-size:12px;color:var(--muted);font-weight:700;">✅ Kepatuhan</span>
-                <b id="kpiHomePct">0%</b>
-                <div class="prog-track"><div id="kpiHomePctBar" class="prog-fill" style="width:0%"></div></div>
-              </div>
-              <div class="card kpi">
-                <span style="font-size:12px;color:#6b21a8;font-weight:700;">🗓️ Sisa Cuti Tahunan</span>
-                <b id="kpiHomeLeaveRemain" style="color:#0f766e;">6 hari</b>
-                <small id="kpiHomeLeaveUsedSub">Terpakai 0 dari 6 hari</small>
-              </div>
-              <div class="card kpi">
-                <span style="font-size:12px;color:var(--blue);font-weight:700;">🕒 Terlambat / Izin</span>
-                <b id="kpiHomeAttAlert">0 / 0</b>
-                <small>Terlambat • Izin (Cut off)</small>
               </div>
             </div>
 
@@ -562,7 +531,7 @@
                   <button class="tab active" id="tabDone" onclick="setListTab('DONE')">Sudah (0)</button>
                   <button class="tab" id="tabMissing" onclick="setListTab('MISSING')">Belum (0)</button>
                 </div>
-                <input id="adminSearch" placeholder="Cari nama / username..." style="margin-bottom:8px;" oninput="renderAdminDetail()">
+                <input id="adminSearch" type="search" name="filter_peserta_resume" autocomplete="off" placeholder="Cari nama / username..." style="margin-bottom:8px;" oninput="renderAdminDetail()">
                 <div id="participantList" class="scroll-list"></div>
               </div>
 
@@ -659,11 +628,14 @@
                     <h3 id="attDateTitle" style="margin:0;">Input Kehadiran</h3>
                     <div id="attDateSub" style="font-size:12px;color:var(--muted);"></div>
                   </div>
-                  <button id="btnBulkAtt" class="btn btn-pri btn-sm" onclick="saveAllNoPhotoAttendance()">Simpan Semua (Tanpa Foto)</button>
+                  <button id="btnBulkAtt" class="btn btn-pri btn-sm" onclick="saveAllAttendance()">Simpan Semua Kehadiran</button>
                 </div>
                 <div id="attOffDayBanner" class="banner-mabit hidden" style="background:#fef2f2;border-color:#fecaca;color:#991b1b;"></div>
                 <div id="attBulkMsg" style="font-size:12px;margin-bottom:8px;"></div>
                 <div id="attCivitasList" class="scroll-list" style="max-height:600px;"></div>
+                <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+                  <button id="btnBulkAttBottom" class="btn btn-pri" onclick="saveAllAttendance()">Simpan Semua Kehadiran</button>
+                </div>
               </div>
             </div>
           </div>
@@ -731,7 +703,7 @@
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                 <h3 style="margin:0;">Daftar Seluruh Civitas</h3>
-                <input id="civitasSearch" placeholder="Cari nama / username..." style="max-width:260px;" oninput="renderCivitasPage()">
+                <input id="civitasSearch" type="search" name="filter_civitas_list" autocomplete="off" placeholder="Cari nama / username..." style="max-width:260px;" oninput="renderCivitasPage()">
               </div>
               <div id="allUsersList" class="scroll-list" style="max-height:520px;"></div>
             </div>
@@ -1002,12 +974,19 @@ function enterApp(token, userObj, initialData) {
 
   document.getElementById('userPortal').classList.toggle('hidden', isAdmin);
   document.getElementById('userSidebarNav').classList.toggle('hidden', isAdmin);
-  document.getElementById('userMobileStrip').classList.toggle('hidden', isAdmin);
 
   document.getElementById('adminPortal').classList.toggle('hidden', !isAdmin);
   document.getElementById('adminSidebarNav').classList.toggle('hidden', !isAdmin);
-  document.getElementById('adminMobileStrip').classList.toggle('hidden', !isAdmin);
   document.getElementById('btnTopAddNote').classList.toggle('hidden', !isAdmin);
+
+  // Cegah browser autofill mengisi kolom pencarian dengan username login
+  document.getElementById('adminSearch').value = '';
+  document.getElementById('civitasSearch').value = '';
+  setTimeout(() => {
+    document.getElementById('adminSearch').value = '';
+    document.getElementById('civitasSearch').value = '';
+    if (appData && isAdmin) { renderAdminDetail(); renderCivitasPage(); }
+  }, 150);
 
   if (isAdmin) setAdminTab('RESUME');
   else setUserTab('HOME');
@@ -1031,7 +1010,7 @@ function logout() {
 function setUserTab(tab) {
   userTab = tab;
   toggleSidebar(false);
-  document.querySelectorAll('#userSidebarNav [data-utab], #userMobileStrip [data-utab]').forEach(b => {
+  document.querySelectorAll('#userSidebarNav [data-utab]').forEach(b => {
     b.classList.toggle('active', b.dataset.utab === tab);
   });
   document.getElementById('userHomePage').classList.toggle('hidden', tab !== 'HOME');
@@ -1042,7 +1021,7 @@ function setUserTab(tab) {
 function setAdminTab(tab) {
   adminTab = tab;
   toggleSidebar(false);
-  document.querySelectorAll('#adminSidebarNav [data-atab], #adminMobileStrip [data-atab]').forEach(b => {
+  document.querySelectorAll('#adminSidebarNav [data-atab]').forEach(b => {
     b.classList.toggle('active', b.dataset.atab === tab);
   });
   document.getElementById('adminResumePage').classList.toggle('hidden', tab !== 'RESUME');
@@ -1217,12 +1196,9 @@ function renderUserHome() {
   const missing = scheduled.filter(sch =>
     !doneSubs.some(s => s.tanggal_kajian === sch.tanggal && s.kategori === sch.kategori)
   );
-  const pct = scheduled.length ? Math.round((doneSubs.length / scheduled.length) * 100) : 100;
 
   document.getElementById('kpiHomeDone').textContent = doneSubs.length;
   document.getElementById('kpiHomeMiss').textContent = missing.length;
-  document.getElementById('kpiHomePct').textContent = `${Math.min(100, pct)}%`;
-  document.getElementById('kpiHomePctBar').style.width = `${Math.min(100, pct)}%`;
 
   const missBox = document.getElementById('homeMissingResumeList');
   if (!missing.length) {
@@ -1250,8 +1226,6 @@ function renderUserHome() {
 
   document.getElementById('homeLeaveUsed').textContent = `${used} hari`;
   document.getElementById('homeLeaveRemain').textContent = `${remain} hari`;
-  document.getElementById('kpiHomeLeaveRemain').textContent = `${remain} hari`;
-  document.getElementById('kpiHomeLeaveUsedSub').textContent = `Terpakai ${used} dari ${quota} hari`;
 
   const leaveWarn = document.getElementById('homeLeaveWarn');
   if (used >= quota) {
@@ -1292,8 +1266,6 @@ function renderUserHome() {
   const tugas = byStatus('Tugas/Piket');
   const cutiKhusus = byStatus('Cuti Khusus');
   const alfa = byStatus('Tanpa Keterangan');
-
-  document.getElementById('kpiHomeAttAlert').textContent = `${terlambat.length} / ${izin1.length + izin3.length}`;
 
   const renderDateChips = (arr, extraFn) => {
     if (!arr.length) return '';
@@ -1738,8 +1710,10 @@ function renderAdminDetail() {
         ? missing.filter(m => m.nama.toLowerCase().includes(query) || m.username.toLowerCase().includes(query))
         : missing;
 
-      if (!viewMissing.length) {
+      if (!missing.length) {
         box.innerHTML = `<p style="color:var(--green);font-size:13px;">Semua civitas aktif sudah mengumpulkan.</p>`;
+      } else if (!viewMissing.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Tidak ada civitas belum setor yang cocok dengan pencarian "${escapeHtml(query)}".</p>`;
       } else {
         box.innerHTML = viewMissing.map(m => `
           <div class="item" style="cursor:default;">
@@ -2414,7 +2388,6 @@ function renderAttendanceDayPanel() {
             ${rec ? `<button class="btn btn-danger btn-xs" onclick="adminDeleteAtt('${escapeHtml(rec.id)}')">Hapus</button>` : ''}
           </div>
         </div>
-        <button id="attBtn_${idx}" class="btn btn-pri btn-sm" onclick="saveOneAttendance(${idx})">Simpan</button>
       </div>
 
       <div class="rad-group" id="attRadGroup_${idx}">${radios}</div>
@@ -2510,106 +2483,128 @@ function buildAttDetailFromRow(idx, st) {
   return d;
 }
 
-async function saveOneAttendance(idx) {
-  const row = document.getElementById(`attRow_${idx}`);
-  const uname = row.dataset.user;
-  const st = row.dataset.status || '';
-  const msg = document.getElementById(`attMsg_${idx}`);
-  const btn = document.getElementById(`attBtn_${idx}`);
-  const file = document.getElementById(`attFile_${idx}`).files[0];
-
-  if (!st) {
-    msg.style.color = 'var(--amber)';
-    msg.textContent = 'Status masih Kosong. Pilih status kehadiran terlebih dahulu untuk menyimpan.';
-    return;
-  }
-
-  const detail = buildAttDetailFromRow(idx, st);
-  if (st === 'Terlambat' && !detail.jam_terlambat) {
-    msg.style.color = 'var(--red)';
-    msg.textContent = 'Isi jam / durasi terlambat terlebih dahulu.';
-    return;
-  }
-  if (st === 'Cuti Khusus' && !detail.keterangan) {
-    msg.style.color = 'var(--red)';
-    msg.textContent = 'Isi keterangan Cuti Khusus terlebih dahulu.';
-    return;
-  }
-  if ((st === 'Izin 3 Jam' || detail.izin3_aktif) && (!detail.jam_dari || !detail.jam_sampai)) {
-    msg.style.color = 'var(--red)';
-    msg.textContent = 'Isi waktu Dari dan Sampai untuk Izin 3 Jam.';
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = '...';
-  msg.style.color = 'var(--muted)';
-  msg.textContent = file ? 'Mengompres foto & menyimpan...' : 'Menyimpan...';
-
-  try {
-    let payload = { tanggal: attSelectedDate, username: uname, status: st, detail };
-    if (file) {
-      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-        throw new Error('Bukti form harus berupa foto (JPG, PNG, WEBP).');
-      }
-      const compressed = await compressImage(file);
-      payload.mimeType = compressed.mimeType;
-      payload.base64Data = compressed.base64Data;
-    }
-
-    const res = await callApi('saveAttendance', { token: authToken, payload });
-    if (!res.ok) {
-      msg.style.color = 'var(--red)';
-      msg.textContent = res.message;
-      return;
-    }
-    await refreshData();
-  } catch (err) {
-    msg.style.color = 'var(--red)';
-    msg.textContent = err.message;
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Simpan';
-  }
-}
-
-async function saveAllNoPhotoAttendance() {
+async function saveAllAttendance() {
   const users = appData.activeUsers || [];
-  const rows = [];
-  users.forEach((u, idx) => {
-    const st = document.getElementById(`attRow_${idx}`).dataset.status || '';
-    if (!st) return; // lewati yang kosong
-    const detail = buildAttDetailFromRow(idx, st);
-    if (PHOTO_ATT_STATUSES.includes(st) || detail.izin3_aktif) return; // lewati yang wajib foto
-    rows.push({ username: u.username, nama: u.nama, status: st, detail });
+  const dayMap = {};
+  (appData.attendance || []).filter(a => a.tanggal === attSelectedDate).forEach(a => {
+    dayMap[a.username.toLowerCase()] = a;
   });
 
   const msg = document.getElementById('attBulkMsg');
-  const btn = document.getElementById('btnBulkAtt');
-  if (!rows.length) {
-    msg.style.color = 'var(--amber)';
-    msg.textContent = 'Tidak ada baris tanpa foto yang dipilih untuk disimpan.';
+  const btnTop = document.getElementById('btnBulkAtt');
+  const btnBot = document.getElementById('btnBulkAttBottom');
+
+  const photoUploads = [];
+  const bulkRows = [];
+  const errors = [];
+
+  users.forEach((u, idx) => {
+    const rowEl = document.getElementById(`attRow_${idx}`);
+    const rowMsg = document.getElementById(`attMsg_${idx}`);
+    rowMsg.textContent = '';
+
+    const st = rowEl.dataset.status || '';
+    if (!st) return; // lewati yang kosong
+
+    const detail = buildAttDetailFromRow(idx, st);
+    const file = document.getElementById(`attFile_${idx}`).files[0];
+    const existing = dayMap[u.username.toLowerCase()];
+    const needsPhoto = PHOTO_ATT_STATUSES.includes(st) || Boolean(detail.izin3_aktif);
+
+    if (st === 'Terlambat' && !detail.jam_terlambat) {
+      errors.push(`${u.nama}: isi jam terlambat`);
+      rowMsg.style.color = 'var(--red)';
+      rowMsg.textContent = 'Isi jam / durasi terlambat.';
+      return;
+    }
+    if (st === 'Cuti Khusus' && !detail.keterangan) {
+      errors.push(`${u.nama}: isi keterangan Cuti Khusus`);
+      rowMsg.style.color = 'var(--red)';
+      rowMsg.textContent = 'Isi keterangan Cuti Khusus.';
+      return;
+    }
+    if ((st === 'Izin 3 Jam' || detail.izin3_aktif) && (!detail.jam_dari || !detail.jam_sampai)) {
+      errors.push(`${u.nama}: isi jam Dari & Sampai`);
+      rowMsg.style.color = 'var(--red)';
+      rowMsg.textContent = 'Isi waktu Dari dan Sampai.';
+      return;
+    }
+    if (needsPhoto && !file && !(existing && existing.foto_id)) {
+      errors.push(`${u.nama}: wajib lampirkan foto form`);
+      rowMsg.style.color = 'var(--red)';
+      rowMsg.textContent = `Status "${st}" wajib lampirkan foto form.`;
+      return;
+    }
+    if (file && !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      errors.push(`${u.nama}: format foto tidak valid`);
+      rowMsg.style.color = 'var(--red)';
+      rowMsg.textContent = 'Bukti form harus foto (JPG, PNG, WEBP).';
+      return;
+    }
+
+    if (file) {
+      photoUploads.push({ idx, username: u.username, status: st, detail, file });
+    } else {
+      bulkRows.push({ username: u.username, nama: u.nama, status: st, detail });
+    }
+  });
+
+  if (errors.length) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = `Ada ${errors.length} baris belum lengkap: ${errors.slice(0, 3).join('; ')}`;
     return;
   }
 
-  btn.disabled = true;
-  msg.style.color = 'var(--muted)';
-  msg.textContent = `Menyimpan ${rows.length} data kehadiran...`;
+  if (!photoUploads.length && !bulkRows.length) {
+    msg.style.color = 'var(--amber)';
+    msg.textContent = 'Semua baris masih Kosong — pilih status terlebih dahulu sebelum menyimpan.';
+    return;
+  }
+
+  btnTop.disabled = btnBot.disabled = true;
+  let totalSaved = 0;
+
   try {
-    const res = await callApi('saveAttendanceBulk', { token: authToken, tanggal: attSelectedDate, rows });
-    if (!res.ok) {
-      msg.style.color = 'var(--red)';
-      msg.textContent = res.message;
-      return;
+    for (let i = 0; i < photoUploads.length; i++) {
+      const item = photoUploads[i];
+      msg.style.color = 'var(--muted)';
+      msg.textContent = `Mengompres & mengunggah foto (${i + 1}/${photoUploads.length})...`;
+      const compressed = await compressImage(item.file);
+      const res = await callApi('saveAttendance', {
+        token: authToken,
+        payload: {
+          tanggal: attSelectedDate,
+          username: item.username,
+          status: item.status,
+          detail: item.detail,
+          mimeType: compressed.mimeType,
+          base64Data: compressed.base64Data
+        }
+      });
+      if (!res.ok) throw new Error(res.message);
+      totalSaved++;
     }
+
+    if (bulkRows.length) {
+      msg.style.color = 'var(--muted)';
+      msg.textContent = `Menyimpan ${bulkRows.length} data kehadiran...`;
+      const resBulk = await callApi('saveAttendanceBulk', {
+        token: authToken,
+        tanggal: attSelectedDate,
+        rows: bulkRows
+      });
+      if (!resBulk.ok) throw new Error(resBulk.message);
+      totalSaved += resBulk.items.length;
+    }
+
     msg.style.color = 'var(--green)';
-    msg.textContent = `${res.items.length} data kehadiran berhasil disimpan.`;
+    msg.textContent = `Berhasil menyimpan ${totalSaved} data kehadiran!`;
     await refreshData();
   } catch (err) {
     msg.style.color = 'var(--red)';
     msg.textContent = err.message;
   } finally {
-    btn.disabled = false;
+    btnTop.disabled = btnBot.disabled = false;
   }
 }
 
