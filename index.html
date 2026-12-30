@@ -9,51 +9,57 @@
       --bg:#f1f5f9; --card:#ffffff; --line:#e2e8f0; --ink:#0f172a; --muted:#64748b;
       --pri:#0f766e; --pri-dark:#0b3b36; --pri-mid:#0f524c; --pri-soft:#ccfbf1;
       --blue:#2563eb; --indigo:#5b4df0; --green:#16a34a; --amber:#d97706; --red:#dc2626;
+      --co:#0284c7; --co-bg:#f0f9ff; --co-border:#7dd3fc;
+      --co-u:#4f46e5; --co-u-bg:#eef2ff; --co-u-border:#a5b4fc;
     }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+    html, body { max-width:100%; overflow-x:clip; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); font-size:14px; line-height:1.4; }
     .hidden { display:none !important; }
 
-    /* App Shell (Sidebar + Main like reference UI) */
-    .shell { display:flex; min-height:100vh; }
+    /* App Shell */
+    .shell { display:flex; min-height:100vh; min-height:100dvh; width:100%; max-width:100%; overflow-x:clip; }
     .sidebar {
-      width:248px; flex-shrink:0;
+      width:226px; flex-shrink:0;
       background:linear-gradient(180deg, #0b3b36 0%, #0f524c 55%, #115e59 100%);
       color:#fff; display:flex; flex-direction:column; justify-content:space-between;
-      position:sticky; top:0; height:100vh; z-index:40; transition:transform .2s ease;
+      position:sticky; top:0; height:100vh; height:100dvh; z-index:40; transition:transform .2s ease;
     }
-    .sb-brand { padding:18px 18px 14px; display:flex; align-items:center; gap:10px; border-bottom:1px solid rgba(255,255,255,.12); }
-    .sb-logo { width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
-    .sb-nav { padding:12px 10px; display:flex; flex-direction:column; gap:4px; overflow-y:auto; flex:1; }
+    .sb-brand { padding:14px 14px 12px; display:flex; align-items:center; gap:9px; border-bottom:1px solid rgba(255,255,255,.12); }
+    .sb-logo { width:32px; height:32px; border-radius:9px; background:rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+    .sb-nav { padding:10px 8px; display:flex; flex-direction:column; gap:3px; overflow-y:auto; flex:1; }
     .sb-item {
       width:100%; border:0; background:transparent; color:rgba(255,255,255,.84);
-      padding:10px 12px; border-radius:10px; font-size:13.5px; font-weight:600;
-      display:flex; align-items:center; gap:10px; cursor:pointer; text-decoration:none;
+      padding:9px 10px; border-radius:9px; font-size:13px; font-weight:600;
+      display:flex; align-items:center; gap:9px; cursor:pointer; text-decoration:none;
       text-align:left; transition:background .15s, color .15s;
     }
     .sb-item:hover { background:rgba(255,255,255,.11); color:#fff; }
     .sb-item.active { background:rgba(255,255,255,.2); color:#fff; box-shadow:inset 3px 0 0 #5eead4; }
-    .sb-sep { height:1px; background:rgba(255,255,255,.12); margin:8px 6px; }
-    .sb-foot { padding:12px 14px; border-top:1px solid rgba(255,255,255,.12); display:flex; align-items:center; gap:10px; background:rgba(0,0,0,.12); }
-    .sb-avatar { width:34px; height:34px; border-radius:999px; background:#5eead4; color:#0b3b36; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:14px; }
+    .sb-sep { height:1px; background:rgba(255,255,255,.12); margin:6px 5px; }
+    .sb-foot { padding:10px 12px; border-top:1px solid rgba(255,255,255,.12); display:flex; align-items:center; gap:9px; background:rgba(0,0,0,.12); }
+    .sb-avatar { width:32px; height:32px; border-radius:999px; background:#5eead4; color:#0b3b36; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:13px; }
 
-    .main-col { flex:1; min-width:0; display:flex; flex-direction:column; }
+    .main-col { flex:1; min-width:0; max-width:100%; display:flex; flex-direction:column; overflow-x:clip; }
     .topbar {
-      display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
-      padding:12px 20px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30;
+      display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;
+      padding:9px 14px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30;
+      max-width:100%;
     }
-    .menu-toggle { display:none; border:1px solid var(--line); background:#fff; border-radius:9px; padding:6px 10px; font-size:16px; cursor:pointer; }
+    .topbar-left { display:flex; align-items:center; gap:8px; min-width:0; flex-wrap:wrap; }
+    .topbar-controls { display:flex; gap:6px; align-items:center; flex-wrap:wrap; max-width:100%; }
+    .menu-toggle { display:none; border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 9px; font-size:15px; cursor:pointer; }
     .sb-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,.5); z-index:35; }
 
     @media (max-width:960px) {
-      .sidebar { position:fixed; left:0; top:0; transform:translateX(-100%); }
+      .sidebar { position:fixed; left:0; top:0; width:min(258px, 82vw); transform:translateX(-100%); }
       .sidebar.open { transform:translateX(0); }
       .sb-backdrop.open { display:block; }
       .menu-toggle { display:inline-flex; align-items:center; }
     }
 
-    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 1px 3px rgba(15,23,42,.04); }
-    .btn { border:0; border-radius:10px; padding:8px 13px; font-weight:600; cursor:pointer; font-size:13px; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:opacity .15s; text-decoration:none; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:13px; padding:13px; box-shadow:0 1px 3px rgba(15,23,42,.04); min-width:0; max-width:100%; }
+    .btn { border:0; border-radius:9px; padding:7px 11px; font-weight:600; cursor:pointer; font-size:12.5px; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:opacity .15s; text-decoration:none; white-space:nowrap; }
     .btn:disabled { opacity:.55; cursor:not-allowed; }
     .btn-pri { background:var(--pri); color:#fff; }
     .btn-ok { background:var(--green); color:#fff; }
@@ -61,75 +67,126 @@
     .btn-danger { background:#fee2e2; color:#991b1b; }
     .btn-ghost { background:#e2e8f0; color:var(--ink); }
     .btn-soft { background:#f0fdfa; color:var(--pri); border:1px solid #99f6e4; }
-    .btn-sm { padding:6px 10px; font-size:12px; border-radius:8px; }
-    .btn-xs { padding:3px 8px; font-size:11px; border-radius:7px; }
-    input, select, textarea { width:100%; padding:8px 11px; border:1px solid #cbd5e1; border-radius:10px; font-size:13.5px; font-family:inherit; background:#fff; color:var(--ink); }
+    .btn-sm { padding:5px 9px; font-size:12px; border-radius:8px; }
+    .btn-xs { padding:3px 7px; font-size:11px; border-radius:6px; }
+    input, select, textarea { width:100%; max-width:100%; min-width:0; padding:7px 10px; border:1px solid #cbd5e1; border-radius:9px; font-size:13px; font-family:inherit; background:#fff; color:var(--ink); }
     input:focus, select:focus, textarea:focus { outline:2px solid #99f6e4; border-color:var(--pri); }
 
-    .sync-pill { font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:#fef3c7; color:#92400e; }
-    .wrap { padding:16px 20px 36px; max-width:1600px; width:100%; margin:0 auto; }
-    @media (max-width:600px) { .wrap { padding:12px 10px 28px; } .topbar { padding:10px 12px; } }
+    .sync-pill { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:#fef3c7; color:#92400e; }
+    .wrap { padding:12px 14px 22px; max-width:1440px; width:100%; margin:0 auto; min-width:0; }
+
+    /* Responsive Login */
+    #loginView { width:calc(100% - 24px); max-width:390px; margin:48px auto; }
+
+    /* Grid safety against horizontal overflow */
+    .admin-4grid > *, .user-3grid > *, .home-top-grid > *, .att-home-grid > *,
+    .two-col > *, .att-two-col > *, .settings-2grid > *, .kpi-grid-2 > *,
+    .kpi-grid-4 > *, .recap-kpi-4 > *, .cal-grid > *, .cal-head > * { min-width:0; }
 
     /* KPI / Summary cards */
-    .kpi-grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:14px; }
-    .kpi-grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
-    @media (max-width:720px) { .kpi-grid-4 { grid-template-columns:repeat(2,1fr); } }
-    .kpi b { display:block; font-size:22px; margin-top:4px; }
+    .kpi-grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:10px; }
+    .kpi-grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:10px; }
+    .kpi { padding:10px 12px; }
+    .kpi b { display:block; font-size:20px; margin-top:2px; line-height:1.15; }
     .kpi small { color:var(--muted); font-size:11px; }
 
-    .stat-row { border:1px solid var(--line); border-radius:11px; padding:11px 13px; margin-bottom:9px; background:#fff; }
-    .stat-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13.5px; flex-wrap:wrap; }
-    .date-chip-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-    .date-link { display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; font-size:11.5px; font-weight:600; cursor:pointer; color:var(--ink); }
+    .recap-kpi-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-bottom:8px; }
+    .rkpi { border:1px solid var(--line); border-radius:9px; padding:6px 8px; background:#f8fafc; text-align:center; }
+    .rkpi b { display:block; font-size:16px; line-height:1.2; }
+    .rkpi span { font-size:10px; color:var(--muted); font-weight:600; display:block; }
+    .rkpi.warn { background:#fef2f2; border-color:#fecaca; color:#991b1b; }
+    .rkpi.warn span { color:#b91c1c; }
+    .rkpi.ok { background:#f0fdf4; border-color:#bbf7d0; color:#166534; }
+    .rkpi.ok span { color:#15803d; }
+
+    .stat-row { border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:7px; background:#fff; min-width:0; }
+    .stat-head { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:13px; flex-wrap:wrap; }
+    .date-chip-list { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+    .date-link { display:inline-flex; align-items:center; gap:4px; padding:3px 7px; border-radius:7px; border:1px solid #cbd5e1; background:#f8fafc; font-size:11px; font-weight:600; cursor:pointer; color:var(--ink); max-width:100%; flex-wrap:wrap; }
     .date-link:hover { border-color:var(--blue); background:#eff6ff; color:var(--blue); }
 
-    /* 4-column Admin Resume grid & 3-column User Resume grid like Image 3 */
-    .admin-4grid { display:grid; grid-template-columns:1.05fr 0.92fr 1.08fr 0.95fr; gap:14px; align-items:start; }
-    @media (max-width:1320px) { .admin-4grid { grid-template-columns:1fr 1fr; } }
-    @media (max-width:780px) { .admin-4grid { grid-template-columns:1fr; } }
+    /* Page grids tuned for laptop & mobile without overflowing */
+    .admin-4grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,0.9fr) minmax(0,1.08fr) minmax(0,0.97fr); gap:12px; align-items:start; }
+    @media (max-width:1500px) { .admin-4grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:760px) { .admin-4grid { grid-template-columns:minmax(0,1fr); } }
 
-    .user-3grid { display:grid; grid-template-columns:1.05fr 1fr 0.95fr; gap:14px; align-items:start; }
-    @media (max-width:1180px) { .user-3grid { grid-template-columns:1fr 1fr; } }
-    @media (max-width:780px) { .user-3grid { grid-template-columns:1fr; } }
+    .user-3grid { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,0.96fr) minmax(0,0.96fr); gap:12px; align-items:start; }
+    @media (max-width:1260px) { .user-3grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:760px) { .user-3grid { grid-template-columns:minmax(0,1fr); } }
 
-    .home-top-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
-    @media (max-width:860px) { .home-top-grid { grid-template-columns:1fr; } }
-    .att-home-grid { display:grid; grid-template-columns:1.15fr 0.85fr; gap:16px; align-items:start; }
-    @media (max-width:920px) { .att-home-grid { grid-template-columns:1fr; } }
-    .two-col { display:grid; grid-template-columns:0.9fr 1.3fr; gap:14px; align-items:start; }
-    @media (max-width:1020px) { .two-col { grid-template-columns:1fr; } }
-    .settings-2grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
-    @media (max-width:960px) { .settings-2grid { grid-template-columns:1fr; } }
+    .home-top-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+    @media (max-width:860px) { .home-top-grid { grid-template-columns:minmax(0,1fr); } }
+
+    .att-home-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:12px; align-items:start; }
+    @media (max-width:920px) { .att-home-grid { grid-template-columns:minmax(0,1fr); } }
+
+    .two-col { display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.25fr); gap:12px; align-items:start; }
+    @media (max-width:980px) { .two-col { grid-template-columns:minmax(0,1fr); } }
+
+    .att-two-col { display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr); gap:12px; align-items:start; }
+    @media (max-width:1080px) { .att-two-col { grid-template-columns:minmax(0,1fr); } }
+
+    .att-left-stack { display:flex; flex-direction:column; gap:12px; min-width:0; }
+
+    .settings-2grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+    @media (max-width:980px) { .settings-2grid { grid-template-columns:minmax(0,1fr); } }
+
+    .inline-date-row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .inline-date-row input[type="date"] { flex:1 1 120px; width:auto; }
+    .inline-date-row input[type="text"], .inline-date-row input:not([type]) { flex:1 1 130px; width:auto; }
+    .inline-sep { font-size:12px; color:var(--muted); flex-shrink:0; }
 
     /* Calendar */
-    .legend { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px; font-size:11px; }
-    .cal-head, .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
-    .cal-head div { text-align:center; font-size:11px; font-weight:700; color:var(--muted); padding-bottom:4px; }
-    .day { min-height:74px; border:1px solid var(--line); border-radius:10px; padding:5px; background:#fff; cursor:pointer; font-size:12px; min-width:0; position:relative; }
+    .legend { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px; font-size:10.5px; }
+    .cal-head, .cal-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+    .cal-head div { text-align:center; font-size:10.5px; font-weight:700; color:var(--muted); padding-bottom:2px; }
+    .day { min-height:58px; border:1px solid var(--line); border-radius:9px; padding:3px 4px; background:#fff; cursor:pointer; font-size:11px; min-width:0; position:relative; overflow:hidden; }
     .day:hover { border-color:var(--blue); }
     .day.today { border-color:var(--pri); background:#f0fdfa; }
     .day.weekend { background:#f8fafc; }
     .day.holiday { background:#fef2f2; border-color:#fecaca; }
-    .day.active { outline:2px solid var(--blue); background:#eff6ff; }
-    .day-num { font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:2px; }
-    .day-count { min-width:17px; height:17px; padding:0 4px; border-radius:999px; background:var(--blue); color:#fff; font-size:10px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
-    .day-count.full { background:var(--green); }
-    .note-dot { width:7px; height:7px; border-radius:999px; background:var(--green); display:inline-block; margin-left:3px; }
-    .chip-admin { display:flex !important; justify-content:space-between; align-items:center; gap:2px; }
-    .mini-circle { min-width:14px; height:14px; padding:0 3px; border-radius:999px; background:rgba(15,23,42,.15); font-size:9px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; }
-    .chip { display:block; margin-top:3px; padding:2px 4px; border-radius:6px; font-size:10px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    @media (max-width:520px) {
-      .cal-head, .cal-grid { gap:3px; }
-      .day { min-height:58px; padding:3px; font-size:11px; }
-      .chip { font-size:9px; padding:1px 3px; }
-    }
 
-    /* Mini calendar */
-    .mini-cal-wrap { border:1px solid var(--line); border-radius:12px; padding:12px; background:#f8fafc; }
-    .mini-day { min-height:46px; border:1px solid var(--line); border-radius:8px; padding:3px; background:#fff; cursor:pointer; font-size:11px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; transition:transform .12s, box-shadow .12s; }
-    .mini-day.in-cutoff { border-color:#cbd5e1; }
-    .mini-day.selected { outline:2.5px solid var(--blue); background:#eff6ff; transform:scale(1.04); box-shadow:0 0 0 4px rgba(37,99,235,.18); }
-    .mini-code { font-size:9px; font-weight:800; padding:1px 4px; border-radius:5px; width:100%; text-align:center; }
+    /* Cut Off highlights (Admin Attendance Calendar) */
+    .day.in-cutoff {
+      background:var(--co-bg);
+      border-color:var(--co-border);
+      box-shadow:inset 0 2.5px 0 var(--co);
+    }
+    .day.in-cutoff.weekend { background:#e0f2fe; }
+    .day.in-cutoff.holiday { background:#fef2f2; border-color:#f87171; box-shadow:inset 0 2.5px 0 var(--red); }
+    .day.in-cutoff.cutoff-start { border-left:3px solid var(--co); }
+    .day.in-cutoff.cutoff-end { border-right:3px solid var(--co); }
+    .day.in-cutoff.active { outline:2px solid var(--blue); background:#dbeafe; }
+    .day.active { outline:2px solid var(--blue); background:#eff6ff; }
+
+    .co-tag {
+      display:inline-block; font-size:7px; font-weight:800; line-height:1.25;
+      padding:0 3px; border-radius:4px; background:var(--co); color:#fff;
+      white-space:nowrap; flex-shrink:0; letter-spacing:.01em;
+    }
+    .day-num { font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:2px; min-width:0; }
+    .day-num-left { display:inline-flex; align-items:center; gap:2px; min-width:0; }
+    .day-count { min-width:15px; height:15px; padding:0 3px; border-radius:999px; background:var(--blue); color:#fff; font-size:9.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .day-count.full { background:var(--green); }
+    .note-dot { width:6px; height:6px; border-radius:999px; background:var(--green); display:inline-block; flex-shrink:0; }
+    .chip-admin { display:flex !important; justify-content:space-between; align-items:center; gap:2px; }
+    .mini-circle { min-width:13px; height:13px; padding:0 3px; border-radius:999px; background:rgba(15,23,42,.15); font-size:8.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .chip { display:block; margin-top:2px; padding:1px 3px; border-radius:5px; font-size:9.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+
+    /* Mini calendar (User Home) */
+    .mini-cal-wrap { border:1px solid var(--line); border-radius:11px; padding:10px; background:#f8fafc; min-width:0; }
+    .mini-day { min-height:42px; border:1px solid var(--line); border-radius:7px; padding:2px; background:#fff; cursor:pointer; font-size:10.5px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; transition:transform .12s, box-shadow .12s; overflow:hidden; min-width:0; }
+    .mini-day.in-cutoff {
+      background:var(--co-u-bg);
+      border-color:var(--co-u-border);
+      box-shadow:inset 0 2px 0 var(--co-u);
+    }
+    .mini-day.in-cutoff.cutoff-start { border-left:3px solid var(--co-u); }
+    .mini-day.in-cutoff.cutoff-end { border-right:3px solid var(--co-u); }
+    .mini-day .co-tag { background:var(--co-u); font-size:6.5px; padding:0 2px; }
+    .mini-day-top { width:100%; display:flex; justify-content:center; align-items:center; gap:2px; line-height:1.1; }
+    .mini-day.selected { outline:2px solid var(--blue); background:#dbeafe; transform:scale(1.03); box-shadow:0 0 0 3px rgba(37,99,235,.16); z-index:2; position:relative; }
+    .mini-code { font-size:8.5px; font-weight:800; padding:1px 2px; border-radius:4px; width:100%; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
     .c-none { background:#f1f5f9; color:#475569; }
     .c-ah { background:#dbeafe; color:#1e40af; }
@@ -141,93 +198,151 @@
     .c-rev { background:#fee2e2; color:#991b1b; }
     .c-warn { background:#fef3c7; color:#92400e; }
     .c-purple { background:#f3e8ff; color:#6b21a8; }
+    .c-co { background:var(--co-bg); color:#0369a1; border:1px solid var(--co-border); }
+    .c-co-u { background:var(--co-u-bg); color:#3730a3; border:1px solid var(--co-u-border); }
 
-    .item { padding:10px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; }
+    .item { padding:8px 9px; border:1px solid var(--line); border-radius:9px; margin-bottom:6px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:6px; background:#fff; min-width:0; word-break:break-word; }
     .item.selected { border-color:var(--blue); background:#eff6ff; }
-    .badge { padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; display:inline-block; }
+    .badge { padding:2px 7px; border-radius:999px; font-size:10.5px; font-weight:700; white-space:nowrap; display:inline-flex; align-items:center; gap:3px; }
     .b-ok { background:#dcfce7; color:#166534; }
     .b-off { background:#ccfbf1; color:#115e59; }
     .b-rev { background:#fef3c7; color:#92400e; }
     .b-wait { background:#e0e7ff; color:#3730a3; }
     .b-no { background:#fee2e2; color:#991b1b; }
     .b-purple { background:#f3e8ff; color:#6b21a8; }
+    .b-co { background:var(--co-bg); color:#0369a1; border:1px solid var(--co-border); }
+    .b-no-photo { background:#fff7ed; color:#c2410c; border:1px solid #fdba74; }
 
-    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
-    .tab { padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:12px; font-weight:600; color:var(--ink); }
+    .tabs { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px; }
+    .tab { padding:5px 9px; border-radius:7px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:11.5px; font-weight:600; color:var(--ink); }
     .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
 
-    .quick-pills { display:flex; gap:6px; margin-top:6px; }
-    .pill { flex:1; text-align:center; padding:7px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px; font-weight:700; cursor:pointer; background:#f8fafc; }
+    .quick-pills { display:flex; gap:6px; margin-top:5px; }
+    .pill { flex:1; text-align:center; padding:6px 8px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px; font-weight:700; cursor:pointer; background:#f8fafc; min-width:0; }
     .pill.active { background:var(--pri); color:#fff; border-color:var(--pri); }
 
-    .img-stage { width:100%; height:290px; overflow:auto; border-radius:10px; border:1px solid var(--line); background:#0f172a; display:flex; align-items:center; justify-content:center; padding:8px; }
+    .img-stage { width:100%; height:clamp(190px, 34vh, 270px); overflow:auto; border-radius:9px; border:1px solid var(--line); background:#0f172a; display:flex; align-items:center; justify-content:center; padding:6px; }
     .preview-img { max-width:100%; max-height:100%; object-fit:contain; transition:transform .15s ease; }
-    .thumb-local { width:100%; max-height:150px; object-fit:contain; border-radius:10px; border:1px solid var(--line); background:#f8fafc; margin-top:6px; }
-    .offline-box { background:#f0fdfa; border:1px solid #99f6e4; color:#115e59; padding:12px; border-radius:10px; font-size:13px; line-height:1.5; }
-    .note-box { background:#f8fafc; border:1px solid #cbd5e1; color:var(--ink); padding:12px; border-radius:10px; font-size:13px; line-height:1.55; }
-    .warn-banner { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:8px 10px; border-radius:8px; font-size:12px; font-weight:600; margin-top:6px; }
-    .banner-mabit { background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:10px; }
+    .thumb-local { width:100%; max-height:140px; object-fit:contain; border-radius:9px; border:1px solid var(--line); background:#f8fafc; margin-top:5px; }
+    .offline-box { background:#f0fdfa; border:1px solid #99f6e4; color:#115e59; padding:10px; border-radius:9px; font-size:12.5px; line-height:1.45; }
+    .note-box { background:#f8fafc; border:1px solid #cbd5e1; color:var(--ink); padding:9px 10px; border-radius:9px; font-size:12.5px; line-height:1.45; word-break:break-word; }
+    .warn-banner { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:6px 9px; border-radius:8px; font-size:11.5px; font-weight:600; margin-top:5px; }
+    .banner-mabit { background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:8px 10px; border-radius:9px; font-size:12px; margin-bottom:8px; }
 
-    /* Horizontal Radio Group (like Photo 2: ring with dot + label below, side by side) */
-    .att-row { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fff; }
-    .att-row-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
-    .rad-group { display:flex; flex-wrap:wrap; gap:6px; align-items:stretch; }
+    /* Compact Photo Status Note */
+    .photo-hint { font-size:11px; margin-top:4px; font-weight:600; }
+    .photo-hint.missing { color:#c2410c; }
+    .photo-hint.ready { color:var(--green); }
+
+    /* Attendance Radio Group: 5 cols on PC, 3 cols on mobile */
+    .att-row { border:1px solid var(--line); border-radius:10px; padding:9px 10px; margin-bottom:7px; background:#fff; min-width:0; }
+    .att-row.row-pulse { animation:rowPulse 1.5s ease; }
+    @keyframes rowPulse {
+      0% { box-shadow:0 0 0 0 rgba(217,119,6,.55); border-color:var(--amber); background:#fffbeb; }
+      60% { box-shadow:0 0 0 6px rgba(217,119,6,0); border-color:var(--amber); background:#fffbeb; }
+      100% { box-shadow:none; }
+    }
+    .att-row-top { display:flex; justify-content:space-between; align-items:flex-start; gap:6px; flex-wrap:wrap; margin-bottom:7px; }
+    .rad-group { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
     .rad-opt {
-      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
-      padding:7px 9px; border:1px solid var(--line); border-radius:10px; background:#f8fafc;
-      cursor:pointer; min-width:74px; transition:border-color .12s, background .12s; user-select:none;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+      padding:5px 4px; border:1px solid var(--line); border-radius:8px; background:#f8fafc;
+      cursor:pointer; min-width:0; transition:border-color .12s, background .12s; user-select:none;
     }
     .rad-opt:hover { border-color:var(--indigo); }
-    .rad-opt input[type="radio"] { position:absolute; opacity:0; pointer-events:none; }
+    .rad-opt input[type="radio"] { position:absolute; opacity:0; pointer-events:none; width:0; height:0; }
     .rad-ring {
-      width:18px; height:18px; border-radius:999px; border:2px solid #94a3b8;
+      width:15px; height:15px; border-radius:999px; border:2px solid #94a3b8;
       background:#fff; display:flex; align-items:center; justify-content:center; transition:border-color .12s;
     }
-    .rad-dot { width:9px; height:9px; border-radius:999px; background:transparent; transition:background .12s; }
-    .rad-lbl { font-size:11px; font-weight:600; color:var(--muted); text-align:center; line-height:1.15; }
+    .rad-dot { width:7px; height:7px; border-radius:999px; background:transparent; transition:background .12s; }
+    .rad-lbl { font-size:10.5px; font-weight:600; color:var(--muted); text-align:center; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
     .rad-opt.checked { border-color:var(--indigo); background:#eef2ff; }
     .rad-opt.checked .rad-ring { border-color:var(--indigo); }
     .rad-opt.checked .rad-dot { background:var(--indigo); }
     .rad-opt.checked .rad-lbl { color:#312e81; font-weight:700; }
 
     .izin3-join {
-      margin-top:9px; display:inline-flex; align-items:center; gap:7px; padding:6px 11px;
-      border-radius:9px; border:1px solid #bfdbfe; background:#eff6ff; color:#1e40af;
-      font-size:12px; font-weight:700; cursor:pointer; width:auto;
+      margin-top:7px; display:inline-flex; align-items:center; gap:6px; padding:4px 9px;
+      border-radius:8px; border:1px solid #bfdbfe; background:#eff6ff; color:#1e40af;
+      font-size:11.5px; font-weight:700; cursor:pointer; width:auto;
     }
     .izin3-join input { width:auto; margin:0; accent-color:var(--indigo); }
 
-    .att-extra { margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; align-items:end; }
+    .att-extra { margin-top:7px; padding-top:7px; border-top:1px dashed var(--line); display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:7px; align-items:end; }
+
+    /* Daily Recap Cards */
+    .recap-item {
+      border:1px solid var(--line); border-radius:9px; padding:7px 9px; margin-bottom:6px;
+      background:#fff; display:flex; justify-content:space-between; align-items:center; gap:8px;
+      font-size:12px; min-width:0; flex-wrap:wrap;
+    }
+    .recap-item.no-photo { border-color:#fdba74; background:#fff7ed; }
+    .recap-item.missing-input { border-style:dashed; background:#f8fafc; }
+    .recap-day-row {
+      border:1px solid var(--line); border-radius:9px; padding:8px 10px; margin-bottom:6px;
+      background:#fff; cursor:pointer; transition:border-color .12s, background .12s;
+    }
+    .recap-day-row:hover { border-color:var(--blue); background:#eff6ff; }
+    .recap-day-row.active { border-color:var(--blue); background:#eff6ff; box-shadow:inset 3px 0 0 var(--blue); }
+    .recap-day-row.in-cutoff { border-color:var(--co-border); background:var(--co-bg); }
+    .recap-day-row.in-cutoff.active { border-color:var(--blue); background:#dbeafe; }
 
     /* Switch toggle for Holiday */
-    .switch-label { display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:700; }
-    .switch-label input { width:auto; accent-color:var(--red); transform:scale(1.2); }
+    .switch-label { display:inline-flex; align-items:center; gap:7px; cursor:pointer; font-size:12.5px; font-weight:700; }
+    .switch-label input { width:auto; accent-color:var(--red); transform:scale(1.15); }
 
     /* Modals */
-    .modal { position:fixed; inset:0; background:rgba(15,23,42,.78); z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; }
-    .modal-card { background:#fff; border-radius:16px; padding:20px; width:100%; max-width:400px; box-shadow:0 20px 50px rgba(0,0,0,.25); }
-    .modal-fullnote { background:#fff; border-radius:16px; padding:24px 28px; width:100%; max-width:860px; max-height:90vh; overflow-y:auto; box-shadow:0 20px 50px rgba(0,0,0,.3); }
-    .modal img { max-width:95vw; max-height:82vh; object-fit:contain; border-radius:10px; background:#fff; }
-    .scroll-list { max-height:460px; overflow-y:auto; padding-right:2px; }
-    .user-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px; font-size:13px; flex-wrap:wrap; background:#fff; }
+    .modal { position:fixed; inset:0; background:rgba(15,23,42,.78); z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; }
+    .modal-card { background:#fff; border-radius:14px; padding:18px; width:100%; max-width:390px; box-shadow:0 20px 50px rgba(0,0,0,.25); max-height:92vh; overflow-y:auto; }
+    .modal-fullnote { background:#fff; border-radius:14px; padding:18px 20px; width:100%; max-width:820px; max-height:90vh; overflow-y:auto; box-shadow:0 20px 50px rgba(0,0,0,.3); }
+    .modal img { max-width:95vw; max-height:80vh; object-fit:contain; border-radius:10px; background:#fff; }
+    .scroll-list { max-height:380px; overflow-y:auto; padding-right:2px; min-width:0; }
+    .att-list-scroll { max-height:calc(100vh - 280px); min-height:280px; overflow-y:auto; padding-right:2px; min-width:0; }
+    .recap-list-scroll { max-height:310px; overflow-y:auto; padding-right:2px; min-width:0; }
+    .user-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--line); border-radius:9px; margin-bottom:6px; font-size:12.5px; flex-wrap:wrap; background:#fff; min-width:0; }
+
+    /* Mobile fine-tuning */
+    @media (max-width:600px) {
+      .wrap { padding:8px 8px 16px; }
+      .topbar { padding:8px 10px; gap:6px; }
+      .topbar-controls { width:100%; gap:5px; }
+      .topbar-controls select, .topbar-controls input { flex:1 1 82px; font-size:12px; padding:5px 7px; }
+      .topbar-controls .btn-sm { padding:5px 8px; font-size:11.5px; }
+      .card { padding:10px; border-radius:11px; }
+      .cal-head, .cal-grid { gap:2px; }
+      .day { min-height:46px; padding:2px; font-size:10px; border-radius:7px; }
+      .chip { font-size:8.5px; padding:1px 2px; margin-top:2px; }
+      .co-tag { font-size:6px; padding:0 2px; }
+      .mini-day { min-height:38px; padding:2px 1px; font-size:10px; }
+      .mini-code { font-size:7.5px; padding:1px; }
+      .rad-group { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+      .rad-lbl { font-size:10px; }
+      .recap-kpi-4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .att-list-scroll { max-height:60vh; }
+      .recap-list-scroll { max-height:280px; }
+      .kpi b { font-size:18px; }
+      .inline-date-row .btn { width:100%; }
+      #loginView { margin:28px auto; }
+    }
   </style>
 </head>
 <body>
 
   <!-- LOGIN -->
-  <div id="loginView" class="card" style="max-width:390px;margin:70px auto;">
+  <div id="loginView" class="card">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-      <div style="width:38px;height:38px;border-radius:10px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;">📖</div>
+      <div style="width:36px;height:36px;border-radius:10px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">📖</div>
       <div>
-        <h2 style="margin:0;font-size:19px;">Resume Tausiyah</h2>
+        <h2 style="margin:0;font-size:18px;">Resume Tausiyah</h2>
         <div style="color:var(--muted);font-size:12px;">Portal Kajian &amp; Rekap Kehadiran</div>
       </div>
     </div>
-    <form id="loginForm" onsubmit="event.preventDefault(); doLogin();" style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+    <form id="loginForm" onsubmit="event.preventDefault(); doLogin();" style="display:flex;flex-direction:column;gap:9px;margin-top:12px;">
       <input id="uInput" placeholder="Username" autocomplete="username" required>
       <input id="pInput" type="password" placeholder="Password" autocomplete="current-password" required>
       <button id="btnLogin" type="submit" class="btn btn-pri">Masuk ke Aplikasi</button>
-      <div id="loginErr" style="color:var(--red);font-size:13px;min-height:18px;"></div>
+      <div id="loginErr" style="color:var(--red);font-size:12.5px;min-height:16px;"></div>
     </form>
   </div>
 
@@ -240,8 +355,8 @@
       <div style="display:flex;flex-direction:column;flex:1;min-height:0;">
         <div class="sb-brand">
           <div class="sb-logo">📖</div>
-          <div>
-            <div style="font-weight:800;font-size:15px;line-height:1.2;">Resume Tausiyah</div>
+          <div style="min-width:0;">
+            <div style="font-weight:800;font-size:14.5px;line-height:1.2;">Resume Tausiyah</div>
             <div id="sbRoleSub" style="font-size:11px;opacity:.75;">Portal Civitas</div>
           </div>
         </div>
@@ -259,7 +374,7 @@
         <!-- ADMIN NAV -->
         <nav id="adminSidebarNav" class="sb-nav hidden">
           <button class="sb-item active" data-atab="RESUME" onclick="setAdminTab('RESUME')">📅 Kalender &amp; Verifikasi</button>
-          <button class="sb-item" data-atab="ATTENDANCE" onclick="setAdminTab('ATTENDANCE')">📋 Input Rekap Kehadiran</button>
+          <button class="sb-item" data-atab="ATTENDANCE" onclick="setAdminTab('ATTENDANCE')">📋 Input Presensi &amp; Rekap</button>
           <button class="sb-item" data-atab="NOTES" onclick="setAdminTab('NOTES')">🗒️ Catatan Resume Harian</button>
           <button class="sb-item" data-atab="CIVITAS" onclick="setAdminTab('CIVITAS')">👥 Kelola Data Civitas</button>
           <div class="sb-sep"></div>
@@ -271,7 +386,7 @@
       <div class="sb-foot">
         <div id="sbAvatar" class="sb-avatar">A</div>
         <div style="min-width:0;">
-          <div id="sbUserName" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">User</div>
+          <div id="sbUserName" style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">User</div>
           <div id="sbUserHandle" style="font-size:11px;opacity:.75;">@user</div>
         </div>
       </div>
@@ -280,17 +395,17 @@
     <!-- RIGHT WORKSPACE -->
     <div class="main-col">
       <header class="topbar">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="topbar-left">
           <button class="menu-toggle" onclick="toggleSidebar(true)">☰</button>
-          <strong id="roleTitle" style="font-size:16px;">Resume Tausiyah</strong>
-          <span id="syncPill" class="sync-pill hidden">Memuat data...</span>
+          <strong id="roleTitle" style="font-size:15px;">Resume Tausiyah</strong>
+          <span id="syncPill" class="sync-pill hidden">Memuat...</span>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div class="topbar-controls">
           <select id="mSel" style="width:auto;" onchange="onPeriodChange()"></select>
-          <input id="yInput" type="number" style="width:82px;" onchange="onPeriodChange()">
-          <button id="btnTopAddNote" class="btn btn-pri btn-sm hidden" onclick="openNoteEditorForSelectedDate()">+ Catatan Harian</button>
+          <input id="yInput" type="number" style="width:74px;" onchange="onPeriodChange()">
+          <button id="btnTopAddNote" class="btn btn-pri btn-sm hidden" onclick="openNoteEditorForSelectedDate()">+ Catatan</button>
           <button class="btn btn-ghost btn-sm" onclick="refreshData()">↻ Refresh</button>
-          <button class="btn btn-ghost btn-sm" onclick="openPassModal()">🔒 Ubah Password</button>
+          <button class="btn btn-ghost btn-sm" onclick="openPassModal()">🔒 Pass</button>
           <button class="btn btn-ghost btn-sm" onclick="logout()">Keluar</button>
         </div>
       </header>
@@ -301,15 +416,14 @@
 
           <!-- USER: HOME -->
           <div id="userHomePage">
-            <!-- 2-CARD TOP SUMMARY -->
             <div class="kpi-grid-2">
               <div class="card kpi" style="background:#f0fdf4;border-color:#bbf7d0;">
-                <span style="font-size:12px;color:#166534;font-weight:700;">📖 Resume Diisi</span>
+                <span style="font-size:11.5px;color:#166534;font-weight:700;">📖 Resume Diisi</span>
                 <b id="kpiHomeDone" style="color:#166534;">0</b>
                 <small id="kpiHomePeriodDone"></small>
               </div>
               <div class="card kpi" style="background:#fff7ed;border-color:#fed7aa;">
-                <span style="font-size:12px;color:#9a3412;font-weight:700;">⏳ Belum Diisi</span>
+                <span style="font-size:11.5px;color:#9a3412;font-weight:700;">⏳ Belum Diisi</span>
                 <b id="kpiHomeMiss" style="color:#9a3412;">0</b>
                 <small>Jadwal bulan ini</small>
               </div>
@@ -318,77 +432,78 @@
             <div class="home-top-grid">
               <!-- CARD 1: REKAP RESUME -->
               <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-                  <h3 style="margin:0;">Rekap Resume</h3>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                  <h3 style="margin:0;font-size:14.5px;">Rekap Resume</h3>
                   <span id="homeResumePeriod" class="badge b-wait"></span>
                 </div>
-                <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">Daftar Kajian Belum Diinput (Klik untuk setor):</div>
-                <div id="homeMissingResumeList" class="scroll-list" style="max-height:240px;"></div>
+                <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px;">Daftar Kajian Belum Diinput (Klik untuk setor):</div>
+                <div id="homeMissingResumeList" class="scroll-list" style="max-height:210px;"></div>
               </div>
 
               <!-- CARD 2: REKAP CUTI TAHUNAN -->
               <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-                  <h3 style="margin:0;">Rekap Cuti Tahunan</h3>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                  <h3 style="margin:0;font-size:14.5px;">Rekap Cuti Tahunan</h3>
                   <span id="homeLeaveYearBadge" class="badge b-purple"></span>
                 </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-                  <div style="background:#f3e8ff;padding:10px 12px;border-radius:10px;color:#6b21a8;">
-                    <div style="font-size:12px;">Sudah Digunakan</div>
-                    <b id="homeLeaveUsed" style="font-size:20px;">0 hari</b>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px;">
+                  <div style="background:#f3e8ff;padding:8px 10px;border-radius:9px;color:#6b21a8;">
+                    <div style="font-size:11px;">Sudah Digunakan</div>
+                    <b id="homeLeaveUsed" style="font-size:18px;">0 hari</b>
                   </div>
-                  <div style="background:#f0fdfa;padding:10px 12px;border-radius:10px;color:#0f766e;">
-                    <div style="font-size:12px;">Sisa Cuti (Kuota 6)</div>
-                    <b id="homeLeaveRemain" style="font-size:20px;">6 hari</b>
+                  <div style="background:#f0fdfa;padding:8px 10px;border-radius:9px;color:#0f766e;">
+                    <div style="font-size:11px;">Sisa Cuti (Kuota 6)</div>
+                    <b id="homeLeaveRemain" style="font-size:18px;">6 hari</b>
                   </div>
                 </div>
                 <div id="homeLeaveWarn" class="warn-banner hidden"></div>
-                <div style="font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 6px;">Rincian Tanggal Cuti (Klik tanggal untuk lihat di kalender):</div>
-                <div id="homeLeaveList" class="scroll-list" style="max-height:175px;"></div>
+                <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin:6px 0 4px;">Rincian Tanggal Cuti:</div>
+                <div id="homeLeaveList" class="scroll-list" style="max-height:145px;"></div>
               </div>
             </div>
 
             <!-- CARD 3: REKAP KEHADIRAN & KALENDER KECIL -->
             <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                 <div>
-                  <h3 style="margin:0;">Rekap Kehadiran (Periode Cut Off Berjalan)</h3>
-                  <div id="homeCutoffText" style="font-size:12px;color:var(--muted);margin-top:2px;"></div>
+                  <h3 style="margin:0;font-size:14.5px;">Rekap Kehadiran (Periode Cut Off Aktif)</h3>
+                  <div id="homeCutoffText" style="font-size:11.5px;color:var(--muted);margin-top:2px;"></div>
                 </div>
-                <span class="badge b-wait">Klik tanggal untuk sorot kalender</span>
+                <span class="badge b-co">Klik tanggal untuk sorot kalender</span>
               </div>
 
               <div class="att-home-grid">
                 <div id="homeAttBreakdown"></div>
 
                 <div id="miniCalBox" class="mini-cal-wrap">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;">
                     <button class="btn btn-ghost btn-xs" onclick="shiftMiniCal(-1)">◀</button>
-                    <strong id="miniCalTitle" style="font-size:13px;"></strong>
+                    <strong id="miniCalTitle" style="font-size:12.5px;"></strong>
                     <button class="btn btn-ghost btn-xs" onclick="shiftMiniCal(1)">▶</button>
                   </div>
                   <div class="cal-head" id="miniCalHead"></div>
                   <div class="cal-grid" id="miniCalGrid"></div>
-                  <div class="legend" style="margin-top:8px;margin-bottom:6px;">
-                    <span class="chip c-ok">TW: Tepat Waktu</span>
-                    <span class="chip c-warn">TL: Terlambat</span>
-                    <span class="chip c-purple">CT/CK: Cuti</span>
-                    <span class="chip c-ah">I1/I3: Izin</span>
-                    <span class="chip c-rev">SK/TK: Sakit/Alfa</span>
-                    <span class="chip c-off">TP: Tugas</span>
+                  <div class="legend" style="margin-top:7px;margin-bottom:4px;">
+                    <span class="chip c-co-u">■ Cut Off Aktif (CO)</span>
+                    <span class="chip c-ok">TW</span>
+                    <span class="chip c-warn">TL</span>
+                    <span class="chip c-purple">CT/CK</span>
+                    <span class="chip c-ah">I1/I3</span>
+                    <span class="chip c-rev">SK/TK</span>
+                    <span class="chip c-off">TP</span>
                   </div>
-                  <div id="miniCalDetail" class="note-box hidden" style="margin-top:8px;"></div>
+                  <div id="miniCalDetail" class="note-box hidden" style="margin-top:6px;"></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- USER: INPUT RESUME (3-COLUMN LIKE IMAGE 3) -->
+          <!-- USER: INPUT RESUME -->
           <div id="userResumePage" class="hidden">
             <div class="user-3grid">
-              <div>
-                <div class="card" style="margin-bottom:14px;">
-                  <h3 style="margin:0 0 8px;">Kalender Kajian</h3>
+              <div style="display:flex;flex-direction:column;gap:12px;min-width:0;">
+                <div class="card">
+                  <h3 style="margin:0 0 6px;font-size:14.5px;">Kalender Kajian</h3>
                   <div id="uMabitBanner" class="banner-mabit hidden"></div>
                   <div class="legend">
                     <span class="chip c-none">○ Belum</span>
@@ -401,25 +516,24 @@
                   <div class="cal-grid" id="uCalGrid"></div>
                 </div>
 
-                <!-- CATATAN ADMIN DENGAN TOMBOL PERBESAR -->
                 <div class="card">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-                    <h3 style="margin:0;font-size:15px;">Catatan Resume dari Admin</h3>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                    <h3 style="margin:0;font-size:14px;">Catatan Resume Admin</h3>
                     <button id="btnUserZoomNote" class="btn btn-soft btn-xs hidden" onclick="openFullNoteModal('USER')">⤢ Perbesar</button>
                   </div>
-                  <div id="userAdminNotesBox" style="font-size:13px;color:var(--muted);">Pilih tanggal di kalender untuk melihat catatan panduan resume dari admin.</div>
+                  <div id="userAdminNotesBox" style="font-size:12.5px;color:var(--muted);">Pilih tanggal di kalender untuk melihat catatan panduan resume.</div>
                 </div>
               </div>
 
               <div id="userFormCard" class="card">
-                <h3 style="margin:0 0 10px;">Input Resume</h3>
-                <div style="display:flex;flex-direction:column;gap:10px;">
+                <h3 style="margin:0 0 8px;font-size:14.5px;">Input Resume</h3>
+                <div style="display:flex;flex-direction:column;gap:9px;">
                   <div>
-                    <label style="font-size:12px;color:var(--muted);">Tanggal Kajian</label>
+                    <label style="font-size:11.5px;color:var(--muted);">Tanggal Kajian</label>
                     <input id="fDate" type="date" onchange="onUserFormDateOrKatChange()">
                   </div>
                   <div>
-                    <label style="font-size:12px;color:var(--muted);">Kategori Kajian</label>
+                    <label style="font-size:11.5px;color:var(--muted);">Kategori Kajian</label>
                     <select id="fKat" onchange="onUserFormDateOrKatChange()">
                       <option value="Al-Hikam">Al-Hikam (AH) — Kamis</option>
                       <option value="Ma'rifatullah">Ma'rifatullah (MR) — Kamis</option>
@@ -433,37 +547,37 @@
                   </div>
 
                   <div>
-                    <label style="font-size:12px;color:var(--muted);">Status Kehadiran</label>
+                    <label style="font-size:11.5px;color:var(--muted);">Status Kehadiran</label>
                     <div class="quick-pills">
                       <div id="btnModeOnline" class="pill active" onclick="setSubmitMode('ONLINE')">Upload Foto (Online)</div>
-                      <div id="btnModeOffline" class="pill" onclick="setSubmitMode('OFFLINE')">Hadir Offline (Tanpa Foto)</div>
+                      <div id="btnModeOffline" class="pill" onclick="setSubmitMode('OFFLINE')">Hadir Offline</div>
                     </div>
                   </div>
 
                   <div id="photoInputGroup">
-                    <label style="font-size:12px;color:var(--muted);">Foto Catatan (JPG, PNG, WEBP)</label>
+                    <label style="font-size:11.5px;color:var(--muted);">Foto Catatan (JPG, PNG, WEBP)</label>
                     <input id="fPhoto" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onchange="onPhotoSelected()">
                     <div id="fPhotoPreviewWrap" class="hidden">
                       <img id="fPhotoPreview" class="thumb-local" alt="Preview pilihan">
-                      <div id="fPhotoInfo" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
+                      <div id="fPhotoInfo" style="font-size:11px;color:var(--muted);margin-top:3px;"></div>
                     </div>
                   </div>
 
                   <div id="offlineInputGroup" class="hidden">
-                    <div class="offline-box" style="padding:10px;margin-bottom:8px;">
-                      Anda hadir langsung (offline), sehingga <b>tidak perlu mengunggah foto resume</b>.
+                    <div class="offline-box" style="margin-bottom:6px;">
+                      Anda hadir langsung (offline), <b>tidak perlu mengunggah foto resume</b>.
                     </div>
-                    <label style="font-size:12px;color:var(--muted);">Keterangan Singkat (Opsional)</label>
+                    <label style="font-size:11.5px;color:var(--muted);">Keterangan Singkat (Opsional)</label>
                     <input id="fOfflineNote" placeholder="Contoh: Hadir langsung di lokasi kajian">
                   </div>
 
                   <button id="btnSubmitResume" class="btn btn-pri" onclick="submitResume()">Kirim Foto Resume</button>
-                  <div id="fMsg" style="font-size:13px;"></div>
+                  <div id="fMsg" style="font-size:12.5px;"></div>
                 </div>
               </div>
 
               <div class="card">
-                <h3 style="margin:0 0 10px;">Riwayat Bulan Ini</h3>
+                <h3 style="margin:0 0 8px;font-size:14.5px;">Riwayat Bulan Ini</h3>
                 <div id="myHistory" class="scroll-list"></div>
               </div>
             </div>
@@ -473,23 +587,23 @@
         <!-- ==================== ADMIN PORTAL ==================== -->
         <div id="adminPortal" class="hidden">
 
-          <!-- ADMIN 1: KALENDER & VERIFIKASI (4-COLUMN LIKE IMAGE 3) -->
+          <!-- ADMIN 1: KALENDER & VERIFIKASI -->
           <div id="adminResumePage">
-            <div id="mabitBox" class="card hidden" style="margin-bottom:14px;">
-              <strong>Atur Jadwal Mabit Bulan Ini</strong>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;">
-                <input id="mabitDate" type="date" style="width:auto;">
-                <input id="mabitNote" placeholder="Catatan (misal: Mabit Awal Bulan)" style="flex:1;min-width:200px;">
+            <div id="mabitBox" class="card hidden" style="margin-bottom:12px;">
+              <strong style="font-size:13.5px;">Atur Jadwal Mabit Bulan Ini</strong>
+              <div class="inline-date-row" style="margin-top:7px;">
+                <input id="mabitDate" type="date">
+                <input id="mabitNote" placeholder="Catatan (misal: Mabit Awal Bulan)">
                 <button class="btn btn-pri btn-sm" onclick="saveMabit()">Simpan</button>
-                <button class="btn btn-danger btn-sm" onclick="clearMabit()">Hapus Jadwal</button>
+                <button class="btn btn-danger btn-sm" onclick="clearMabit()">Hapus</button>
               </div>
-              <div id="mabitMsg" style="font-size:12px;margin-top:6px;"></div>
+              <div id="mabitMsg" style="font-size:12px;margin-top:5px;"></div>
             </div>
 
             <div class="admin-4grid">
               <!-- COL 1: KALENDER -->
               <div class="card">
-                <h3 style="margin:0 0 8px;font-size:15px;">Kalender Kepatuhan</h3>
+                <h3 style="margin:0 0 6px;font-size:14.5px;">Kalender Kepatuhan</h3>
                 <div class="legend">
                   <span class="chip c-ah">AH</span>
                   <span class="chip c-mr">MR</span>
@@ -501,24 +615,24 @@
                 <div class="cal-grid" id="aCalGrid"></div>
               </div>
 
-              <!-- COL 2: CATATAN RESUME ADMIN (TEMPLATE HARIAN) + PERBESAR -->
+              <!-- COL 2: CATATAN RESUME ADMIN -->
               <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-                  <h3 style="margin:0;font-size:15px;">Catatan Resume Admin</h3>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                  <h3 style="margin:0;font-size:14.5px;">Catatan Resume Admin</h3>
                   <div style="display:flex;gap:4px;">
                     <button id="btnAdminZoomNote" class="btn btn-soft btn-xs hidden" onclick="openFullNoteModal('ADMIN')">⤢ Perbesar</button>
                     <button class="btn btn-ghost btn-xs" onclick="openNoteEditorForSelectedDate()">✏️ Edit</button>
                   </div>
                 </div>
-                <div id="adminDayNotesPreview" style="font-size:13px;color:var(--muted);">Pilih tanggal di kalender untuk melihat atau menambah catatan panduan kajian.</div>
+                <div id="adminDayNotesPreview" style="font-size:12.5px;color:var(--muted);">Pilih tanggal di kalender untuk melihat atau menambah catatan panduan kajian.</div>
               </div>
 
               <!-- COL 3: DETAIL SETORAN TANGGAL -->
               <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-                  <div>
-                    <h3 id="detailTitle" style="margin:0 0 2px;font-size:15px;">Pilih tanggal</h3>
-                    <div id="detailSubTitle" style="font-size:11.5px;color:var(--muted);margin-bottom:8px;"></div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                  <div style="min-width:0;">
+                    <h3 id="detailTitle" style="margin:0 0 2px;font-size:14.5px;">Pilih tanggal</h3>
+                    <div id="detailSubTitle" style="font-size:11px;color:var(--muted);margin-bottom:6px;"></div>
                   </div>
                   <button id="btnCopyWa" class="btn btn-ghost btn-xs hidden" onclick="copyMissingForWa()">Salin WA</button>
                 </div>
@@ -531,22 +645,22 @@
                   <button class="tab active" id="tabDone" onclick="setListTab('DONE')">Sudah (0)</button>
                   <button class="tab" id="tabMissing" onclick="setListTab('MISSING')">Belum (0)</button>
                 </div>
-                <input id="adminSearch" type="search" name="filter_peserta_resume" autocomplete="off" placeholder="Cari nama / username..." style="margin-bottom:8px;" oninput="renderAdminDetail()">
+                <input id="adminSearch" type="search" name="filter_peserta_resume" autocomplete="off" placeholder="Cari nama / username..." style="margin-bottom:7px;" oninput="renderAdminDetail()">
                 <div id="participantList" class="scroll-list"></div>
               </div>
 
               <!-- COL 4: PRATINJAU & VERIFIKASI -->
               <div class="card">
-                <h3 style="margin:0 0 8px;font-size:15px;">Pratinjau &amp; Verifikasi</h3>
-                <div id="previewEmpty" style="color:var(--muted);font-size:13px;">Klik salah satu nama di daftar <b>Sudah</b> untuk melihat foto catatan atau status offline.</div>
+                <h3 style="margin:0 0 6px;font-size:14.5px;">Pratinjau &amp; Verifikasi</h3>
+                <div id="previewEmpty" style="color:var(--muted);font-size:12.5px;">Klik salah satu nama di daftar <b>Sudah</b> untuk melihat foto catatan atau status offline.</div>
                 <div id="previewPanel" class="hidden">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-                    <div id="previewMeta" style="font-size:13px;"></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                    <div id="previewMeta" style="font-size:12.5px;min-width:0;"></div>
                     <span id="previewStatusBadge" class="badge"></span>
                   </div>
 
                   <div id="previewPhotoBox">
-                    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
+                    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
                       <button class="btn btn-ghost btn-xs" onclick="zoomImg(-0.2)">Zoom -</button>
                       <button class="btn btn-ghost btn-xs" onclick="zoomImg(0.2)">Zoom +</button>
                       <button class="btn btn-ghost btn-xs" onclick="rotateImg()">Putar 90°</button>
@@ -563,78 +677,132 @@
                     <span id="previewOfflineNote"></span>
                   </div>
 
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;">
                     <button id="btnApprove" class="btn btn-ok btn-sm" onclick="verify('Disetujui')">Setujui</button>
                     <button id="btnRevise" class="btn btn-rev btn-sm" onclick="verify('Revisi')">Minta Revisi</button>
                   </div>
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
                     <a id="downloadLink" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Unduh Foto</a>
-                    <button id="btnDeleteSub" class="btn btn-danger btn-sm" onclick="adminDeleteSubmission()">🗑️ Hapus Laporan</button>
+                    <button id="btnDeleteSub" class="btn btn-danger btn-sm" onclick="adminDeleteSubmission()">🗑️ Hapus</button>
                   </div>
-                  <textarea id="adminNote" rows="2" placeholder="Catatan feedback untuk peserta..." style="margin-top:8px;"></textarea>
-                  <div id="verifyMsg" style="font-size:12px;margin-top:6px;"></div>
+                  <textarea id="adminNote" rows="2" placeholder="Catatan feedback untuk peserta..." style="margin-top:7px;"></textarea>
+                  <div id="verifyMsg" style="font-size:12px;margin-top:5px;"></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ADMIN 2: INPUT REKAP KEHADIRAN -->
+          <!-- ADMIN 2: INPUT PRESENSI & REKAP KEHADIRAN -->
           <div id="adminAttendancePage" class="hidden">
             <div class="settings-2grid">
               <!-- CUT OFF -->
               <div class="card">
-                <strong style="font-size:14px;">Pengaturan Periode Cut Off Kehadiran</strong>
-                <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Rentang ini menjadi acuan hitung keterlambatan &amp; izin di Home peserta.</div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                  <input id="cutoffStartInput" type="date" style="width:auto;flex:1;min-width:130px;">
-                  <span>s/d</span>
-                  <input id="cutoffEndInput" type="date" style="width:auto;flex:1;min-width:130px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                  <strong style="font-size:13.5px;">Periode Cut Off Kehadiran</strong>
+                  <span id="cutoffActiveBadge" class="badge b-co">Cut Off Aktif</span>
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Tanggal dalam rentang cut off diberi tanda biru (<b>CO</b>) di kalender &amp; rekap.</div>
+                <div class="inline-date-row">
+                  <input id="cutoffStartInput" type="date">
+                  <span class="inline-sep">s/d</span>
+                  <input id="cutoffEndInput" type="date">
                   <button class="btn btn-pri btn-sm" onclick="saveCutoff()">Simpan Cut Off</button>
                 </div>
-                <div id="cutoffMsg" style="font-size:12px;margin-top:6px;"></div>
+                <div id="cutoffMsg" style="font-size:11.5px;margin-top:4px;"></div>
               </div>
 
               <!-- LIBUR -->
               <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-                  <strong style="font-size:14px;">Pengaturan Hari Libur (Otomatis Kosong)</strong>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
+                  <strong style="font-size:13.5px;">Hari Libur (Otomatis Kosong)</strong>
                   <label class="switch-label" style="color:var(--red);">
                     <input id="holidayActiveInput" type="checkbox">
                     <span>Aktifkan Libur</span>
                   </label>
                 </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                  <input id="holidayStartInput" type="date" style="width:auto;flex:1;min-width:125px;">
-                  <span>s/d</span>
-                  <input id="holidayEndInput" type="date" style="width:auto;flex:1;min-width:125px;">
-                  <input id="holidayNoteInput" placeholder="Ket. Libur (opsional)" style="flex:1;min-width:130px;">
+                <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Sabtu, Minggu &amp; libur aktif otomatis diset ke <b>Kosong</b>.</div>
+                <div class="inline-date-row">
+                  <input id="holidayStartInput" type="date">
+                  <span class="inline-sep">s/d</span>
+                  <input id="holidayEndInput" type="date">
+                  <input id="holidayNoteInput" placeholder="Ket. Libur (opsional)">
                   <button class="btn btn-pri btn-sm" onclick="saveHoliday()">Simpan Libur</button>
                 </div>
-                <div id="holidayMsg" style="font-size:12px;margin-top:6px;"></div>
+                <div id="holidayMsg" style="font-size:11.5px;margin-top:4px;"></div>
               </div>
             </div>
 
-            <div class="two-col">
-              <div class="card">
-                <h3 style="margin:0 0 6px;">Kalender Kehadiran</h3>
-                <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">Senin–Jumat otomatis <b>Tepat Waktu</b>. Sabtu, Minggu &amp; Libur Aktif otomatis <b>Kosong</b>.</p>
-                <div class="cal-head" id="attCalHead"></div>
-                <div class="cal-grid" id="attCalGrid"></div>
+            <div class="att-two-col">
+              <!-- LEFT: KALENDER + REKAP HARIAN -->
+              <div class="att-left-stack">
+                <div class="card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+                    <h3 style="margin:0;font-size:14.5px;">Kalender Kehadiran</h3>
+                    <span id="attCalCutoffHint" style="font-size:11px;color:#0369a1;font-weight:600;"></span>
+                  </div>
+                  <div class="legend">
+                    <span class="chip c-co">■ Cut Off (CO)</span>
+                    <span class="chip c-ok">Input</span>
+                    <span class="chip c-warn">Khusus</span>
+                    <span class="chip c-rev">No Foto</span>
+                    <span class="chip c-none">Akhir Pekan / Libur</span>
+                  </div>
+                  <div class="cal-head" id="attCalHead"></div>
+                  <div class="cal-grid" id="attCalGrid"></div>
+                </div>
+
+                <!-- REKAP PER HARI YANG SUDAH DIINPUT -->
+                <div class="card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px;">
+                    <h3 style="margin:0;font-size:14px;">Rekap Harian &amp; Cek Bukti Foto</h3>
+                    <button id="btnCopyAttWa" class="btn btn-ghost btn-xs" onclick="copyDailyAttRecap()">Salin Rekap</button>
+                  </div>
+
+                  <div class="tabs" style="margin-bottom:7px;">
+                    <button class="tab active" id="recapModeDay" onclick="setRecapMode('DAY')">Hari Terpilih</button>
+                    <button class="tab" id="recapModeAll" onclick="setRecapMode('ALL')">Semua Hari Terinput (0)</button>
+                  </div>
+
+                  <!-- VIEW 1: HARI TERPILIH -->
+                  <div id="recapDayView">
+                    <div id="recapDayKpis" class="recap-kpi-4"></div>
+                    <div id="recapStatusChips" class="legend" style="margin-bottom:7px;"></div>
+                    <div class="tabs" style="margin-bottom:6px;">
+                      <button class="tab active" id="rfAll" onclick="setRecapFilter('ALL')">Semua (0)</button>
+                      <button class="tab" id="rfNoPhoto" onclick="setRecapFilter('NO_PHOTO')">Belum Ada Foto (0)</button>
+                      <button class="tab" id="rfMissing" onclick="setRecapFilter('MISSING')">Belum Input (0)</button>
+                      <button class="tab" id="rfSpecial" onclick="setRecapFilter('SPECIAL')">Khusus (0)</button>
+                    </div>
+                    <div id="recapDayList" class="recap-list-scroll"></div>
+                  </div>
+
+                  <!-- VIEW 2: DAFTAR SEMUA HARI YANG SUDAH DIINPUT -->
+                  <div id="recapAllDaysView" class="hidden">
+                    <div id="recapAllDaysList" class="recap-list-scroll" style="max-height:380px;"></div>
+                  </div>
+                </div>
               </div>
 
+              <!-- RIGHT: INPUT KEHADIRAN -->
               <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                  <div>
-                    <h3 id="attDateTitle" style="margin:0;">Input Kehadiran</h3>
-                    <div id="attDateSub" style="font-size:12px;color:var(--muted);"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                  <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <h3 id="attDateTitle" style="margin:0;font-size:14.5px;">Input Kehadiran</h3>
+                      <span id="attDateCutoffBadge" class="badge b-co hidden">Cut Off Aktif</span>
+                    </div>
+                    <div id="attDateSub" style="font-size:11.5px;color:var(--muted);"></div>
                   </div>
-                  <button id="btnBulkAtt" class="btn btn-pri btn-sm" onclick="saveAllAttendance()">Simpan Semua Kehadiran</button>
+                  <button id="btnBulkAtt" class="btn btn-pri btn-sm" onclick="saveAllAttendance()">Simpan Semua</button>
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);margin-bottom:7px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:6px 9px;">
+                  Foto bukti <b>tidak wajib</b> saat menyimpan. Baris tanpa lampiran foto akan otomatis diberi tanda <b style="color:#c2410c;">Belum ada foto</b> agar mudah dilengkapi nanti.
                 </div>
                 <div id="attOffDayBanner" class="banner-mabit hidden" style="background:#fef2f2;border-color:#fecaca;color:#991b1b;"></div>
-                <div id="attBulkMsg" style="font-size:12px;margin-bottom:8px;"></div>
-                <div id="attCivitasList" class="scroll-list" style="max-height:600px;"></div>
-                <div style="display:flex;justify-content:flex-end;margin-top:10px;">
-                  <button id="btnBulkAttBottom" class="btn btn-pri" onclick="saveAllAttendance()">Simpan Semua Kehadiran</button>
+                <div id="attBulkMsg" style="font-size:12px;margin-bottom:6px;font-weight:600;"></div>
+                <div id="attCivitasList" class="att-list-scroll"></div>
+                <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                  <button id="btnBulkAttBottom" class="btn btn-pri btn-sm" onclick="saveAllAttendance()">Simpan Semua Kehadiran</button>
                 </div>
               </div>
             </div>
@@ -644,14 +812,14 @@
           <div id="adminNotesPage" class="hidden">
             <div class="two-col">
               <div class="card">
-                <h3 style="margin:0 0 10px;">Tambah / Edit Catatan Resume Kajian</h3>
-                <div style="display:flex;flex-direction:column;gap:10px;">
+                <h3 style="margin:0 0 8px;font-size:14.5px;">Tambah / Edit Catatan Resume Kajian</h3>
+                <div style="display:flex;flex-direction:column;gap:8px;">
                   <div>
-                    <label style="font-size:12px;color:var(--muted);">Tanggal Kajian</label>
+                    <label style="font-size:11.5px;color:var(--muted);">Tanggal Kajian</label>
                     <input id="noteDateInput" type="date">
                   </div>
                   <div>
-                    <label style="font-size:12px;color:var(--muted);">Jenis Kajian</label>
+                    <label style="font-size:11.5px;color:var(--muted);">Jenis Kajian</label>
                     <select id="noteKatInput">
                       <option value="Al-Hikam">Al-Hikam (AH)</option>
                       <option value="Ma'rifatullah">Ma'rifatullah (MR)</option>
@@ -660,34 +828,34 @@
                     </select>
                   </div>
                   <div>
-                    <label style="font-size:12px;color:var(--muted);">Judul / Tema Kajian (Opsional)</label>
+                    <label style="font-size:11.5px;color:var(--muted);">Judul / Tema Kajian (Opsional)</label>
                     <input id="noteTitleInput" placeholder="Contoh: Bab Ikhlas &amp; Adab Menuntut Ilmu">
                   </div>
                   <div>
-                    <label style="font-size:12px;color:var(--muted);">Isi Catatan / Poin Resume (Untuk Membantu Peserta)</label>
-                    <textarea id="noteBodyInput" rows="8" placeholder="Tulis poin-poin inti tausiyah agar peserta mudah menyusun resume..."></textarea>
+                    <label style="font-size:11.5px;color:var(--muted);">Isi Catatan / Poin Resume</label>
+                    <textarea id="noteBodyInput" rows="7" placeholder="Tulis poin-poin inti tausiyah agar peserta mudah menyusun resume..."></textarea>
                   </div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button id="btnSaveNote" class="btn btn-pri" onclick="saveAdminNote()">Simpan Catatan</button>
-                    <button class="btn btn-ghost" onclick="resetNoteForm()">Reset Form</button>
+                    <button id="btnSaveNote" class="btn btn-pri btn-sm" onclick="saveAdminNote()">Simpan Catatan</button>
+                    <button class="btn btn-ghost btn-sm" onclick="resetNoteForm()">Reset</button>
                   </div>
-                  <div id="noteFormMsg" style="font-size:13px;"></div>
+                  <div id="noteFormMsg" style="font-size:12.5px;"></div>
                 </div>
               </div>
 
               <div class="card">
-                <h3 style="margin:0 0 10px;">Daftar Catatan Kajian Bulan Ini</h3>
-                <div id="adminNotesList" class="scroll-list"></div>
+                <h3 style="margin:0 0 8px;font-size:14.5px;">Daftar Catatan Kajian Bulan Ini</h3>
+                <div id="adminNotesList" class="scroll-list" style="max-height:500px;"></div>
               </div>
             </div>
           </div>
 
           <!-- ADMIN 4: KELOLA DATA CIVITAS -->
           <div id="adminCivitasPage" class="hidden">
-            <div class="card" style="margin-bottom:14px;">
-              <h3 style="margin:0 0 4px;">Tambah Data Civitas / Admin</h3>
-              <div id="usersCountInfo" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+            <div class="card" style="margin-bottom:12px;">
+              <h3 style="margin:0 0 3px;font-size:14.5px;">Tambah Data Civitas / Admin</h3>
+              <div id="usersCountInfo" style="font-size:11.5px;color:var(--muted);margin-bottom:8px;"></div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;">
                 <input id="nuUser" placeholder="Username (tanpa spasi)">
                 <input id="nuName" placeholder="Nama Lengkap">
                 <input id="nuPass" type="password" placeholder="Password (min 4 huruf)">
@@ -695,17 +863,17 @@
                   <option value="user">Civitas / Peserta</option>
                   <option value="admin">Admin</option>
                 </select>
-                <button class="btn btn-pri" onclick="addNewUser()">+ Tambah Civitas</button>
+                <button class="btn btn-pri btn-sm" onclick="addNewUser()">+ Tambah Civitas</button>
               </div>
-              <div id="nuMsg" style="font-size:12px;margin-top:6px;"></div>
+              <div id="nuMsg" style="font-size:12px;margin-top:5px;"></div>
             </div>
 
             <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                <h3 style="margin:0;">Daftar Seluruh Civitas</h3>
-                <input id="civitasSearch" type="search" name="filter_civitas_list" autocomplete="off" placeholder="Cari nama / username..." style="max-width:260px;" oninput="renderCivitasPage()">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <h3 style="margin:0;font-size:14.5px;">Daftar Seluruh Civitas</h3>
+                <input id="civitasSearch" type="search" name="filter_civitas_list" autocomplete="off" placeholder="Cari nama / username..." style="max-width:240px;" oninput="renderCivitasPage()">
               </div>
-              <div id="allUsersList" class="scroll-list" style="max-height:520px;"></div>
+              <div id="allUsersList" class="scroll-list" style="max-height:460px;"></div>
             </div>
           </div>
         </div>
@@ -713,38 +881,38 @@
     </div>
   </div>
 
-  <!-- MODAL FULL-PAGE CATATAN ADMIN (PERBESAR SATU HALAMAN) -->
+  <!-- MODAL FULL-PAGE CATATAN ADMIN -->
   <div id="noteFullModal" class="modal hidden" onclick="closeFullNoteModal()">
     <div class="modal-fullnote" onclick="event.stopPropagation()">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;flex-wrap:wrap;">
         <div>
           <span class="badge b-wait">Catatan Panduan Kajian</span>
-          <h2 id="fullNoteHeader" style="margin:6px 0 0;font-size:20px;"></h2>
+          <h2 id="fullNoteHeader" style="margin:5px 0 0;font-size:18px;"></h2>
         </div>
-        <button class="btn btn-ghost" onclick="closeFullNoteModal()">✕ Tutup</button>
+        <button class="btn btn-ghost btn-sm" onclick="closeFullNoteModal()">✕ Tutup</button>
       </div>
-      <div id="fullNoteContent" style="font-size:16px;line-height:1.75;color:var(--ink);"></div>
+      <div id="fullNoteContent" style="font-size:15px;line-height:1.7;color:var(--ink);"></div>
     </div>
   </div>
 
   <!-- LIGHTBOX FOTO -->
   <div id="lightboxModal" class="modal hidden" onclick="closeLightbox()">
     <img id="lightboxImg" src="" alt="Preview Penuh" onclick="event.stopPropagation()" onerror="fallbackDriveImg(this)">
-    <div id="lightboxCaption" style="color:#fff;font-size:13px;margin-top:10px;text-align:center;"></div>
-    <button class="btn btn-ghost" style="margin-top:10px;" onclick="closeLightbox()">Tutup</button>
+    <div id="lightboxCaption" style="color:#fff;font-size:12.5px;margin-top:8px;text-align:center;"></div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="closeLightbox()">Tutup</button>
   </div>
 
   <!-- MODAL UBAH PASSWORD -->
   <div id="passModal" class="modal hidden" onclick="closePassModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
-      <h3 style="margin:0 0 10px;">Ubah Password</h3>
+      <h3 style="margin:0 0 8px;font-size:15px;">Ubah Password</h3>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <input id="cpOld" type="password" placeholder="Password saat ini">
         <input id="cpNew" type="password" placeholder="Password baru (min 4 karakter)">
         <div id="cpMsg" style="font-size:12px;"></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
-          <button class="btn btn-ghost" onclick="closePassModal()">Batal</button>
-          <button class="btn btn-pri" onclick="submitOwnPassword()">Simpan</button>
+          <button class="btn btn-ghost btn-sm" onclick="closePassModal()">Batal</button>
+          <button class="btn btn-pri btn-sm" onclick="submitOwnPassword()">Simpan</button>
         </div>
       </div>
     </div>
@@ -793,6 +961,9 @@ let submitMode = 'ONLINE';
 let imgZoom = 1;
 let imgRot = 0;
 
+let recapMode = 'DAY'; // 'DAY' | 'ALL'
+let recapFilter = 'ALL'; // 'ALL' | 'NO_PHOTO' | 'MISSING' | 'SPECIAL'
+
 let miniCalYear = new Date().getFullYear();
 let miniCalMonth = new Date().getMonth() + 1;
 let miniCalSelected = null;
@@ -809,6 +980,35 @@ function escapeHtml(str) {
 function getTodayIso() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function attSupportsPhoto(status, detail) {
+  if (PHOTO_ATT_STATUSES.includes(status)) return true;
+  if ((status === 'Tepat Waktu' || status === 'Terlambat') && detail && detail.izin3_aktif) return true;
+  return false;
+}
+
+function getCutoffInfo(iso) {
+  const c = appData && appData.cutoff;
+  if (!c || !c.start || !c.end || !iso) return { inCutoff: false, isStart: false, isEnd: false };
+  const inCutoff = iso >= c.start && iso <= c.end;
+  return {
+    inCutoff,
+    isStart: inCutoff && iso === c.start,
+    isEnd: inCutoff && iso === c.end
+  };
+}
+
+function formatAttDetailShort(rec) {
+  if (!rec) return '';
+  const d = rec.detail || {};
+  const parts = [];
+  if (d.jam_terlambat) parts.push(`Telat: ${d.jam_terlambat}`);
+  if (d.izin3_aktif && rec.status !== 'Izin 3 Jam') parts.push('+Izin 3 Jam');
+  if (d.sesi) parts.push(d.sesi);
+  if (d.jam_dari && d.jam_sampai) parts.push(`${d.jam_dari}-${d.jam_sampai}`);
+  if (d.keterangan) parts.push(d.keterangan);
+  return parts.join(' • ');
 }
 
 function isOffDay(iso) {
@@ -979,7 +1179,6 @@ function enterApp(token, userObj, initialData) {
   document.getElementById('adminSidebarNav').classList.toggle('hidden', !isAdmin);
   document.getElementById('btnTopAddNote').classList.toggle('hidden', !isAdmin);
 
-  // Cegah browser autofill mengisi kolom pencarian dengan username login
   document.getElementById('adminSearch').value = '';
   document.getElementById('civitasSearch').value = '';
   setTimeout(() => {
@@ -1155,6 +1354,7 @@ function renderCurrentView() {
     renderAdminDetail();
     renderAdminNotesList();
     renderAttendanceCalendar();
+    renderAttendanceRecap();
     renderAttendanceDayPanel();
     renderCivitasPage();
   } else {
@@ -1190,7 +1390,6 @@ function renderUserHome() {
   document.getElementById('kpiHomePeriodDone').textContent = `${MONTHS[m - 1]} ${y}`;
   document.getElementById('homeLeaveYearBadge').textContent = `Tahun ${y}`;
 
-  // 1. Rekap Resume
   const scheduled = getMonthSchedules(y, m);
   const doneSubs = appData.mySubmissions || [];
   const missing = scheduled.filter(sch =>
@@ -1202,22 +1401,21 @@ function renderUserHome() {
 
   const missBox = document.getElementById('homeMissingResumeList');
   if (!missing.length) {
-    missBox.innerHTML = `<div style="color:var(--green);font-size:13px;padding:6px 0;">Alhamdulillah, semua jadwal kajian bulan ini sudah diinput.</div>`;
+    missBox.innerHTML = `<div style="color:var(--green);font-size:12.5px;padding:4px 0;">Alhamdulillah, semua jadwal kajian bulan ini sudah diinput.</div>`;
   } else {
     const today = getTodayIso();
     missBox.innerHTML = missing.map(item => {
       const isPast = item.tanggal <= today;
-      return `<div class="item" style="margin-bottom:6px;padding:8px 10px;" data-tgl="${escapeHtml(item.tanggal)}" data-kat="${escapeHtml(item.kategori)}" onclick="goToResumeFromHome(this.dataset.tgl, this.dataset.kat)">
-        <div>
+      return `<div class="item" data-tgl="${escapeHtml(item.tanggal)}" data-kat="${escapeHtml(item.kategori)}" onclick="goToResumeFromHome(this.dataset.tgl, this.dataset.kat)">
+        <div style="min-width:0;">
           <b>${escapeHtml(item.tanggal)}</b> • ${escapeHtml(item.kategori)}
-          <span class="badge ${isPast ? 'b-no' : 'b-wait'}" style="margin-left:4px;">${isPast ? 'Terlewat' : 'Jadwal'}</span>
+          <span class="badge ${isPast ? 'b-no' : 'b-wait'}" style="margin-left:3px;">${isPast ? 'Terlewat' : 'Jadwal'}</span>
         </div>
         <span class="btn btn-pri btn-xs">Setor →</span>
       </div>`;
     }).join('');
   }
 
-  // 2. Rekap Cuti Tahunan (Tahun berjalan, kuota 6)
   const quota = (appData.cutoff && appData.cutoff.annualLeaveQuota) ? appData.cutoff.annualLeaveQuota : 6;
   const yearPrefix = `${y}-`;
   const leaveList = (appData.attendance || []).filter(a => a.status === 'Cuti Tahunan' && a.tanggal.startsWith(yearPrefix));
@@ -1240,17 +1438,18 @@ function renderUserHome() {
 
   const leaveBox = document.getElementById('homeLeaveList');
   if (!leaveList.length) {
-    leaveBox.innerHTML = `<div style="color:var(--muted);font-size:13px;padding:6px 0;">Belum ada penggunaan cuti tahunan di tahun ${y}.</div>`;
+    leaveBox.innerHTML = `<div style="color:var(--muted);font-size:12.5px;padding:4px 0;">Belum ada penggunaan cuti tahunan di tahun ${y}.</div>`;
   } else {
     leaveBox.innerHTML = leaveList.map(a => `
-      <div class="item" style="cursor:default;margin-bottom:6px;padding:8px 10px;">
+      <div class="item" style="cursor:default;">
         <button class="date-link" onclick="jumpToMiniCal('${escapeHtml(a.tanggal)}')">📅 ${escapeHtml(a.tanggal)}</button>
-        ${a.foto_id ? `<button class="btn btn-ghost btn-xs" onclick="openAttLightbox('${escapeHtml(a.id)}')">Bukti Foto</button>` : '<span style="font-size:11px;color:var(--muted);">Tanpa foto</span>'}
+        ${a.foto_id
+          ? `<button class="btn btn-ghost btn-xs" onclick="openAttLightbox('${escapeHtml(a.id)}')">Bukti Foto</button>`
+          : '<span class="badge b-no-photo">⚠️ Belum ada foto</span>'}
       </div>
     `).join('');
   }
 
-  // 3. Rekap Kehadiran (Per Cut Off Berjalan, termasuk Izin 3 Jam gabungan!)
   const cStart = appData.cutoff ? appData.cutoff.start : `${y}-${String(m).padStart(2, '0')}-01`;
   const cEnd = appData.cutoff ? appData.cutoff.end : `${y}-${String(m).padStart(2, '0')}-31`;
   document.getElementById('homeCutoffText').textContent = `Cut Off Aktif: ${cStart} s/d ${cEnd}`;
@@ -1271,8 +1470,10 @@ function renderUserHome() {
     if (!arr.length) return '';
     return `<div class="date-chip-list">` + arr.map(a => {
       const extra = extraFn ? extraFn(a) : '';
-      const photoBtn = a.foto_id ? `<span class="badge b-wait" style="margin-left:3px;" onclick="event.stopPropagation();openAttLightbox('${escapeHtml(a.id)}')">Foto</span>` : '';
-      return `<button class="date-link" onclick="jumpToMiniCal('${escapeHtml(a.tanggal)}')">📅 ${escapeHtml(a.tanggal)}${extra ? ' • ' + escapeHtml(extra) : ''}${photoBtn}</button>`;
+      const photoEl = a.foto_id
+        ? `<span class="badge b-wait" onclick="event.stopPropagation();openAttLightbox('${escapeHtml(a.id)}')">Foto</span>`
+        : (attSupportsPhoto(a.status, a.detail) ? `<span class="badge b-no-photo">Belum ada foto</span>` : '');
+      return `<button class="date-link" onclick="jumpToMiniCal('${escapeHtml(a.tanggal)}')">📅 ${escapeHtml(a.tanggal)}${extra ? ' • ' + escapeHtml(extra) : ''} ${photoEl}</button>`;
     }).join('') + `</div>`;
   };
 
@@ -1286,7 +1487,7 @@ function renderUserHome() {
         <span><b>Terlambat</b> <small style="color:var(--muted);">(Maks 3x / cut off)</small></span>
         <span class="badge ${terlambat.length >= 3 ? 'b-no' : 'b-rev'}">${terlambat.length} / 3</span>
       </div>
-      ${terlambat.length >= 3 ? `<div class="warn-banner">⚠️ Peringatan: Keterlambatan sudah mencapai ${terlambat.length}x pada cut off ini!</div>` : ''}
+      ${terlambat.length >= 3 ? `<div class="warn-banner">⚠️ Keterlambatan sudah mencapai ${terlambat.length}x pada cut off ini!</div>` : ''}
       ${renderDateChips(terlambat, a => a.detail && a.detail.jam_terlambat ? a.detail.jam_terlambat : '')}
     </div>
 
@@ -1295,7 +1496,7 @@ function renderUserHome() {
         <span><b>Izin 1 Hari</b> <small style="color:var(--muted);">(Maks 1x / cut off)</small></span>
         <span class="badge ${izin1.length >= 1 ? 'b-no' : 'b-wait'}">${izin1.length} / 1</span>
       </div>
-      ${izin1.length >= 1 ? `<div class="warn-banner">⚠️ Peringatan: Kuota Izin 1 Hari sudah terpakai (${izin1.length}x) pada cut off ini!</div>` : ''}
+      ${izin1.length >= 1 ? `<div class="warn-banner">⚠️ Kuota Izin 1 Hari sudah terpakai (${izin1.length}x) pada cut off ini!</div>` : ''}
       ${renderDateChips(izin1)}
     </div>
 
@@ -1304,7 +1505,7 @@ function renderUserHome() {
         <span><b>Izin 3 Jam</b> <small style="color:var(--muted);">(Maks 3x / cut off)</small></span>
         <span class="badge ${izin3.length >= 3 ? 'b-no' : 'b-wait'}">${izin3.length} / 3</span>
       </div>
-      ${izin3.length >= 3 ? `<div class="warn-banner">⚠️ Peringatan: Izin 3 Jam sudah mencapai ${izin3.length}x pada cut off ini!</div>` : ''}
+      ${izin3.length >= 3 ? `<div class="warn-banner">⚠️ Izin 3 Jam sudah mencapai ${izin3.length}x pada cut off ini!</div>` : ''}
       ${renderDateChips(izin3, a => {
         const d = a.detail || {};
         const tag = a.status !== 'Izin 3 Jam' ? `(${a.status}) ` : '';
@@ -1325,7 +1526,7 @@ function renderUserHome() {
 
   if (cutiKhusus.length) {
     html += `<div class="stat-row">
-      <div class="stat-head"><span><b>Cuti Khusus</b> <small style="color:var(--muted);">(Tidak potong cuti tahunan)</small></span><span class="badge b-purple">${cutiKhusus.length} hari</span></div>
+      <div class="stat-head"><span><b>Cuti Khusus</b> <small style="color:var(--muted);">(Tidak potong cuti)</small></span><span class="badge b-purple">${cutiKhusus.length} hari</span></div>
       ${renderDateChips(cutiKhusus, a => a.detail && a.detail.keterangan ? a.detail.keterangan : '')}
     </div>`;
   }
@@ -1375,9 +1576,6 @@ function renderMiniCalendar() {
   const attMap = {};
   (appData.attendance || []).forEach(a => { attMap[a.tanggal] = a; });
 
-  const cStart = appData.cutoff ? appData.cutoff.start : '';
-  const cEnd = appData.cutoff ? appData.cutoff.end : '';
-
   let html = '';
   for (let i = 0; i < firstDow; i++) html += `<div></div>`;
   for (let d = 1; d <= totalDays; d++) {
@@ -1385,15 +1583,23 @@ function renderMiniCalendar() {
     const rec = attMap[iso];
     const meta = rec ? (ATT_CODE_META[rec.status] || { code: '?', cls: 'c-none' }) : null;
     const hasIzin3Join = rec && rec.detail && rec.detail.izin3_aktif && rec.status !== 'Izin 3 Jam';
+    const noPhoto = rec && attSupportsPhoto(rec.status, rec.detail) && !rec.foto_id;
     const selCls = miniCalSelected === iso ? 'selected' : '';
-    const cutCls = (iso >= cStart && iso <= cEnd) ? 'in-cutoff' : '';
+    const co = getCutoffInfo(iso);
+    const cutCls = co.inCutoff ? `in-cutoff${co.isStart ? ' cutoff-start' : ''}${co.isEnd ? ' cutoff-end' : ''}` : '';
+    const coTag = co.isStart ? `<span class="co-tag">CO</span>` : (co.isEnd ? `<span class="co-tag">CO</span>` : '');
     const offInfo = isOffDay(iso);
+    const titleText = [
+      iso,
+      co.inCutoff ? (co.isStart ? 'Mulai Cut Off' : (co.isEnd ? 'Akhir Cut Off' : 'Periode Cut Off')) : '',
+      rec ? `${rec.status}${noPhoto ? ' (Belum ada foto)' : ''}` : (offInfo.off ? offInfo.reason : '')
+    ].filter(Boolean).join(' • ');
 
-    html += `<div class="mini-day ${cutCls} ${selCls}" onclick="selectMiniCalDate('${iso}')">
-      <b>${d}</b>
+    html += `<div class="mini-day ${cutCls} ${selCls}" title="${escapeHtml(titleText)}" onclick="selectMiniCalDate('${iso}')">
+      <div class="mini-day-top"><b>${d}</b>${coTag}</div>
       ${meta
-        ? `<span class="mini-code ${meta.cls}">${meta.code}${hasIzin3Join ? '+I3' : ''}</span>`
-        : (offInfo.off ? `<span class="mini-code c-none">LBR</span>` : `<span style="height:14px;"></span>`)}
+        ? `<span class="mini-code ${meta.cls}">${meta.code}${hasIzin3Join ? '+I3' : ''}${noPhoto ? '!' : ''}</span>`
+        : (offInfo.off ? `<span class="mini-code c-none">LBR</span>` : `<span style="height:12px;"></span>`)}
     </div>`;
   }
   document.getElementById('miniCalGrid').innerHTML = html;
@@ -1410,9 +1616,13 @@ function renderMiniCalDetail() {
   if (!miniCalSelected) { box.classList.add('hidden'); return; }
   const rec = (appData.attendance || []).find(a => a.tanggal === miniCalSelected);
   const offInfo = isOffDay(miniCalSelected);
+  const co = getCutoffInfo(miniCalSelected);
+  const coBadge = co.inCutoff
+    ? `<span class="badge b-co">${co.isStart ? 'Mulai Cut Off' : (co.isEnd ? 'Akhir Cut Off' : 'Dalam Cut Off')}</span>`
+    : '';
   box.classList.remove('hidden');
   if (!rec) {
-    box.innerHTML = `<b>${escapeHtml(miniCalSelected)}</b> — ${offInfo.off ? escapeHtml(offInfo.reason) : 'Belum ada catatan kehadiran pada tanggal ini.'}`;
+    box.innerHTML = `<b>${escapeHtml(miniCalSelected)}</b> ${coBadge} — ${offInfo.off ? escapeHtml(offInfo.reason) : 'Belum ada catatan kehadiran pada tanggal ini.'}`;
     return;
   }
   const d = rec.detail || {};
@@ -1422,14 +1632,16 @@ function renderMiniCalDetail() {
   if (d.sesi) extras.push(`Sesi: ${d.sesi}`);
   if (d.jam_dari && d.jam_sampai) extras.push(`Waktu: ${d.jam_dari} - ${d.jam_sampai}`);
   if (d.keterangan) extras.push(`Keterangan: ${d.keterangan}`);
+  const noPhoto = attSupportsPhoto(rec.status, rec.detail) && !rec.foto_id;
 
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
       <div>
-        <b>${escapeHtml(rec.tanggal)}</b> • <b>${escapeHtml(rec.status)}</b>${d.izin3_aktif && rec.status !== 'Izin 3 Jam' ? ' + <b>Izin 3 Jam</b>' : ''}
-        ${extras.length ? `<div style="font-size:12px;margin-top:2px;">${escapeHtml(extras.join(' | '))}</div>` : ''}
+        <b>${escapeHtml(rec.tanggal)}</b> ${coBadge} • <b>${escapeHtml(rec.status)}</b>${d.izin3_aktif && rec.status !== 'Izin 3 Jam' ? ' + <b>Izin 3 Jam</b>' : ''}
+        ${extras.length ? `<div style="font-size:11.5px;margin-top:2px;">${escapeHtml(extras.join(' | '))}</div>` : ''}
+        ${noPhoto ? `<div style="margin-top:3px;"><span class="badge b-no-photo">⚠️ Belum ada lampiran foto bukti</span></div>` : ''}
       </div>
-      ${rec.foto_id ? `<button class="btn btn-pri btn-xs" onclick="openAttLightbox('${escapeHtml(rec.id)}')">Lihat Bukti Foto</button>` : ''}
+      ${rec.foto_id ? `<button class="btn btn-pri btn-xs" onclick="openAttLightbox('${escapeHtml(rec.id)}')">Lihat Foto</button>` : ''}
     </div>
   `;
 }
@@ -1506,7 +1718,7 @@ function renderCalendar(targetId, year, month, isAdmin) {
     const activeClass = selectedDate === iso ? 'active' : '';
     const todayClass = todayIso === iso ? 'today' : '';
     html += `<div class="day ${todayClass} ${activeClass}" onclick="onDayClick('${iso}', ${dow}, ${isAdmin})">
-      <div class="day-num"><span>${d}${hasNoteDot}</span>${topBadge}</div>${chips}
+      <div class="day-num"><span class="day-num-left">${d}${hasNoteDot}</span>${topBadge}</div>${chips}
     </div>`;
   }
   document.getElementById(targetId).innerHTML = html;
@@ -1556,12 +1768,12 @@ function renderUserAdminNotes() {
   }
   notes.sort((a, b) => (a.kategori === kat ? -1 : b.kategori === kat ? 1 : 0));
   box.innerHTML = notes.map(n => `
-    <div class="note-box" style="margin-bottom:8px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+    <div class="note-box" style="margin-bottom:7px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
         <span class="badge b-wait">${escapeHtml(n.kategori)}</span>
         <span style="font-size:11px;color:var(--muted);">${escapeHtml(n.tanggal)}</span>
       </div>
-      ${n.judul ? `<div style="font-weight:700;margin-bottom:4px;">${escapeHtml(n.judul)}</div>` : ''}
+      ${n.judul ? `<div style="font-weight:700;margin-bottom:3px;">${escapeHtml(n.judul)}</div>` : ''}
       <div style="white-space:pre-wrap;">${escapeHtml(n.catatan)}</div>
     </div>
   `).join('');
@@ -1575,12 +1787,12 @@ function openFullNoteModal(mode) {
 
   document.getElementById('fullNoteHeader').textContent = `Tanggal ${tgl}`;
   document.getElementById('fullNoteContent').innerHTML = notes.map(n => `
-    <div style="border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;background:#f8fafc;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+    <div style="border:1px solid var(--line);border-radius:11px;padding:14px;margin-bottom:12px;background:#f8fafc;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
         <span class="badge b-ok">${escapeHtml(n.kategori)}</span>
-        <span style="font-size:12px;color:var(--muted);">Diperbarui: ${escapeHtml(n.updated_at || '-')}</span>
+        <span style="font-size:11.5px;color:var(--muted);">Diperbarui: ${escapeHtml(n.updated_at || '-')}</span>
       </div>
-      ${n.judul ? `<h3 style="margin:0 0 10px;font-size:19px;">${escapeHtml(n.judul)}</h3>` : ''}
+      ${n.judul ? `<h3 style="margin:0 0 8px;font-size:17px;">${escapeHtml(n.judul)}</h3>` : ''}
       <div style="white-space:pre-wrap;">${escapeHtml(n.catatan)}</div>
     </div>
   `).join('');
@@ -1688,7 +1900,7 @@ function renderAdminDetail() {
       : filteredSubs;
 
     if (!viewSubs.length) {
-      box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Belum ada setoran pada filter ini.</p>`;
+      box.innerHTML = `<p style="color:var(--muted);font-size:12.5px;">Belum ada setoran pada filter ini.</p>`;
     } else {
       box.innerHTML = viewSubs.map(s => {
         const bClass = getStatusBadgeClass(s.status);
@@ -1696,7 +1908,7 @@ function renderAdminDetail() {
         return `<div class="item ${sel}" onclick="selectSubmissionById('${escapeHtml(s.id)}')">
           <div style="min-width:0;">
             <b>${escapeHtml(s.nama)}</b> <span style="color:var(--muted);font-size:11px;">@${escapeHtml(s.username)}</span><br>
-            <span style="font-size:11.5px;color:var(--muted);">${escapeHtml(s.kategori)} • ${escapeHtml(s.timestamp)}</span>
+            <span style="font-size:11px;color:var(--muted);">${escapeHtml(s.kategori)} • ${escapeHtml(s.timestamp)}</span>
           </div>
           <span class="badge ${bClass}">${escapeHtml(s.status)}</span>
         </div>`;
@@ -1704,22 +1916,22 @@ function renderAdminDetail() {
     }
   } else {
     if (!neededCats.length) {
-      box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Tidak ada jadwal kajian rutin pada tanggal ini.</p>`;
+      box.innerHTML = `<p style="color:var(--muted);font-size:12.5px;">Tidak ada jadwal kajian rutin pada tanggal ini.</p>`;
     } else {
       const viewMissing = query
         ? missing.filter(m => m.nama.toLowerCase().includes(query) || m.username.toLowerCase().includes(query))
         : missing;
 
       if (!missing.length) {
-        box.innerHTML = `<p style="color:var(--green);font-size:13px;">Semua civitas aktif sudah mengumpulkan.</p>`;
+        box.innerHTML = `<p style="color:var(--green);font-size:12.5px;">Semua civitas aktif sudah mengumpulkan.</p>`;
       } else if (!viewMissing.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Tidak ada civitas belum setor yang cocok dengan pencarian "${escapeHtml(query)}".</p>`;
+        box.innerHTML = `<p style="color:var(--muted);font-size:12.5px;">Tidak ada hasil untuk "${escapeHtml(query)}".</p>`;
       } else {
         box.innerHTML = viewMissing.map(m => `
           <div class="item" style="cursor:default;">
-            <div>
+            <div style="min-width:0;">
               <b>${escapeHtml(m.nama)}</b><br>
-              <span style="font-size:11.5px;color:var(--muted);">Belum: ${escapeHtml(m.cat)}</span>
+              <span style="font-size:11px;color:var(--muted);">Belum: ${escapeHtml(m.cat)}</span>
             </div>
             <button class="btn btn-ghost btn-xs" data-user="${escapeHtml(m.username)}" data-cat="${escapeHtml(m.cat)}" onclick="adminMarkOffline(this.dataset.user, this.dataset.cat, this)">Offline</button>
           </div>
@@ -1735,13 +1947,13 @@ function renderAdminDetail() {
     notePreview.innerHTML = `<span style="color:var(--muted);">Belum ada catatan admin untuk tanggal ${escapeHtml(selectedDate)}.</span>`;
   } else {
     notePreview.innerHTML = dayNotes.map(n => `
-      <div class="note-box" style="margin-bottom:8px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+      <div class="note-box" style="margin-bottom:7px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
           <span class="badge b-wait">${escapeHtml(n.kategori)}</span>
           <button class="btn btn-danger btn-xs" onclick="deleteAdminNoteById('${escapeHtml(n.id)}')">Hapus</button>
         </div>
-        ${n.judul ? `<div style="font-weight:700;margin-bottom:4px;">${escapeHtml(n.judul)}</div>` : ''}
-        <div style="white-space:pre-wrap;font-size:12.5px;">${escapeHtml(n.catatan)}</div>
+        ${n.judul ? `<div style="font-weight:700;margin-bottom:3px;">${escapeHtml(n.judul)}</div>` : ''}
+        <div style="white-space:pre-wrap;font-size:12px;">${escapeHtml(n.catatan)}</div>
       </div>
     `).join('');
   }
@@ -1838,7 +2050,7 @@ function selectSubmissionById(id) {
 }
 
 function updatePreviewMeta(s) {
-  document.getElementById('previewMeta').innerHTML = `<b>${escapeHtml(s.nama)}</b> (@${escapeHtml(s.username)})<br><span style="color:var(--muted);font-size:12px;">${escapeHtml(s.kategori)} • ${escapeHtml(s.tanggal_kajian)}</span>`;
+  document.getElementById('previewMeta').innerHTML = `<b>${escapeHtml(s.nama)}</b> (@${escapeHtml(s.username)})<br><span style="color:var(--muted);font-size:11.5px;">${escapeHtml(s.kategori)} • ${escapeHtml(s.tanggal_kajian)}</span>`;
   const badge = document.getElementById('previewStatusBadge');
   badge.className = 'badge ' + getStatusBadgeClass(s.status);
   badge.textContent = s.status;
@@ -2077,7 +2289,7 @@ function prepareReuploadById(id) {
 function renderUserHistory(list) {
   const box = document.getElementById('myHistory');
   if (!list.length) {
-    box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Belum ada catatan bulan ini.</p>`;
+    box.innerHTML = `<p style="color:var(--muted);font-size:12.5px;">Belum ada catatan bulan ini.</p>`;
     return;
   }
   box.innerHTML = list.map(s => {
@@ -2090,15 +2302,15 @@ function renderUserHistory(list) {
       ? `<button class="btn btn-rev btn-xs" onclick="prepareReuploadById('${safeId}')">Kirim Ulang</button>`
       : '';
     return `<div class="item" style="cursor:default;flex-direction:column;align-items:stretch;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <div>
-          <b>${escapeHtml(s.kategori)}</b> <span style="color:var(--muted);font-size:12px;">(${escapeHtml(s.tanggal_kajian)})</span>
-          ${s.catatan_admin ? `<div style="font-size:12px;color:#b45309;margin-top:2px;">Catatan: ${escapeHtml(s.catatan_admin)}</div>` : ''}
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+        <div style="min-width:0;">
+          <b>${escapeHtml(s.kategori)}</b> <span style="color:var(--muted);font-size:11.5px;">(${escapeHtml(s.tanggal_kajian)})</span>
+          ${s.catatan_admin ? `<div style="font-size:11.5px;color:#b45309;margin-top:2px;">Catatan: ${escapeHtml(s.catatan_admin)}</div>` : ''}
         </div>
         <span class="badge ${bClass}">${escapeHtml(s.status)}</span>
       </div>
-      <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
-        <div style="display:flex;gap:6px;">${viewBtn}${reuploadBtn}</div>
+      <div style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+        <div style="display:flex;gap:5px;">${viewBtn}${reuploadBtn}</div>
         <button class="btn btn-danger btn-xs" onclick="deleteMySubmission('${safeId}')">Hapus</button>
       </div>
     </div>`;
@@ -2223,28 +2435,28 @@ function renderAdminNotesList() {
   const box = document.getElementById('adminNotesList');
   const notes = appData.resumeNotes || [];
   if (!notes.length) {
-    box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Belum ada catatan kajian pada bulan ini.</p>`;
+    box.innerHTML = `<p style="color:var(--muted);font-size:12.5px;">Belum ada catatan kajian pada bulan ini.</p>`;
     return;
   }
   box.innerHTML = notes.map(n => `
     <div class="item" style="cursor:default;flex-direction:column;align-items:stretch;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+        <div style="min-width:0;">
           <span class="badge b-wait">${escapeHtml(n.kategori)}</span>
           <b style="margin-left:4px;">${escapeHtml(n.tanggal)}</b>
-          ${n.judul ? `<div style="font-weight:700;margin-top:4px;">${escapeHtml(n.judul)}</div>` : ''}
+          ${n.judul ? `<div style="font-weight:700;margin-top:3px;">${escapeHtml(n.judul)}</div>` : ''}
         </div>
-        <div style="display:flex;gap:6px;">
+        <div style="display:flex;gap:5px;">
           <button class="btn btn-ghost btn-xs" onclick="editAdminNoteById('${escapeHtml(n.id)}')">Edit</button>
           <button class="btn btn-danger btn-xs" onclick="deleteAdminNoteById('${escapeHtml(n.id)}')">Hapus</button>
         </div>
       </div>
-      <div style="font-size:13px;color:var(--ink);white-space:pre-wrap;margin-top:6px;">${escapeHtml(n.catatan)}</div>
+      <div style="font-size:12.5px;color:var(--ink);white-space:pre-wrap;margin-top:5px;">${escapeHtml(n.catatan)}</div>
     </div>
   `).join('');
 }
 
-/* ==================== ADMIN INPUT REKAP KEHADIRAN ==================== */
+/* ==================== ADMIN INPUT PRESENSI & REKAP KEHADIRAN ==================== */
 async function saveCutoff() {
   const start = document.getElementById('cutoffStartInput').value;
   const end = document.getElementById('cutoffEndInput').value;
@@ -2254,7 +2466,7 @@ async function saveCutoff() {
   try {
     const res = await callApi('saveCutoffSettings', { token: authToken, start, end });
     msg.style.color = res.ok ? 'var(--green)' : 'var(--red)';
-    msg.textContent = res.ok ? `Periode Cut Off diperbarui (${start} s/d ${end}).` : res.message;
+    msg.textContent = res.ok ? `Periode Cut Off aktif: ${start} s/d ${end}.` : res.message;
     if (res.ok) await refreshData();
   } catch (err) {
     msg.style.color = 'var(--red)';
@@ -2290,6 +2502,11 @@ function renderAttendanceCalendar() {
   const totalDays = new Date(y, m, 0).getDate();
   const todayIso = getTodayIso();
 
+  const cStart = (appData.cutoff && appData.cutoff.start) || '';
+  const cEnd = (appData.cutoff && appData.cutoff.end) || '';
+  document.getElementById('cutoffActiveBadge').textContent = (cStart && cEnd) ? `Aktif: ${cStart} s/d ${cEnd}` : 'Cut Off';
+  document.getElementById('attCalCutoffHint').textContent = (cStart && cEnd) ? `CO: ${cStart} s/d ${cEnd}` : '';
+
   let html = '';
   for (let i = 0; i < firstDow; i++) html += `<div></div>`;
   for (let d = 1; d <= totalDays; d++) {
@@ -2298,22 +2515,40 @@ function renderAttendanceCalendar() {
     const isWknd = dow === 0 || dow === 6;
     const h = appData.holiday;
     const isHol = Boolean(h && h.active && h.start && h.end && iso >= h.start && iso <= h.end);
+    const co = getCutoffInfo(iso);
 
     const dayAtt = (appData.attendance || []).filter(a => a.tanggal === iso);
     const nonTw = dayAtt.filter(a => a.status !== 'Tepat Waktu' || (a.detail && a.detail.izin3_aktif)).length;
+    const noPhotoCount = dayAtt.filter(a => attSupportsPhoto(a.status, a.detail) && !a.foto_id).length;
+
     const activeCls = attSelectedDate === iso ? 'active' : '';
     const todayCls = todayIso === iso ? 'today' : '';
     const bgCls = isHol ? 'holiday' : (isWknd ? 'weekend' : '');
+    const cutCls = co.inCutoff ? `in-cutoff${co.isStart ? ' cutoff-start' : ''}${co.isEnd ? ' cutoff-end' : ''}` : '';
+
+    const coTag = co.isStart
+      ? `<span class="co-tag" title="Mulai Cut Off">CO▸</span>`
+      : (co.isEnd ? `<span class="co-tag" title="Akhir Cut Off">◂CO</span>` : '');
 
     let chips = '';
     if (isHol) chips += `<span class="chip c-rev">Libur</span>`;
-    else if (isWknd && dayAtt.length === 0) chips += `<span class="chip c-none">Akhir Pekan</span>`;
+    else if (isWknd && dayAtt.length === 0) chips += `<span class="chip c-none">Libur</span>`;
     if (dayAtt.length > 0) {
-      chips += `<span class="chip c-ok">Input: ${dayAtt.length}</span>`;
-      if (nonTw > 0) chips += `<span class="chip c-warn">Khusus: ${nonTw}</span>`;
+      chips += `<span class="chip c-ok">In:${dayAtt.length}</span>`;
+      if (nonTw > 0) chips += `<span class="chip c-warn">Kh:${nonTw}</span>`;
+      if (noPhotoCount > 0) chips += `<span class="chip c-rev">NF:${noPhotoCount}</span>`;
     }
-    html += `<div class="day ${bgCls} ${todayCls} ${activeCls}" onclick="onAttDayClick('${iso}')">
-      <div class="day-num"><span>${d}</span></div>${chips}
+
+    const titleText = [
+      iso,
+      co.inCutoff ? (co.isStart ? 'Mulai Cut Off' : (co.isEnd ? 'Akhir Cut Off' : 'Periode Cut Off Aktif')) : '',
+      isHol ? (h.note || 'Hari Libur') : (isWknd ? 'Akhir Pekan' : ''),
+      dayAtt.length ? `Diinput: ${dayAtt.length}` : 'Belum ada input',
+      noPhotoCount ? `Belum ada foto: ${noPhotoCount}` : ''
+    ].filter(Boolean).join(' • ');
+
+    html += `<div class="day ${bgCls} ${cutCls} ${todayCls} ${activeCls}" title="${escapeHtml(titleText)}" onclick="onAttDayClick('${iso}')">
+      <div class="day-num"><span class="day-num-left">${d}</span>${coTag}</div>${chips}
     </div>`;
   }
   document.getElementById('attCalGrid').innerHTML = html;
@@ -2322,25 +2557,281 @@ function renderAttendanceCalendar() {
 function onAttDayClick(iso) {
   attSelectedDate = iso;
   document.getElementById('attBulkMsg').textContent = '';
+  const parts = iso.split('-');
+  const curY = Number(document.getElementById('yInput').value);
+  const curM = Number(document.getElementById('mSel').value);
+  if (Number(parts[0]) !== curY || Number(parts[1]) !== curM) {
+    document.getElementById('yInput').value = Number(parts[0]);
+    document.getElementById('mSel').value = Number(parts[1]);
+    refreshData();
+    return;
+  }
   renderAttendanceCalendar();
+  renderAttendanceRecap();
   renderAttendanceDayPanel();
+}
+
+function setRecapMode(mode) {
+  recapMode = mode;
+  document.getElementById('recapModeDay').classList.toggle('active', mode === 'DAY');
+  document.getElementById('recapModeAll').classList.toggle('active', mode === 'ALL');
+  document.getElementById('recapDayView').classList.toggle('hidden', mode !== 'DAY');
+  document.getElementById('recapAllDaysView').classList.toggle('hidden', mode !== 'ALL');
+  renderAttendanceRecap();
+}
+
+function setRecapFilter(flt) {
+  recapFilter = flt;
+  document.getElementById('rfAll').classList.toggle('active', flt === 'ALL');
+  document.getElementById('rfNoPhoto').classList.toggle('active', flt === 'NO_PHOTO');
+  document.getElementById('rfMissing').classList.toggle('active', flt === 'MISSING');
+  document.getElementById('rfSpecial').classList.toggle('active', flt === 'SPECIAL');
+  renderAttendanceRecap();
+}
+
+function getGroupedAttDays() {
+  const map = {};
+  (appData.attendance || []).forEach(a => {
+    if (!map[a.tanggal]) map[a.tanggal] = [];
+    map[a.tanggal].push(a);
+  });
+  return Object.keys(map).sort((a, b) => (a < b ? 1 : -1)).map(tgl => {
+    const items = map[tgl];
+    const counts = {};
+    let photoEligible = 0;
+    let missingPhoto = 0;
+    let special = 0;
+    items.forEach(a => {
+      counts[a.status] = (counts[a.status] || 0) + 1;
+      const sup = attSupportsPhoto(a.status, a.detail);
+      if (sup) {
+        photoEligible++;
+        if (!a.foto_id) missingPhoto++;
+      }
+      if (a.status !== 'Tepat Waktu' || (a.detail && a.detail.izin3_aktif)) special++;
+    });
+    return { tanggal: tgl, items, counts, photoEligible, missingPhoto, special };
+  });
+}
+
+function renderAttendanceRecap() {
+  if (!appData) return;
+  const users = appData.activeUsers || [];
+  const userIdxByLower = {};
+  users.forEach((u, idx) => { userIdxByLower[u.username.toLowerCase()] = idx; });
+
+  const groupedDays = getGroupedAttDays();
+  document.getElementById('recapModeAll').textContent = `Semua Hari Terinput (${groupedDays.length})`;
+
+  // VIEW 1: Selected Day
+  const dayRecs = (appData.attendance || []).filter(a => a.tanggal === attSelectedDate);
+  const recordedUsers = new Set(dayRecs.map(a => a.username.toLowerCase()));
+  const missingUsers = users.filter(u => !recordedUsers.has(u.username.toLowerCase()));
+  const noPhotoRecs = dayRecs.filter(a => attSupportsPhoto(a.status, a.detail) && !a.foto_id);
+  const specialRecs = dayRecs.filter(a => a.status !== 'Tepat Waktu' || (a.detail && a.detail.izin3_aktif));
+
+  document.getElementById('recapDayKpis').innerHTML = `
+    <div class="rkpi"><b>${dayRecs.length}/${users.length}</b><span>Diinput</span></div>
+    <div class="rkpi ${missingUsers.length ? 'warn' : 'ok'}"><b>${missingUsers.length}</b><span>Belum Input</span></div>
+    <div class="rkpi"><b>${specialRecs.length}</b><span>Khusus</span></div>
+    <div class="rkpi ${noPhotoRecs.length ? 'warn' : 'ok'}"><b>${noPhotoRecs.length}</b><span>No Foto</span></div>
+  `;
+
+  // Status breakdown chips
+  const stCounts = {};
+  dayRecs.forEach(a => {
+    stCounts[a.status] = (stCounts[a.status] || 0) + 1;
+    if (a.status !== 'Izin 3 Jam' && a.detail && a.detail.izin3_aktif) {
+      stCounts['Izin 3 Jam (Gabung)'] = (stCounts['Izin 3 Jam (Gabung)'] || 0) + 1;
+    }
+  });
+  const chipKeys = Object.keys(stCounts);
+  document.getElementById('recapStatusChips').innerHTML = chipKeys.length
+    ? chipKeys.map(k => {
+        const meta = ATT_CODE_META[k] || { code: 'I3+', cls: 'c-ah' };
+        return `<span class="chip ${meta.cls}">${escapeHtml(k)}: ${stCounts[k]}</span>`;
+      }).join('')
+    : `<span style="color:var(--muted);font-size:11px;">Belum ada data presensi tersimpan pada tanggal ${escapeHtml(attSelectedDate)}.</span>`;
+
+  document.getElementById('rfAll').textContent = `Semua (${dayRecs.length})`;
+  document.getElementById('rfNoPhoto').textContent = `Belum Ada Foto (${noPhotoRecs.length})`;
+  document.getElementById('rfMissing').textContent = `Belum Input (${missingUsers.length})`;
+  document.getElementById('rfSpecial').textContent = `Khusus (${specialRecs.length})`;
+
+  const listBox = document.getElementById('recapDayList');
+  if (recapFilter === 'MISSING') {
+    if (!missingUsers.length) {
+      listBox.innerHTML = `<div style="color:var(--green);font-size:12px;padding:6px 2px;">✓ Semua civitas aktif sudah diinput untuk tanggal ${escapeHtml(attSelectedDate)}.</div>`;
+    } else {
+      listBox.innerHTML = missingUsers.map(u => {
+        const idx = userIdxByLower[u.username.toLowerCase()];
+        return `<div class="recap-item missing-input">
+          <div style="min-width:0;">
+            <b>${escapeHtml(u.nama)}</b> <span style="color:var(--muted);font-size:11px;">@${escapeHtml(u.username)}</span>
+            <div style="font-size:11px;color:var(--muted);">Belum ada data tersimpan</div>
+          </div>
+          ${idx !== undefined ? `<button class="btn btn-pri btn-xs" onclick="jumpToAttRow(${idx}, false)">Isi</button>` : ''}
+        </div>`;
+      }).join('');
+    }
+  } else {
+    let viewList = dayRecs;
+    if (recapFilter === 'NO_PHOTO') viewList = noPhotoRecs;
+    else if (recapFilter === 'SPECIAL') viewList = specialRecs;
+
+    if (!viewList.length) {
+      const emptyMsg = recapFilter === 'NO_PHOTO'
+        ? '✓ Tidak ada data yang kurang lampiran foto pada tanggal ini.'
+        : (recapFilter === 'SPECIAL' ? 'Tidak ada status khusus (semua Tepat Waktu).' : `Belum ada presensi yang tersimpan pada ${escapeHtml(attSelectedDate)}.`);
+      listBox.innerHTML = `<div style="color:${recapFilter === 'NO_PHOTO' ? 'var(--green)' : 'var(--muted)'};font-size:12px;padding:6px 2px;">${emptyMsg}</div>`;
+    } else {
+      listBox.innerHTML = viewList.map(rec => {
+        const sup = attSupportsPhoto(rec.status, rec.detail);
+        const missingPhoto = sup && !rec.foto_id;
+        const meta = ATT_CODE_META[rec.status] || { code: '?', cls: 'c-none' };
+        const detailTxt = formatAttDetailShort(rec);
+        const idx = userIdxByLower[rec.username.toLowerCase()];
+        const joinTxt = (rec.detail && rec.detail.izin3_aktif && rec.status !== 'Izin 3 Jam') ? ' + I3' : '';
+
+        let rightHtml = '';
+        if (rec.foto_id) {
+          rightHtml = `<button class="btn btn-ghost btn-xs" onclick="openAttLightbox('${escapeHtml(rec.id)}')">🖼️ Lihat Foto</button>`;
+        } else if (missingPhoto) {
+          rightHtml = `<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+            <span class="badge b-no-photo">⚠️ Belum ada foto</span>
+            ${idx !== undefined ? `<button class="btn btn-rev btn-xs" onclick="jumpToAttRow(${idx}, true)">Upload</button>` : ''}
+          </div>`;
+        } else {
+          rightHtml = `<span style="font-size:10.5px;color:var(--muted);">Tanpa lampiran</span>`;
+        }
+
+        return `<div class="recap-item ${missingPhoto ? 'no-photo' : ''}">
+          <div style="min-width:0;flex:1 1 140px;">
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <b>${escapeHtml(rec.nama)}</b>
+              <span class="badge ${meta.cls}">${escapeHtml(rec.status)}${joinTxt}</span>
+            </div>
+            ${detailTxt ? `<div style="font-size:11px;color:var(--muted);margin-top:2px;">${escapeHtml(detailTxt)}</div>` : ''}
+          </div>
+          <div>${rightHtml}</div>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  // VIEW 2: All input days
+  const allBox = document.getElementById('recapAllDaysList');
+  if (!groupedDays.length) {
+    allBox.innerHTML = `<div style="color:var(--muted);font-size:12px;padding:6px 2px;">Belum ada presensi yang diinput pada periode ini.</div>`;
+  } else {
+    allBox.innerHTML = groupedDays.map(g => {
+      const co = getCutoffInfo(g.tanggal);
+      const coBadge = co.inCutoff
+        ? `<span class="badge b-co">${co.isStart ? 'Mulai CO' : (co.isEnd ? 'Akhir CO' : 'Cut Off')}</span>`
+        : '';
+      const photoBadge = g.missingPhoto > 0
+        ? `<span class="badge b-no-photo">⚠️ ${g.missingPhoto} belum ada foto</span>`
+        : (g.photoEligible > 0
+            ? `<span class="badge b-ok">✓ Foto lengkap</span>`
+            : `<span class="badge" style="background:#f1f5f9;color:#475569;">Tanpa foto wajib</span>`);
+      const summaryParts = Object.keys(g.counts).map(st => {
+        const meta = ATT_CODE_META[st] || { code: st };
+        return `${meta.code}:${g.counts[st]}`;
+      });
+      const actCls = g.tanggal === attSelectedDate ? 'active' : '';
+      return `<div class="recap-day-row ${co.inCutoff ? 'in-cutoff' : ''} ${actCls}" onclick="openDayFromRecap('${escapeHtml(g.tanggal)}')">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            <b>${escapeHtml(g.tanggal)}</b>
+            ${coBadge}
+          </div>
+          ${photoBadge}
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+          <span>Input: <b>${g.items.length}/${users.length}</b></span>
+          <span>${escapeHtml(summaryParts.join(' • '))}</span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+}
+
+function openDayFromRecap(tgl) {
+  recapMode = 'DAY';
+  document.getElementById('recapModeDay').classList.add('active');
+  document.getElementById('recapModeAll').classList.remove('active');
+  document.getElementById('recapDayView').classList.remove('hidden');
+  document.getElementById('recapAllDaysView').classList.add('hidden');
+  onAttDayClick(tgl);
+}
+
+function jumpToAttRow(idx, focusFile) {
+  const row = document.getElementById(`attRow_${idx}`);
+  if (!row) return;
+  row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  row.classList.remove('row-pulse');
+  void row.offsetWidth;
+  row.classList.add('row-pulse');
+  if (focusFile) {
+    const fileInput = document.getElementById(`attFile_${idx}`);
+    if (fileInput) setTimeout(() => fileInput.focus(), 300);
+  }
+}
+
+function copyDailyAttRecap() {
+  if (!appData || !attSelectedDate) return;
+  const users = appData.activeUsers || [];
+  const dayRecs = (appData.attendance || []).filter(a => a.tanggal === attSelectedDate);
+  const recordedUsers = new Set(dayRecs.map(a => a.username.toLowerCase()));
+  const missingUsers = users.filter(u => !recordedUsers.has(u.username.toLowerCase()));
+  const noPhoto = dayRecs.filter(a => attSupportsPhoto(a.status, a.detail) && !a.foto_id);
+  const special = dayRecs.filter(a => a.status !== 'Tepat Waktu' || (a.detail && a.detail.izin3_aktif));
+
+  let text = `*Rekap Presensi Harian (${attSelectedDate})*\n`;
+  text += `Diinput: ${dayRecs.length}/${users.length}\n`;
+  if (special.length) {
+    text += `\n*Status Khusus (${special.length}):*\n`;
+    special.forEach((r, i) => {
+      const d = formatAttDetailShort(r);
+      const np = attSupportsPhoto(r.status, r.detail) && !r.foto_id ? ' [BELUM ADA FOTO]' : '';
+      text += `${i + 1}. ${r.nama} — ${r.status}${d ? ' (' + d + ')' : ''}${np}\n`;
+    });
+  }
+  if (noPhoto.length) {
+    text += `\n*Belum Ada Lampiran Foto (${noPhoto.length}):*\n`;
+    noPhoto.forEach((r, i) => { text += `${i + 1}. ${r.nama} (${r.status})\n`; });
+  }
+  if (missingUsers.length) {
+    text += `\n*Belum Diinput (${missingUsers.length}):*\n`;
+    missingUsers.forEach((u, i) => { text += `${i + 1}. ${u.nama}\n`; });
+  }
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('btnCopyAttWa');
+    btn.textContent = 'Tersalin!';
+    setTimeout(() => { btn.textContent = 'Salin Rekap'; }, 1600);
+  });
 }
 
 function renderAttendanceDayPanel() {
   if (!attSelectedDate || !appData) return;
   const offInfo = isOffDay(attSelectedDate);
+  const co = getCutoffInfo(attSelectedDate);
   const defaultStatus = offInfo.off ? '' : 'Tepat Waktu';
 
-  document.getElementById('attDateTitle').textContent = `Kehadiran: ${attSelectedDate}`;
+  document.getElementById('attDateTitle').textContent = `Presensi: ${attSelectedDate}`;
+  const coBadge = document.getElementById('attDateCutoffBadge');
+  coBadge.classList.toggle('hidden', !co.inCutoff);
+  coBadge.textContent = co.isStart ? 'Mulai Cut Off' : (co.isEnd ? 'Akhir Cut Off' : 'Periode Cut Off');
+
   const users = appData.activeUsers || [];
   document.getElementById('attDateSub').textContent = offInfo.off
-    ? `${users.length} civitas • Default otomatis: Kosong (${offInfo.reason})`
-    : `${users.length} civitas aktif • Default otomatis: Tepat Waktu`;
+    ? `${users.length} civitas • Default: Kosong (${offInfo.reason})`
+    : `${users.length} civitas aktif • Default: Tepat Waktu`;
 
   const banner = document.getElementById('attOffDayBanner');
   if (offInfo.off) {
     banner.classList.remove('hidden');
-    banner.innerHTML = `<b>${escapeHtml(offInfo.reason)}:</b> Pilihan kehadiran otomatis berada di posisi <b>Kosong</b>. Isi status hanya jika ada civitas yang masuk/bertugas.`;
+    banner.innerHTML = `<b>${escapeHtml(offInfo.reason)}:</b> Pilihan kehadiran otomatis <b>Kosong</b>. Isi status hanya jika ada civitas yang masuk/bertugas.`;
   } else {
     banner.classList.add('hidden');
   }
@@ -2352,7 +2843,7 @@ function renderAttendanceDayPanel() {
 
   const box = document.getElementById('attCivitasList');
   if (!users.length) {
-    box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Belum ada civitas aktif. Tambahkan di menu Kelola Data Civitas.</p>`;
+    box.innerHTML = `<p style="color:var(--muted);font-size:12.5px;">Belum ada civitas aktif. Tambahkan di menu Kelola Data Civitas.</p>`;
     return;
   }
 
@@ -2363,28 +2854,34 @@ function renderAttendanceDayPanel() {
     const leaveUsed = (appData.annualLeaveUsedByUser && appData.annualLeaveUsedByUser[u.username.toLowerCase()]) || 0;
     const leaveRemain = Math.max(0, 6 - leaveUsed);
     const joinIzin3 = Boolean(d.izin3_aktif);
+    const hasPhoto = Boolean(rec && rec.foto_id);
+    const recMissingPhoto = Boolean(rec && attSupportsPhoto(rec.status, rec.detail) && !rec.foto_id);
 
     const savedBadge = rec
-      ? `<span class="badge ${rec.status === 'Tepat Waktu' ? 'b-ok' : 'b-wait'}">Tersimpan: ${escapeHtml(rec.status)}${joinIzin3 && rec.status !== 'Izin 3 Jam' ? ' + Izin 3 Jam' : ''}</span>`
+      ? `<span class="badge ${rec.status === 'Tepat Waktu' ? 'b-ok' : 'b-wait'}">Tersimpan: ${escapeHtml(rec.status)}${joinIzin3 && rec.status !== 'Izin 3 Jam' ? ' + I3' : ''}</span>`
       : `<span class="badge" style="background:#f1f5f9;color:#475569;">${offInfo.off ? 'Kosong' : 'Belum disimpan'}</span>`;
+
+    const photoStatusBadge = hasPhoto
+      ? `<button class="btn btn-ghost btn-xs" onclick="openAttLightbox('${escapeHtml(rec.id)}')">🖼️ Lihat Foto</button>`
+      : (recMissingPhoto ? `<span class="badge b-no-photo">⚠️ Belum ada foto</span>` : '');
 
     const radios = ATT_RADIO_LIST.map(opt => {
       const chk = opt.val === curStatus;
       return `<label class="rad-opt ${chk ? 'checked' : ''}" onclick="onAttRadioPick(${idx}, '${escapeHtml(opt.val)}', this)">
-        <span class="rad-lbl">${escapeHtml(opt.label)}</span>
+        <span class="rad-lbl" title="${escapeHtml(opt.label)}">${escapeHtml(opt.label)}</span>
         <span class="rad-ring"><span class="rad-dot"></span></span>
         <input type="radio" name="attRad_${idx}" value="${escapeHtml(opt.val)}" ${chk ? 'checked' : ''}>
       </label>`;
     }).join('');
 
-    return `<div class="att-row" id="attRow_${idx}" data-user="${escapeHtml(u.username)}" data-nama="${escapeHtml(u.nama)}" data-status="${escapeHtml(curStatus)}">
+    return `<div class="att-row" id="attRow_${idx}" data-user="${escapeHtml(u.username)}" data-nama="${escapeHtml(u.nama)}" data-has-photo="${hasPhoto ? '1' : '0'}" data-status="${escapeHtml(curStatus)}">
       <div class="att-row-top">
-        <div>
-          <b>${escapeHtml(u.nama)}</b> <span style="color:var(--muted);font-size:12px;">@${escapeHtml(u.username)}</span>
-          <div style="margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <div style="min-width:0;">
+          <b>${escapeHtml(u.nama)}</b> <span style="color:var(--muted);font-size:11.5px;">@${escapeHtml(u.username)}</span>
+          <div style="margin-top:3px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
             ${savedBadge}
+            ${photoStatusBadge}
             <span style="font-size:11px;color:var(--muted);">Sisa Cuti: <b>${leaveRemain}/6</b></span>
-            ${rec && rec.foto_id ? `<button class="btn btn-ghost btn-xs" onclick="openAttLightbox('${escapeHtml(rec.id)}')">Lihat Foto Form</button>` : ''}
             ${rec ? `<button class="btn btn-danger btn-xs" onclick="adminDeleteAtt('${escapeHtml(rec.id)}')">Hapus</button>` : ''}
           </div>
         </div>
@@ -2422,15 +2919,33 @@ function renderAttendanceDayPanel() {
           <input id="attSampai_${idx}" type="time" value="${escapeHtml(d.jam_sampai || '')}">
         </div>
         <div id="attPhotoWrap_${idx}" class="hidden">
-          <label style="font-size:11px;color:var(--muted);">Bukti Foto Form ${rec && rec.foto_id ? '(Sudah ada, upload untuk ganti)' : '(Wajib)'}</label>
-          <input id="attFile_${idx}" type="file" accept="image/jpeg,image/png,image/webp">
+          <label style="font-size:11px;color:var(--muted);">Bukti Foto Form ${hasPhoto ? '(Sudah ada — pilih untuk ganti)' : '(Opsional)'}</label>
+          <input id="attFile_${idx}" type="file" accept="image/jpeg,image/png,image/webp" onchange="onAttFileSelected(${idx})">
+          <div id="attPhotoHint_${idx}" class="photo-hint ${hasPhoto ? 'ready' : 'missing'}">${hasPhoto ? '✓ Sudah ada lampiran foto tersimpan.' : '⚠️ Belum ada lampiran foto (opsional, bisa disusulkan).'}</div>
         </div>
       </div>
-      <div id="attMsg_${idx}" style="font-size:12px;margin-top:6px;"></div>
+      <div id="attMsg_${idx}" style="font-size:11.5px;margin-top:4px;"></div>
     </div>`;
   }).join('');
 
   users.forEach((_, idx) => syncAttExtraFields(idx));
+}
+
+function onAttFileSelected(idx) {
+  const row = document.getElementById(`attRow_${idx}`);
+  const file = document.getElementById(`attFile_${idx}`).files[0];
+  const hint = document.getElementById(`attPhotoHint_${idx}`);
+  if (!hint) return;
+  if (file) {
+    hint.className = 'photo-hint ready';
+    hint.textContent = `✓ Siap diunggah: ${file.name}`;
+  } else if (row && row.dataset.hasPhoto === '1') {
+    hint.className = 'photo-hint ready';
+    hint.textContent = '✓ Sudah ada lampiran foto tersimpan.';
+  } else {
+    hint.className = 'photo-hint missing';
+    hint.textContent = '⚠️ Belum ada lampiran foto (opsional, bisa disusulkan).';
+  }
 }
 
 function onAttRadioPick(idx, val, labelEl) {
@@ -2454,7 +2969,7 @@ function syncAttExtraFields(idx) {
   const isLate = st === 'Terlambat';
   const showIzin3 = st === 'Izin 3 Jam' || joinChecked;
   const needsNote = ['Cuti Khusus', 'Cuti Tahunan', 'Izin 1 Hari', 'Sakit', 'Tugas/Piket'].includes(st);
-  const needsPhoto = PHOTO_ATT_STATUSES.includes(st) || joinChecked;
+  const supportsPhoto = PHOTO_ATT_STATUSES.includes(st) || joinChecked;
 
   document.getElementById(`attLateWrap_${idx}`).classList.toggle('hidden', !isLate);
   document.getElementById(`attNoteWrap_${idx}`).classList.toggle('hidden', !needsNote);
@@ -2462,8 +2977,8 @@ function syncAttExtraFields(idx) {
   document.getElementById(`attSesiWrap_${idx}`).classList.toggle('hidden', !showIzin3);
   document.getElementById(`attDariWrap_${idx}`).classList.toggle('hidden', !showIzin3);
   document.getElementById(`attSampaiWrap_${idx}`).classList.toggle('hidden', !showIzin3);
-  document.getElementById(`attPhotoWrap_${idx}`).classList.toggle('hidden', !needsPhoto);
-  document.getElementById(`attExtra_${idx}`).classList.toggle('hidden', !isLate && !needsNote && !showIzin3 && !needsPhoto);
+  document.getElementById(`attPhotoWrap_${idx}`).classList.toggle('hidden', !supportsPhoto);
+  document.getElementById(`attExtra_${idx}`).classList.toggle('hidden', !isLate && !needsNote && !showIzin3 && !supportsPhoto);
 }
 
 function buildAttDetailFromRow(idx, st) {
@@ -2497,6 +3012,7 @@ async function saveAllAttendance() {
   const photoUploads = [];
   const bulkRows = [];
   const errors = [];
+  let withoutPhotoCount = 0;
 
   users.forEach((u, idx) => {
     const rowEl = document.getElementById(`attRow_${idx}`);
@@ -2504,12 +3020,12 @@ async function saveAllAttendance() {
     rowMsg.textContent = '';
 
     const st = rowEl.dataset.status || '';
-    if (!st) return; // lewati yang kosong
+    if (!st) return;
 
     const detail = buildAttDetailFromRow(idx, st);
     const file = document.getElementById(`attFile_${idx}`).files[0];
     const existing = dayMap[u.username.toLowerCase()];
-    const needsPhoto = PHOTO_ATT_STATUSES.includes(st) || Boolean(detail.izin3_aktif);
+    const supportsPhoto = PHOTO_ATT_STATUSES.includes(st) || Boolean(detail.izin3_aktif);
 
     if (st === 'Terlambat' && !detail.jam_terlambat) {
       errors.push(`${u.nama}: isi jam terlambat`);
@@ -2529,17 +3045,16 @@ async function saveAllAttendance() {
       rowMsg.textContent = 'Isi waktu Dari dan Sampai.';
       return;
     }
-    if (needsPhoto && !file && !(existing && existing.foto_id)) {
-      errors.push(`${u.nama}: wajib lampirkan foto form`);
-      rowMsg.style.color = 'var(--red)';
-      rowMsg.textContent = `Status "${st}" wajib lampirkan foto form.`;
-      return;
-    }
     if (file && !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
       errors.push(`${u.nama}: format foto tidak valid`);
       rowMsg.style.color = 'var(--red)';
       rowMsg.textContent = 'Bukti form harus foto (JPG, PNG, WEBP).';
       return;
+    }
+
+    // Foto tidak wajib — tetap catat jumlah yang belum ada lampiran foto
+    if (supportsPhoto && !file && !(existing && existing.foto_id)) {
+      withoutPhotoCount++;
     }
 
     if (file) {
@@ -2597,8 +3112,10 @@ async function saveAllAttendance() {
       totalSaved += resBulk.items.length;
     }
 
-    msg.style.color = 'var(--green)';
-    msg.textContent = `Berhasil menyimpan ${totalSaved} data kehadiran!`;
+    msg.style.color = withoutPhotoCount > 0 ? 'var(--amber)' : 'var(--green)';
+    msg.textContent = withoutPhotoCount > 0
+      ? `Berhasil menyimpan ${totalSaved} data (${withoutPhotoCount} belum ada lampiran foto).`
+      : `Berhasil menyimpan ${totalSaved} data kehadiran!`;
     await refreshData();
   } catch (err) {
     msg.style.color = 'var(--red)';
@@ -2683,20 +3200,20 @@ function renderCivitasPage() {
     !q || u.nama.toLowerCase().includes(q) || u.username.toLowerCase().includes(q)
   );
   if (!list.length) {
-    box.innerHTML = `<p style="color:var(--muted);font-size:13px;">Tidak ada civitas yang cocok.</p>`;
+    box.innerHTML = `<p style="color:var(--muted);font-size:12.5px;">Tidak ada civitas yang cocok.</p>`;
     return;
   }
   box.innerHTML = list.map(u => {
     const used = (appData.annualLeaveUsedByUser && appData.annualLeaveUsedByUser[u.username.toLowerCase()]) || 0;
     const remain = Math.max(0, 6 - used);
     return `<div class="user-row">
-      <div>
+      <div style="min-width:0;">
         <b>${escapeHtml(u.nama)}</b> <span style="color:var(--muted);">@${escapeHtml(u.username)}</span>
         <span class="badge ${u.aktif ? 'b-ok' : 'b-no'}">${u.aktif ? 'Aktif' : 'Nonaktif'}</span>
         <span class="badge b-wait">${escapeHtml(u.role)}</span>
         ${u.role === 'user' ? `<span class="badge b-purple">Sisa Cuti: ${remain}/6</span>` : ''}
       </div>
-      <div style="display:flex;gap:6px;">
+      <div style="display:flex;gap:5px;">
         <button class="btn btn-ghost btn-xs" data-user="${escapeHtml(u.username)}" onclick="promptResetPass(this.dataset.user)">Reset Pass</button>
         <button class="btn ${u.aktif ? 'btn-danger' : 'btn-ok'} btn-xs" data-user="${escapeHtml(u.username)}" onclick="toggleUserStatus(this.dataset.user)">${u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
       </div>
